@@ -1,0 +1,28 @@
+services:
+  api:
+    image: localai/localai:v4.12.1
+    ports:
+      - "8080:8080"
+    environment:
+      - MODELS_PATH=/models
+      - LOCALAI_VRAM_WARM_LIMIT=0
+      - LOCALAI_API_KEY=${LOCALAI_API_KEY}
+    volumes:
+      - models:/models
+      - images:/tmp/generated/images/
+      - data:/data
+      - backends:/backends
+      - configuration:/configuration
+    restart: always
+    healthcheck:
+      test: ["CMD", "/healthcheck.sh"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  models:
+  images:
+  data:
+  backends:
+  configuration:

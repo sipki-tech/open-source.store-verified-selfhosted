@@ -1,0 +1,154 @@
+services:
+  drupal:
+    image: drupal:11.4.11-php8.4-apache-bookworm
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      DRUPAL_DB_NAME: drupal
+      DRUPAL_DB_USER: drupal
+      DRUPAL_DB_PASSWORD: ${DRUPAL_DB_PASSWORD}
+      DRUPAL_ADMIN_USER: ${DRUPAL_ADMIN_USER}
+      DRUPAL_ADMIN_PASSWORD: ${DRUPAL_ADMIN_PASSWORD}
+      DRUPAL_HASH_SALT: ${DRUPAL_HASH_SALT}
+      DRUPAL_SITE_URL: ${DRUPAL_SITE_URL}
+    volumes:
+      - drupal-modules:/opt/drupal/web/modules
+      - drupal-profiles:/opt/drupal/web/profiles
+      - drupal-themes:/opt/drupal/web/themes
+      - drupal-sites:/opt/drupal/web/sites
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        set -e
+        until php -r 'try { new PDO("pgsql:host=db;port=5432;dbname=drupal", "drupal", getenv("DRUPAL_DB_PASSWORD")); exit(0); } catch (Exception $$e) { exit(1); }'; do
+          sleep 1
+        done
+
+        if [ ! -f /opt/drupal/web/sites/default/settings.php ]; then
+          mkdir -p /opt/drupal/web/sites/default/files/sync
+          mkdir -p /opt/drupal/web/sites/default/files/translations
+          chmod -R 777 /opt/drupal/web/sites/default
+
+          php -r '
+          try {
+            $$p = new PDO("pgsql:host=db;port=5432;dbname=drupal", "drupal", getenv("DRUPAL_DB_PASSWORD"));
+            $$p->exec("CREATE EXTENSION IF NOT EXISTS pg_trgm;");
+          } catch (Exception $$e) {
+            echo "Extension warning: " . $$e->getMessage() . "\n";
+          }
+          '
+
+          echo '<?php' > /opt/drupal/web/sites/default/settings.php
+          echo '$$databases["default"]["default"] = [' >> /opt/drupal/web/sites/default/settings.php
+          echo '  "database" => "drupal",' >> /opt/drupal/web/sites/default/settings.php
+          echo '  "username" => "drupal",' >> /opt/drupal/web/sites/default/settings.php
+          echo '  "password" => getenv("DRUPAL_DB_PASSWORD"),' >> /opt/drupal/web/sites/default/settings.php
+          echo '  "prefix" => "",' >> /opt/drupal/web/sites/default/settings.php
+          echo '  "host" => "db",' >> /opt/drupal/web/sites/default/settings.php
+          echo '  "port" => "5432",' >> /opt/drupal/web/sites/default/settings.php
+          echo '  "namespace" => "Drupal\\pgsql\\Driver\\Database\\pgsql",' >> /opt/drupal/web/sites/default/settings.php
+          echo '  "driver" => "pgsql",' >> /opt/drupal/web/sites/default/settings.php
+          echo '  "autoload" => "core/modules/pgsql/src/Driver/Database/pgsql/",' >> /opt/drupal/web/sites/default/settings.php
+          echo '];' >> /opt/drupal/web/sites/default/settings.php
+          echo '$$settings["hash_salt"] = getenv("DRUPAL_HASH_SALT");' >> /opt/drupal/web/sites/default/settings.php
+          echo '$$settings["config_sync_directory"] = "sites/default/files/sync";' >> /opt/drupal/web/sites/default/settings.php
+          echo '$$settings["trusted_host_patterns"] = [".*"];' >> /opt/drupal/web/sites/default/settings.php
+
+          php -d memory_limit=512M -r '
+          chdir("/opt/drupal/web");
+          $$_SERVER["HTTP_HOST"] = "localhost";
+          $$_SERVER["SERVER_NAME"] = "localhost";
+          $$_SERVER["REMOTE_ADDR"] = "127.0.0.1";
+          $$_SERVER["SCRIPT_NAME"] = "/core/install.php";
+          $$_SERVER["SCRIPT_FILENAME"] = "/opt/drupal/web/core/install.php";
+          define("MAINTENANCE_MODE", "install");
+          $$class_loader = require_once "/opt/drupal/vendor/autoload.php";
+          require_once "/opt/drupal/web/core/includes/errors.inc";
+          set_error_handler("_drupal_error_handler");
+          set_exception_handler("_drupal_exception_handler");
+          require_once "/opt/drupal/web/core/includes/install.core.inc";
+
+          $$admin_user = getenv("DRUPAL_ADMIN_USER") ?: "admin";
+          $$admin_pass = getenv("DRUPAL_ADMIN_PASSWORD");
+          $$parameters = [
+            "interactive" => FALSE,
+            "site_path" => "sites/default",
+            "parameters" => [
+              "profile" => "standard",
+              "langcode" => "en",
+            ],
+            "forms" => [
+              "install_configure_form" => [
+                "site_name" => "Drupal",
+                "site_mail" => "admin@example.com",
+                "account" => [
+                  "name" => $$admin_user,
+                  "mail" => "admin@example.com",
+                  "pass" => [
+                    "pass1" => $$admin_pass,
+                    "pass2" => $$admin_pass,
+                  ],
+                ],
+                "enable_update_status_module" => FALSE,
+                "enable_update_status_emails" => NULL,
+                "site_default_country" => "US",
+                "date_default_timezone" => "UTC",
+              ],
+            ],
+          ];
+
+          install_drupal($$class_loader, $$parameters);
+          echo "DRUPAL_INSTALLED_OK\n";
+
+          require_once "/opt/drupal/web/core/modules/node/node.module";
+          $$type_storage = \Drupal::entityTypeManager()->getStorage("node_type");
+          if (!$$type_storage->load("article")) {
+            $$article_type = $$type_storage->create([
+              "type" => "article",
+              "name" => "Article",
+              "display_submitted" => TRUE,
+            ]);
+            $$article_type->save();
+            node_add_body_field($$article_type);
+            echo "ARTICLE_TYPE_CREATED_OK\n";
+          }
+          '
+
+          chown -R www-data:www-data /opt/drupal/web/sites
+        fi
+
+        exec apache2-foreground
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:80/ || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  db:
+    image: postgres:16-alpine
+    restart: always
+    command: ["postgres", "-c", "max_connections=200"]
+    environment:
+      POSTGRES_DB: drupal
+      POSTGRES_USER: drupal
+      POSTGRES_PASSWORD: ${DRUPAL_DB_PASSWORD}
+    volumes:
+      - drupal-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U drupal -d drupal"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  drupal-modules:
+  drupal-profiles:
+  drupal-themes:
+  drupal-sites:
+  drupal-db-data:

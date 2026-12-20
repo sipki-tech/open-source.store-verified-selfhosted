@@ -1,0 +1,73 @@
+{
+  "slug": "gollum",
+  "name": "Gollum",
+  "version": "6.1.0",
+  "license": "MIT",
+  "categorySlug": "docs-wiki",
+  "categoryName": "Docs & Wikis",
+  "replaces": [
+    "Almanac",
+    "Nuclino",
+    "Slab",
+    "YouNeedAWiki"
+  ],
+  "replacesSlugs": [
+    "almanac",
+    "nuclino",
+    "slab",
+    "youneedawiki"
+  ],
+  "githubUrl": "https://github.com/gollum/gollum",
+  "websiteUrl": "https://github.com/gollum/gollum",
+  "toolUrl": "https://open-source.store/tools/gollum",
+  "installGuideUrl": "https://open-source.store/tools/gollum#install",
+  "port": 4567,
+  "extraPorts": [],
+  "env": {
+    "GOLLUM_AUTHOR_EMAIL": {
+      "description": "Git commit author email for wiki edits.",
+      "value": "admin@example.com"
+    },
+    "GOLLUM_AUTHOR_USERNAME": {
+      "description": "Git commit author name for wiki edits.",
+      "value": "Gollum Admin"
+    }
+  },
+  "firstRun": [
+    "Gollum is listening locally on 127.0.0.1:4567 without authentication. Access it from outside <your-server> through an SSH tunnel (e.g. ssh -L 4567:localhost:4567 user@<your-server>) or place an authenticating reverse proxy with TLS in front of it.",
+    "On a fresh install, opening the wiki in your browser redirects to /gollum/create/Home to create the initial Home page using the built-in Markdown editor.",
+    "Edits and page creations are automatically committed to the underlying Git repository using GOLLUM_AUTHOR_USERNAME and GOLLUM_AUTHOR_EMAIL from .env."
+  ],
+  "source": {
+    "url": "https://github.com/gollum/gollum/wiki/Gollum-via-docker-compose",
+    "notes": "Official Docker compose wiki. Image pinned to 6.1.0; git author moved to .env; healthcheck added; user set to root so gollum can initialize and write to the data volume; port bound to 127.0.0.1 because Gollum has no native authentication."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T00:41:52Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 43,
+    "readySec": 3,
+    "peakMemMb": 374,
+    "containersCount": 1,
+    "checksPassed": 14,
+    "checksTotal": 14,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "gollumwiki/gollum:6.1.0",
+        "digest": "sha256:05f23e49ba475169ef5d42356428d9762e88c94396fd747b0825bddb628141de"
+      }
+    ],
+    "recipeHash": "78b00f2f08dc36f3"
+  }
+}

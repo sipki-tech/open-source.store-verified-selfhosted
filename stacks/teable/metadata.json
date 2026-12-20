@@ -1,0 +1,93 @@
+{
+  "slug": "teable",
+  "name": "Teable",
+  "version": "release.2026-10-26T07-49-03Z.1718",
+  "license": "AGPL-3.0-only + additional brand terms",
+  "categorySlug": "nocode-db",
+  "categoryName": "No-Code Databases",
+  "replaces": [
+    "Airtable",
+    "Microsoft Excel",
+    "Google Sheets",
+    "Hex",
+    "Mode",
+    "Stackby"
+  ],
+  "replacesSlugs": [
+    "airtable",
+    "excel",
+    "google-sheets",
+    "hex",
+    "mode-analytics",
+    "stackby"
+  ],
+  "githubUrl": "https://github.com/teableio/teable",
+  "websiteUrl": "https://teable.io",
+  "toolUrl": "https://open-source.store/tools/teable",
+  "installGuideUrl": "https://open-source.store/tools/teable#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the PostgreSQL database.",
+      "generate": "password"
+    },
+    "PUBLIC_ORIGIN": {
+      "description": "Public URL where Teable is reached; set this to your server's public URL.",
+      "value": "http://localhost:3000"
+    },
+    "REDIS_PASSWORD": {
+      "description": "Password of the Redis cache.",
+      "generate": "password"
+    },
+    "SECRET_KEY": {
+      "description": "Secret key for signing sessions and tokens.",
+      "generate": "hex64"
+    }
+  },
+  "firstRun": [
+    "Set PUBLIC_ORIGIN in .env to your server's public URL (e.g. http://<your-server>:3000) before starting.",
+    "Open http://<your-server>:3000 right after start and sign up immediately to claim the administrator account.",
+    "Disable open signup in instance settings if registration should be invite-only, then create your first space."
+  ],
+  "source": {
+    "url": "https://help.teable.ai/en/deploy/docker",
+    "notes": "Official Docker Compose deployment from help.teable.ai with community image pinned to avoid license-gated enterprise features; secrets, database password, and PUBLIC_ORIGIN moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T11:31:07Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 199,
+    "readySec": 31,
+    "peakMemMb": 2595,
+    "containersCount": 3,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "redis:7-alpine",
+        "digest": "sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f"
+      },
+      {
+        "image": "ghcr.io/teableio/teable-community:release.2026-10-26T07-49-03Z.1718",
+        "digest": "sha256:99604e6dd15e47184e167bf3e0006945d6d4ebb5f9449d62c443beefb301ce48"
+      },
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      }
+    ],
+    "recipeHash": "a6e8c8bc3834c0b4"
+  }
+}

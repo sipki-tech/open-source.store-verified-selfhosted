@@ -1,0 +1,83 @@
+{
+  "slug": "silverbullet",
+  "name": "SilverBullet",
+  "version": "2.12.1",
+  "license": "MIT",
+  "categorySlug": "pkm",
+  "categoryName": "Personal Knowledge Management (PKM)",
+  "replaces": [
+    "Amplenote",
+    "Dynalist",
+    "Mem",
+    "Obsidian",
+    "Reflect",
+    "RemNote",
+    "Roam Research",
+    "Tana",
+    "WorkFlowy"
+  ],
+  "replacesSlugs": [
+    "amplenote",
+    "dynalist",
+    "mem-ai",
+    "obsidian",
+    "reflect-notes",
+    "remnote",
+    "roam-research",
+    "tana",
+    "workflowy"
+  ],
+  "githubUrl": "https://github.com/silverbulletmd/silverbullet",
+  "websiteUrl": "https://silverbullet.md",
+  "toolUrl": "https://open-source.store/tools/silverbullet",
+  "installGuideUrl": "https://open-source.store/tools/silverbullet#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Administrator password for SilverBullet.",
+      "generate": "password"
+    },
+    "ADMIN_USER": {
+      "description": "Administrator username for SilverBullet.",
+      "value": "admin"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:3000 in your browser and sign in using the username from ADMIN_USER and password generated in ADMIN_PASSWORD in your .env file.",
+    "Start writing notes directly or use the command palette (Cmd+K / Ctrl+K) to navigate pages and run commands.",
+    "Configure custom plugs, themes, and settings by creating or editing the SETTINGS or CONFIG pages in your space."
+  ],
+  "source": {
+    "url": "https://silverbullet.md/Install/Docker",
+    "notes": "Official compose. Image pinned to 2.12.1; volume made named; basic authentication enabled with credentials in .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T23:20:29Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 92,
+    "readySec": 0,
+    "peakMemMb": 1230,
+    "containersCount": 1,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/silverbulletmd/silverbullet:2.12.1",
+        "digest": "sha256:370a3bf2daa37b7dbba62183085c57d5d43862189ea127e0765646d230561d9d"
+      }
+    ],
+    "recipeHash": "cead6c50f7022837"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "jenkins",
+  "name": "Jenkins",
+  "version": "2.580.1",
+  "license": "MIT",
+  "categorySlug": "cicd",
+  "categoryName": "CI/CD Platforms",
+  "replaces": [
+    "AppVeyor",
+    "Buddy CI",
+    "CircleCI",
+    "Codepipes",
+    "GitHub Actions Cloud",
+    "Semaphore CI",
+    "TeamCity",
+    "Travis CI"
+  ],
+  "replacesSlugs": [
+    "appveyor",
+    "buddy-ci",
+    "circleci",
+    "codepipes",
+    "github-actions-cloud",
+    "semaphore-ci",
+    "teamcity",
+    "travis-ci"
+  ],
+  "githubUrl": "https://github.com/jenkinsci/jenkins",
+  "websiteUrl": "https://www.jenkins.io/",
+  "toolUrl": "https://open-source.store/tools/jenkins",
+  "installGuideUrl": "https://open-source.store/tools/jenkins#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {},
+  "firstRun": [
+    "Open http://<your-server>:8080 in your browser to begin the Jenkins setup wizard.",
+    "Retrieve the initial administrator password from the container logs or run: docker compose exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword",
+    "Paste the password into the Unlock Jenkins setup wizard, install plugins, and set up your admin user. In the wizard's Instance Configuration step set Jenkins URL to your public URL.",
+    "Jenkins is served over plain HTTP on 8080, so the admin login travels unencrypted: put an HTTPS reverse proxy in front (or use an SSH tunnel) and firewall 8080 until then."
+  ],
+  "source": {
+    "url": "https://github.com/jenkinsci/docker/blob/master/README.md",
+    "notes": "Based on the official jenkins/jenkins Docker docs pinned to LTS 2.580.1 on JDK 21 with JAVA_OPTS MaxRAMPercentage set to 50.0. Inbound-agent port 50000 is not published (remote agents cannot connect, only the built-in node builds)."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-10-23T16:44:37Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 30,
+    "readySec": 27,
+    "peakMemMb": 2218,
+    "containersCount": 1,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "jenkins/jenkins:2.580.1-lts-jdk21",
+        "digest": "sha256:a660310e39ade10631f774bacd5219de767dfd08947ea5c32a739b5e5bb382c1"
+      }
+    ],
+    "recipeHash": "770da7b6b9fd291a"
+  }
+}

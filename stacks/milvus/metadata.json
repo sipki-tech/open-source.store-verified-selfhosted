@@ -1,0 +1,91 @@
+{
+  "slug": "milvus",
+  "name": "Milvus",
+  "version": "3.0.5",
+  "license": "Apache-2.0",
+  "categorySlug": "vector-db",
+  "categoryName": "Vector Databases",
+  "replaces": [
+    "Elasticsearch Vector",
+    "Kdb+",
+    "Pinecone",
+    "Qdrant Cloud",
+    "SingleStore",
+    "Vespa Cloud",
+    "Milvus Zilliz"
+  ],
+  "replacesSlugs": [
+    "elasticsearch-vector",
+    "kdb-plus",
+    "pinecone",
+    "qdrant-cloud",
+    "singlestore",
+    "vespa-cloud",
+    "zilliz"
+  ],
+  "githubUrl": "https://github.com/milvus-io/milvus",
+  "websiteUrl": "https://milvus.io/",
+  "toolUrl": "https://open-source.store/tools/milvus",
+  "installGuideUrl": "https://open-source.store/tools/milvus#install",
+  "port": 19530,
+  "extraPorts": [],
+  "env": {
+    "MINIO_ACCESS_KEY": {
+      "description": "Access key for the bundled MinIO storage service.",
+      "generate": "hex32"
+    },
+    "MINIO_SECRET_KEY": {
+      "description": "Secret key for the bundled MinIO storage service.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Milvus starts with an empty vector database and listens on http://127.0.0.1:19530 (health check at /v1/vector/collections).",
+    "Because Milvus has no authentication enabled by default, port 19530 is bound to 127.0.0.1. Access it from outside <your-server> through an SSH tunnel (ssh -L 19530:127.0.0.1:19530 user@<your-server>) or place an authenticating reverse proxy with TLS in front of it; if exposed on a public port, firewall it to trusted application IPs to prevent unauthorized data access.",
+    "Connect using the Milvus SDK (e.g. pymilvus MilvusClient(uri=\"http://127.0.0.1:19530\")) or RESTful API v2 endpoints under /v2/vectordb/*; for multi-user access control, enable authorization in milvus.yaml before exposing to untrusted networks."
+  ],
+  "source": {
+    "url": "https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml",
+    "notes": "Official Milvus standalone compose. Pinned images to v3.0.5, etcd v3.5.25, MinIO RELEASE.2024-12-18T13-15-44Z; MinIO credentials moved to .env; bound to 127.0.0.1 because Milvus has no authentication enabled by default; named volumes used; internal ports kept unmapped."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T03:54:23Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 256,
+    "readySec": 7,
+    "peakMemMb": 463,
+    "containersCount": 4,
+    "checksPassed": 15,
+    "checksTotal": 15,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "milvusdb/milvus:v3.0.5",
+        "digest": "sha256:b9b79b4a284b41cd12d60abc418310f84621fa4c977d409b38f501519a7ccf8a"
+      },
+      {
+        "image": "milvusdb/milvus:v3.0.5",
+        "digest": "sha256:b9b79b4a284b41cd12d60abc418310f84621fa4c977d409b38f501519a7ccf8a"
+      },
+      {
+        "image": "quay.io/coreos/etcd:v3.5.25",
+        "digest": "sha256:52f17f7e56e4f7239f0320dbfcbcc24721163d7d78ae710b466af3254ccf6366"
+      },
+      {
+        "image": "milvusdb/minio:RELEASE.2024-12-18T13-15-44Z",
+        "digest": "sha256:1dce27c494a16bae114774f1cec295493f3613142713130c2d22dd5696be6ad3"
+      }
+    ],
+    "recipeHash": "04c0a7b8db1e8800"
+  }
+}

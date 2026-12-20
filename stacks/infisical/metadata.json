@@ -1,0 +1,110 @@
+{
+  "slug": "infisical",
+  "name": "Infisical",
+  "version": "0.167.4",
+  "license": "MIT",
+  "categorySlug": "secrets",
+  "categoryName": "Secrets Management",
+  "replaces": [
+    "Akeyless",
+    "AWS Secrets Manager",
+    "Azure Key Vault",
+    "CyberArk Conjur",
+    "Doppler",
+    "Google Secret Manager",
+    "Keeper Secrets Manager",
+    "HashiCorp Vault Enterprise"
+  ],
+  "replacesSlugs": [
+    "akeyless",
+    "aws-secrets-manager",
+    "azure-key-vault",
+    "cyberark-conjur",
+    "doppler",
+    "google-secret-manager",
+    "keeper-secrets-manager",
+    "vault-enterprise"
+  ],
+  "githubUrl": "https://github.com/Infisical/infisical",
+  "websiteUrl": "https://infisical.com/",
+  "toolUrl": "https://open-source.store/tools/infisical",
+  "installGuideUrl": "https://open-source.store/tools/infisical#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Password used only by verification smoke test to bootstrap the initial admin account.",
+      "generate": "password"
+    },
+    "AUTH_SECRET": {
+      "description": "Secret key used to sign JWT authentication tokens.",
+      "generate": "base64-32"
+    },
+    "ENCRYPTION_KEY": {
+      "description": "Secret key used for platform encryption and decryption operations.",
+      "generate": "hex32"
+    },
+    "POSTGRES_DB": {
+      "description": "Database name of the bundled PostgreSQL database.",
+      "value": "infisical"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the bundled PostgreSQL database.",
+      "generate": "password"
+    },
+    "POSTGRES_USER": {
+      "description": "Username of the bundled PostgreSQL database.",
+      "value": "infisical"
+    },
+    "SITE_URL": {
+      "description": "Public URL where Infisical is accessible; set this to your domain or server URL.",
+      "value": "http://localhost:8080"
+    }
+  },
+  "firstRun": [
+    "Set SITE_URL in .env to your public URL (e.g. http://<your-server>:8080 or https://infisical.example.com) before starting.",
+    "Open http://<your-server>:8080 immediately after start to create the administrator account; the initial setup is unauthenticated and the first visitor becomes the instance admin.",
+    "Download the Emergency Kit PDF when prompted and keep it safe, then create your first organization and project. Back up the generated .env, especially ENCRYPTION_KEY; losing it makes all stored secrets unreadable.",
+    "After creating the admin, open Server Admin Console → General, set Allow user signups to Disabled and save."
+  ],
+  "source": {
+    "url": "https://github.com/Infisical/infisical/blob/main/docker-compose.prod.yml",
+    "notes": "Official production docker compose setup. Pinned images to infisical/infisical:v0.167.4, postgres:14-alpine, and redis:7-alpine; replaced .env file references with explicit environment variables. Changes vs upstream: mapped host port 80→8080, added backend and redis healthchecks, and added ADMIN_PASSWORD used only by verification smoke."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T01:55:18Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 130,
+    "readySec": 18,
+    "peakMemMb": 2202,
+    "containersCount": 3,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "postgres:14-alpine",
+        "digest": "sha256:862ffc2556a2db763f0439c8323490000cd01975d2798a845e4a8dd3a905862f"
+      },
+      {
+        "image": "infisical/infisical:v0.167.4",
+        "digest": "sha256:80a3bb51bee4092b7332d000506d5740ba57b1c4d48550e50746fe9c5209715d"
+      },
+      {
+        "image": "redis:7-alpine",
+        "digest": "sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f"
+      }
+    ],
+    "recipeHash": "d5f6bc60ccf5ed62"
+  }
+}

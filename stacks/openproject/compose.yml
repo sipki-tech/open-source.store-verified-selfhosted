@@ -1,0 +1,29 @@
+services:
+  openproject:
+    image: openproject/openproject:17.9.6
+    ports:
+      - "8080:80"
+    environment:
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+      OPENPROJECT_HOST__NAME: ${OPENPROJECT_HOST__NAME}
+      OPENPROJECT_ADDITIONAL__HOST__NAMES: '["127.0.0.1:8080", "127.0.0.1", "localhost:8080", "localhost"]'
+      OPENPROJECT_HTTPS: "false"
+      OPENPROJECT_HSTS: "false"
+      OPENPROJECT_SEED_ADMIN_USER_PASSWORD: ${ADMIN_PASSWORD}
+      OPENPROJECT_SEED_ADMIN_USER_PASSWORD_RESET: "false"
+      OPENPROJECT_APIV3__ENABLE__BASIC__AUTH: "true"
+      OPENPROJECT_RAILS__CACHE__STORE: "memcache"
+    volumes:
+      - openproject-pgdata:/var/openproject/pgdata
+      - openproject-assets:/var/openproject/assets
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost/health_checks/default || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
+
+volumes:
+  openproject-pgdata:
+  openproject-assets:

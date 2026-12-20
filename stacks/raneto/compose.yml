@@ -1,0 +1,19 @@
+services:
+  raneto:
+    image: raneto/raneto:0.18.1
+    ports:
+      - "8080:8080"
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET}
+      NODE_ENV: ""
+    volumes:
+      - raneto-data:/opt/raneto/content/pages
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  raneto-data:

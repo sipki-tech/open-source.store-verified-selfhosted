@@ -1,0 +1,120 @@
+{
+  "slug": "laminar",
+  "name": "Laminar",
+  "version": "0.3.3",
+  "license": "Apache-2.0",
+  "categorySlug": "llm-ops",
+  "categoryName": "LLMOps & Evaluation",
+  "replaces": [
+    "LangChain",
+    "Pinecone"
+  ],
+  "replacesSlugs": [
+    "langchain",
+    "pinecone"
+  ],
+  "githubUrl": "https://github.com/lmnr-ai/lmnr",
+  "websiteUrl": "https://www.lmnr.ai",
+  "toolUrl": "https://open-source.store/tools/laminar",
+  "installGuideUrl": "https://open-source.store/tools/laminar#install",
+  "port": 5667,
+  "extraPorts": [
+    8000,
+    8001
+  ],
+  "env": {
+    "AEAD_SECRET_KEY": {
+      "description": "32-byte (64 hex characters) AEAD encryption key for sensitive credentials.",
+      "generate": "hex64"
+    },
+    "CLICKHOUSE_PASSWORD": {
+      "description": "Password for ClickHouse user.",
+      "generate": "password"
+    },
+    "CLICKHOUSE_USER": {
+      "description": "Default user for ClickHouse analytics store.",
+      "value": "ch_user"
+    },
+    "NEXTAUTH_SECRET": {
+      "description": "Secret key used to encrypt and sign authentication sessions and tokens.",
+      "generate": "hex32"
+    },
+    "NEXTAUTH_URL": {
+      "description": "Canonical URL where the frontend web UI is reached. Set to your public domain in production.",
+      "value": "http://localhost:5667"
+    },
+    "NEXT_PUBLIC_URL": {
+      "description": "Public URL for links and redirects. Set to your public domain in production.",
+      "value": "http://localhost:5667"
+    },
+    "POSTGRES_DB": {
+      "description": "Database name for PostgreSQL.",
+      "value": "postgres"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password for PostgreSQL database.",
+      "generate": "password"
+    },
+    "POSTGRES_USER": {
+      "description": "Username for PostgreSQL database.",
+      "value": "postgres"
+    },
+    "SHARED_SECRET_TOKEN": {
+      "description": "Shared secret token between frontend and backend services.",
+      "generate": "hex32"
+    }
+  },
+  "firstRun": [
+    "Ports 5667 (web UI), 8000 (HTTP SDK/evaluations), and 8001 (gRPC OTLP) are bound to 127.0.0.1 because passwordless local-email login is enabled and port 8000 serves unauthenticated internal /api/v1/* routes. Access the UI at http://localhost:5667 (or http://<your-server>:5667) via an SSH tunnel (e.g. ssh -L 5667:127.0.0.1:5667 user@your-server) or behind an authenticating reverse proxy that blocks external access to /api/v1/* on port 8000.",
+    "To secure sign-in on a public server, configure an OAuth provider in the frontend environment (e.g. AUTH_GITHUB_ID/AUTH_GITHUB_SECRET, AUTH_GOOGLE_ID/AUTH_GOOGLE_SECRET, Okta, Keycloak, or Entra ID) and set NEXTAUTH_URL and NEXT_PUBLIC_URL to your public domain in .env, which disables passwordless local-email login.",
+    "Connect Laminar SDK clients using your project API key with httpPort 8000 for HTTP evaluations and REST ingestion (e.g. baseUrl http://localhost:8000) or grpcPort 8001 for OTLP traces."
+  ],
+  "source": {
+    "url": "https://github.com/lmnr-ai/lmnr/blob/v0.3.3/docker-compose.yml",
+    "notes": "Official Docker Compose configuration (lite mode). Pinned images to v0.3.3, postgres to 16-alpine, clickhouse to 26.5, and quickwit to v0.9.1; embedded ClickHouse configuration via Compose configs; ports 5667, 8000, and 8001 are bound to 127.0.0.1 because passwordless local-email login is enabled without an OAuth provider and port 8000 exposes unauthenticated internal routes; ENVIRONMENT=LITE uses in-memory queues/cache instead of RabbitMQ/Valkey from docker-compose-full.yml; parameterized secrets and database passwords via .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T07:44:30Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 187,
+    "readySec": 35,
+    "peakMemMb": 724,
+    "containersCount": 5,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/lmnr-ai/app-server:v0.3.3",
+        "digest": "sha256:f98dade091979db2c2d24ce21dd30f9140aab9c4404afdff07a21f810dc30adf"
+      },
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      },
+      {
+        "image": "clickhouse/clickhouse-server:26.5",
+        "digest": "sha256:84d05b9c205e8de9d8e471fc8fbb3aaf0c07a8bec1bd57ac3a4a4ac2399abe38"
+      },
+      {
+        "image": "quickwit/quickwit:v0.9.1",
+        "digest": "sha256:3e0f079eb57dd5563f36a457e9a7a2963ff882316d6c77e3180ac3c59767a68f"
+      },
+      {
+        "image": "ghcr.io/lmnr-ai/frontend:v0.3.3",
+        "digest": "sha256:4b2b1b1b708b365a7c57cd4b22d6d3a6b6bb31db47c5b8bdb8a39cfbfc55374f"
+      }
+    ],
+    "recipeHash": "196e7608f0127ca3"
+  }
+}

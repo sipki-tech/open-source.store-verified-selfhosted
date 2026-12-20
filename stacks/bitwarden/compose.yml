@@ -1,0 +1,53 @@
+services:
+  bitwarden:
+    image: ghcr.io/bitwarden/lite:2026.10.1
+    ports:
+      - "8080:8080"
+    environment:
+      BW_DOMAIN: localhost
+      BW_DB_PROVIDER: postgresql
+      BW_DB_SERVER: db
+      BW_DB_PORT: 5432
+      BW_DB_DATABASE: bitwarden_vault
+      BW_DB_USERNAME: bitwarden
+      BW_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      BW_INSTALLATION_ID: ${BW_INSTALLATION_ID}
+      BW_INSTALLATION_KEY: ${BW_INSTALLATION_KEY}
+      BW_ENABLE_SSL: "false"
+      BW_PORT_HTTP: 8080
+      BACKUP_DB: "0"
+      globalSettings__baseServiceUri__vault: ${BASE_URL}
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=768m
+    volumes:
+      - bitwarden-data:/etc/bitwarden
+      - bitwarden-logs:/var/log/bitwarden
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/alive"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: bitwarden_vault
+      POSTGRES_USER: bitwarden
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - bitwarden-db-data:/var/lib/postgresql/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bitwarden -d bitwarden_vault"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  bitwarden-data:
+  bitwarden-logs:
+  bitwarden-db-data:

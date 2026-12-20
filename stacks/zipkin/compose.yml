@@ -1,0 +1,13 @@
+services:
+  zipkin:
+    image: openzipkin/zipkin:3.6.1
+    ports:
+      - "127.0.0.1:9411:9411"
+    environment:
+      - STORAGE_TYPE=mem
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9411/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5

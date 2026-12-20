@@ -1,0 +1,93 @@
+{
+  "slug": "shlink",
+  "name": "Shlink",
+  "version": "5.1.8",
+  "license": "MIT",
+  "categorySlug": "url-shorteners",
+  "categoryName": "URL Shorteners",
+  "replaces": [
+    "Bitly",
+    "BL.INK",
+    "Ow.ly",
+    "Rebrandly",
+    "Short.io",
+    "Sniply",
+    "T2M URL Shortener",
+    "TinyURL"
+  ],
+  "replacesSlugs": [
+    "bitly",
+    "bl-ink",
+    "ow-ly",
+    "rebrandly",
+    "short-io",
+    "sniply",
+    "t2m",
+    "tinyurl"
+  ],
+  "githubUrl": "https://github.com/shlinkio/shlink",
+  "websiteUrl": "https://shlink.io",
+  "toolUrl": "https://open-source.store/tools/shlink",
+  "installGuideUrl": "https://open-source.store/tools/shlink#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "DEFAULT_DOMAIN": {
+      "description": "Default domain and port used for generating short URLs without protocol (e.g. s.example.com); set to your public domain in production.",
+      "value": "localhost:8080"
+    },
+    "INITIAL_API_KEY": {
+      "description": "Initial administrator API key for managing Shlink via the REST API and web clients.",
+      "generate": "hex32"
+    },
+    "IS_HTTPS_ENABLED": {
+      "description": "Whether generated short URLs use the https protocol; set to true in production when serving behind SSL/TLS.",
+      "value": "false"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password for the bundled PostgreSQL database.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Set DEFAULT_DOMAIN in .env to your public short domain (e.g. s.example.com), and set IS_HTTPS_ENABLED to true if your reverse proxy handles SSL/TLS termination.",
+    "Use the INITIAL_API_KEY generated in .env to authenticate REST API requests or connect an administration interface such as the official Shlink Web Client (https://app.shlink.io).",
+    "Access your shortened URLs at http://<your-server>:8080/<shortCode> or through your configured public domain."
+  ],
+  "source": {
+    "url": "https://shlink.io/documentation/install-docker-image/",
+    "notes": "Official Docker deployment with PostgreSQL. Pinned images to shlink:5.1.8 and postgres:16-alpine with healthchecks; credentials and domain configured via environment variables."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T01:42:02Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 25,
+    "readySec": 9,
+    "peakMemMb": 1416,
+    "containersCount": 2,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      },
+      {
+        "image": "shlinkio/shlink:5.1.8",
+        "digest": "sha256:68a722f7677008a50ccf3a9e570966bc37d7627fe6a870b86be28c5dcf9085ee"
+      }
+    ],
+    "recipeHash": "6d0373de429c3bf4"
+  }
+}

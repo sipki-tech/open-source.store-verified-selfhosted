@@ -1,0 +1,71 @@
+{
+  "slug": "btcpay-server",
+  "name": "BTCPay Server",
+  "version": "2.4.7",
+  "license": "MIT",
+  "categorySlug": "payments",
+  "categoryName": "Payments & Billing",
+  "replaces": [
+    "PayPal"
+  ],
+  "replacesSlugs": [
+    "paypal"
+  ],
+  "githubUrl": "https://github.com/btcpayserver/btcpayserver",
+  "websiteUrl": "https://btcpayserver.org",
+  "toolUrl": "https://open-source.store/tools/btcpay-server",
+  "installGuideUrl": "https://open-source.store/tools/btcpay-server#install",
+  "port": 49392,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Password used by the smoke test to register the initial administrator account.",
+      "generate": "password"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the PostgreSQL database user.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Access port 49392 at https://<your-server> through an HTTPS reverse proxy (forwarding X-Forwarded-Proto: https) or via an SSH tunnel at http://localhost:49392 to register the initial administrator account immediately after start; on mainnet BTCPay Server disables registration and login over plain HTTP from non-local hosts.",
+    "Go to Server Settings → Policies to disable public user registration if you want to prevent others from creating accounts on your server.",
+    "Create a store under Stores → Create Store, configure your wallet or lightning node, and connect your e-commerce plugin."
+  ],
+  "source": {
+    "url": "https://github.com/btcpayserver/btcpayserver-docker",
+    "notes": "Official compose setup using PostgreSQL backend. Bitcoind and NBXplorer are omitted to run within lightweight host limits; BTCPAY_BTCEXPLORERURL must point to an external NBXplorer instance for on-chain BTC. Pinned image to 2.4.7; moved database password to environment variables."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T20:24:52Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 34,
+    "readySec": 9,
+    "peakMemMb": 807,
+    "containersCount": 2,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      },
+      {
+        "image": "btcpayserver/btcpayserver:2.4.7",
+        "digest": "sha256:313b6178d8566784b8ec1811b80836df9157b9ee821098785bb0853ed1ef9df0"
+      }
+    ],
+    "recipeHash": "8b769bd2805f03e5"
+  }
+}

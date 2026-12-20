@@ -1,0 +1,68 @@
+{
+  "slug": "opentelemetry-oss",
+  "name": "OpenTelemetry Collector",
+  "version": "0.164.0",
+  "license": "Apache-2.0",
+  "categorySlug": "apm",
+  "categoryName": "Application Performance Monitoring",
+  "replaces": [
+    "AppDynamics",
+    "AppOptics",
+    "Dynatrace APM",
+    "Instana",
+    "Lightstep"
+  ],
+  "replacesSlugs": [
+    "appdynamics",
+    "appoptics",
+    "dynatrace-apm",
+    "instana",
+    "lightstep"
+  ],
+  "githubUrl": "https://github.com/open-telemetry/opentelemetry-collector",
+  "websiteUrl": "https://opentelemetry.io/",
+  "toolUrl": "https://open-source.store/tools/opentelemetry-oss",
+  "installGuideUrl": "https://open-source.store/tools/opentelemetry-oss#install",
+  "port": 4318,
+  "extraPorts": [
+    4317
+  ],
+  "env": {},
+  "firstRun": [
+    "OpenTelemetry Collector has no native authentication. Ports 4318 (OTLP/HTTP) and 4317 (OTLP/gRPC) are bound to 127.0.0.1: access them locally, via an SSH tunnel (ssh -L 4318:127.0.0.1:4318 -L 4317:127.0.0.1:4317 user@<your-server>), or place an authenticating TLS reverse proxy in front of them.",
+    "Verify the collector is running on <your-server> by sending a test telemetry payload via HTTP POST to http://127.0.0.1:4318/v1/traces with Content-Type: application/json.",
+    "Configure your applications and OpenTelemetry SDKs to export telemetry to http://127.0.0.1:4318 (HTTP) or 127.0.0.1:4317 (gRPC). The collector routes ingested traces, metrics, and logs to the configured exporters in /etc/otelcol/config.yaml."
+  ],
+  "source": {
+    "url": "https://opentelemetry.io/docs/collector/installation/#docker",
+    "notes": "Official Docker image pinned to 0.164.0. Receivers bound to 127.0.0.1 because OpenTelemetry Collector has no built-in authentication, with OTLP HTTP (4318) and gRPC (4317) pipelines configured with debug exporter."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T20:42:46Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 20,
+    "readySec": 0,
+    "peakMemMb": 237,
+    "containersCount": 1,
+    "checksPassed": 15,
+    "checksTotal": 15,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "otel/opentelemetry-collector:0.164.0",
+        "digest": "sha256:28b6d41ac51bff6b41ba5e8fe503569ffb9d6a1ea90f7a78419e86f34e44f750"
+      }
+    ],
+    "recipeHash": "03555a51e999c468"
+  }
+}

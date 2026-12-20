@@ -1,0 +1,38 @@
+services:
+  ampache:
+    image: ampache/ampache:8.3.0
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    environment:
+      MYSQL_USER: admin
+      MYSQL_PASS: ${MYSQL_PASSWORD}
+      DB_NAME: ampache
+      DB_HOST: localhost
+      DB_PORT: 3306
+      DB_USER: admin
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      AMPACHE_DB_USER: ampache
+      AMPACHE_DB_PASSWORD: ${AMPACHE_DB_PASSWORD}
+      AMPACHE_ADMIN_USER: ${AMPACHE_ADMIN_USER}
+      AMPACHE_ADMIN_PASSWORD: ${AMPACHE_ADMIN_PASSWORD}
+      AMPACHE_ADMIN_EMAIL: ${AMPACHE_ADMIN_EMAIL}
+    volumes:
+      - ampache-backup:/var/www/backup
+      - ampache-config:/var/www/config
+      - ampache-log:/var/log/ampache
+      - ampache-media:/media
+      - ampache-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost/login.php 2>/dev/null || php -r 'file_get_contents(\"http://127.0.0.1/login.php\") ?: exit(1);' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 45s
+
+volumes:
+  ampache-backup:
+  ampache-config:
+  ampache-log:
+  ampache-media:
+  ampache-mysql:

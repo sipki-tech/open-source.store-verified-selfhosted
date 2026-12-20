@@ -1,0 +1,75 @@
+{
+  "slug": "campfire",
+  "name": "Campfire",
+  "version": "1.5.6",
+  "license": "MIT",
+  "categorySlug": "team-chat",
+  "categoryName": "Team Chat & Collaboration",
+  "replaces": [
+    "Campsite",
+    "Chanty",
+    "Microsoft Teams",
+    "Pumble",
+    "Slack",
+    "Twist",
+    "Zoho Cliq"
+  ],
+  "replacesSlugs": [
+    "campsite",
+    "chanty",
+    "microsoft-teams",
+    "pumble",
+    "slack",
+    "twist",
+    "zoho-cliq"
+  ],
+  "githubUrl": "https://github.com/basecamp/once-campfire",
+  "websiteUrl": "https://once.com/campfire",
+  "toolUrl": "https://open-source.store/tools/campfire",
+  "installGuideUrl": "https://open-source.store/tools/campfire#install",
+  "port": 80,
+  "extraPorts": [],
+  "env": {
+    "SECRET_KEY_BASE": {
+      "description": "Rails secret key base for verifying session cookies and cryptographic tokens.",
+      "generate": "hex64"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server> in your browser to complete the initial setup wizard and create the administrator account.",
+    "Complete the first-run form immediately to secure the instance, as the first visitor claims the admin account.",
+    "Configure your public domain and enable SSL in production by setting TLS_DOMAIN or placing a TLS-terminating reverse proxy in front of Campfire."
+  ],
+  "source": {
+    "url": "https://github.com/basecamp/once-campfire/blob/main/docs/self-hosting.md",
+    "notes": "Official self-hosting setup. Pinned image to 1.5.6; moved SECRET_KEY_BASE to .env; set DISABLE_SSL=true for plain HTTP behind reverse proxy; added container healthcheck on /up."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T03:15:59Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 39,
+    "readySec": 4,
+    "peakMemMb": 1691,
+    "containersCount": 1,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/basecamp/once-campfire:1.5.6",
+        "digest": "sha256:cd6cd7e1d4cb22a70db4c13b9f99fd4284a80a404f52e56fdf64deb4d6ecdcc7"
+      }
+    ],
+    "recipeHash": "36c67079335c4945"
+  }
+}

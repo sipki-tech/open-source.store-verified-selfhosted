@@ -1,0 +1,24 @@
+services:
+  app:
+    image: kanboard/kanboard:v1.2.57
+    restart: always
+    ports:
+      - "80:80"
+    environment:
+      - SESSION_HANDLER=php
+      - DB_TIMEOUT=30
+    volumes:
+      - kanboard-data:/var/www/app/data
+      - kanboard-plugins:/var/www/app/plugins
+      - kanboard-ssl:/etc/nginx/ssl
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost/healthcheck.php || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  kanboard-data:
+  kanboard-plugins:
+  kanboard-ssl:

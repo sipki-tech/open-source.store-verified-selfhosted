@@ -1,0 +1,75 @@
+{
+  "slug": "appsmith",
+  "name": "Appsmith",
+  "version": "2.5.1",
+  "license": "Apache-2.0",
+  "categorySlug": "internal-tools",
+  "categoryName": "Internal Tool Builders",
+  "replaces": [
+    "AppSheet",
+    "Glide",
+    "Mendix",
+    "OutSystems",
+    "Retool"
+  ],
+  "replacesSlugs": [
+    "appsheet",
+    "glide",
+    "mendix",
+    "outsystems",
+    "retool"
+  ],
+  "githubUrl": "https://github.com/appsmithorg/appsmith",
+  "websiteUrl": "https://www.appsmith.com",
+  "toolUrl": "https://open-source.store/tools/appsmith",
+  "installGuideUrl": "https://open-source.store/tools/appsmith#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "APPSMITH_ENCRYPTION_PASSWORD": {
+      "description": "Encryption password for securing datasource credentials.",
+      "generate": "password"
+    },
+    "APPSMITH_ENCRYPTION_SALT": {
+      "description": "Encryption salt for securing datasource credentials.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080 right after start and set up your administrator account immediately; the first visitor claims instance superuser access.",
+    "Public signup is enabled by default: disable it under Admin Settings → Authentication → Form Login: turn off signup to prevent unauthorized user registrations.",
+    "Appsmith is served over plain HTTP on port 8080: put an HTTPS reverse proxy in front so administrator logins and datasource credentials travel encrypted."
+  ],
+  "source": {
+    "url": "https://docs.appsmith.com/getting-started/setup/installation-guides/docker",
+    "notes": "Community image appsmith-ce (docs default to EE), ports 80 and 443 reduced to 8080 only so built-in custom domain and SSL are unavailable, named volume instead of ./stacks, secrets moved to .env, upstream recommends 8 GB RAM and the verified peak was about 2.3 GB"
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-10-23T20:59:43Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 147,
+    "readySec": 58,
+    "peakMemMb": 2330,
+    "containersCount": 1,
+    "checksPassed": 21,
+    "checksTotal": 21,
+    "securityFindings": 2,
+    "images": [
+      {
+        "image": "appsmith/appsmith-ce:v2.5.1",
+        "digest": "sha256:34c0e17ba97cc4c85e1c54ce1fa02c1031d0e6c4aecbe19f8f6daca5a3df53b2"
+      }
+    ],
+    "recipeHash": "264f9b22804dcc8e"
+  }
+}

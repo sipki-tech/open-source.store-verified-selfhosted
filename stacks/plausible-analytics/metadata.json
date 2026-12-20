@@ -1,0 +1,91 @@
+{
+  "slug": "plausible-analytics",
+  "name": "Plausible Analytics (Community Edition)",
+  "version": "3.2.1",
+  "license": "AGPL-3.0",
+  "categorySlug": "web-analytics",
+  "categoryName": "Web Analytics",
+  "replaces": [
+    "Clicky",
+    "Fathom Analytics",
+    "Google Analytics",
+    "GoSquared",
+    "Kissmetrics",
+    "Simple Analytics",
+    "Statcounter"
+  ],
+  "replacesSlugs": [
+    "clicky",
+    "fathom-analytics",
+    "google-analytics",
+    "gosquared",
+    "kissmetrics",
+    "simple-analytics",
+    "statcounter"
+  ],
+  "githubUrl": "https://github.com/plausible/analytics",
+  "websiteUrl": "https://plausible.io",
+  "toolUrl": "https://open-source.store/tools/plausible-analytics",
+  "installGuideUrl": "https://open-source.store/tools/plausible-analytics#install",
+  "port": 8000,
+  "extraPorts": [],
+  "env": {
+    "BASE_URL": {
+      "description": "Public URL where Plausible is reached (e.g. http://<your-server>:8000 or https://plausible.example.com); set this to your server's public URL.",
+      "value": "http://localhost:8000"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the bundled PostgreSQL database.",
+      "generate": "password"
+    },
+    "SECRET_KEY_BASE": {
+      "description": "Random 64-character key that signs sessions and cookies.",
+      "generate": "hex64"
+    }
+  },
+  "firstRun": [
+    "Set BASE_URL in .env to your public URL (e.g. http://<your-server>:8000 or https://<your-server>) before opening Plausible.",
+    "Open http://<your-server>:8000 and register the first account right after start (the first visitor claims the owner account; further registration is invite-only by default).",
+    "Add your website domain under Sites and paste the JavaScript tracking snippet into your HTML pages before sending real traffic."
+  ],
+  "source": {
+    "url": "https://github.com/plausible/community-edition/blob/v3.2.1/compose.yml",
+    "notes": "Official CE compose. ClickHouse config files inlined as compose configs, port 8000 published, database password moved to .env, app healthcheck added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T07:51:39Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 267,
+    "readySec": 12,
+    "peakMemMb": 1958,
+    "containersCount": 3,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/plausible/community-edition:v3.2.1",
+        "digest": "sha256:33e60bfb40f2df5da00f8753b76fad04f67dba3abe6d73eb516e440e3fb62985"
+      },
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      },
+      {
+        "image": "clickhouse/clickhouse-server:24.12-alpine",
+        "digest": "sha256:cd450891db46cc6ffe313ca2b0fb7dbfb897a6873ca74a724cbe050a2cf62621"
+      }
+    ],
+    "recipeHash": "1b2bcc9246b5f6c4"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "radicale",
+  "name": "Radicale",
+  "version": "3.9.0",
+  "license": "GPL-3.0",
+  "categorySlug": "calendars",
+  "categoryName": "Calendars",
+  "replaces": [
+    "Apple Calendar",
+    "Fastmail Calendar",
+    "Google Calendar",
+    "Outlook Calendar"
+  ],
+  "replacesSlugs": [
+    "apple-calendar",
+    "fastmail-calendar",
+    "google-calendar",
+    "outlook-calendar"
+  ],
+  "githubUrl": "https://github.com/Kozea/Radicale",
+  "websiteUrl": "https://radicale.org",
+  "toolUrl": "https://open-source.store/tools/radicale",
+  "installGuideUrl": "https://open-source.store/tools/radicale#install",
+  "port": 5232,
+  "extraPorts": [],
+  "env": {
+    "RADICALE_PASSWORD": {
+      "description": "Password for the initial CalDAV and CardDAV user.",
+      "generate": "password"
+    },
+    "RADICALE_USER": {
+      "description": "Initial username for CalDAV and CardDAV authentication.",
+      "value": "radicale"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:5232/.web/ in your browser or point your CalDAV/CardDAV client to http://<your-server>:5232/.",
+    "Log in using the username radicale and the generated password from your .env file.",
+    "To add or update users, run: docker compose exec radicale htpasswd -b -B /var/lib/radicale/users <username> <password>."
+  ],
+  "source": {
+    "url": "https://github.com/Kozea/Radicale/blob/master/compose.yaml",
+    "notes": "Official Docker image pinned to 3.9.0. Initial admin user configured with htpasswd bcrypt authentication stored in named volume."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T02:28:46Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 7,
+    "readySec": 3,
+    "peakMemMb": 1187,
+    "containersCount": 1,
+    "checksPassed": 21,
+    "checksTotal": 21,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "kozea/radicale:3.9.0",
+        "digest": "sha256:f68a99907f44b09dc12d81c3a1cdf221e3c55f08ceccfa17dc012991be9fb397"
+      }
+    ],
+    "recipeHash": "cc0a461d06a2bd78"
+  }
+}

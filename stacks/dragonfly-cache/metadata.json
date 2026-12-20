@@ -1,0 +1,63 @@
+{
+  "slug": "dragonfly-cache",
+  "name": "Dragonfly",
+  "version": "2.0.2",
+  "license": "LicenseRef-Dragonfly-Source-Available-License-1.0",
+  "categorySlug": "cache",
+  "categoryName": "Caching & In-Memory",
+  "replaces": [
+    "Couchbase Capella"
+  ],
+  "replacesSlugs": [
+    "couchbase-capella"
+  ],
+  "githubUrl": "https://github.com/dragonflydb/dragonfly",
+  "websiteUrl": "https://www.dragonflydb.io/",
+  "toolUrl": "https://open-source.store/tools/dragonfly-cache",
+  "installGuideUrl": "https://open-source.store/tools/dragonfly-cache#install",
+  "port": 6379,
+  "extraPorts": [],
+  "env": {
+    "DRAGONFLY_PASSWORD": {
+      "description": "Password required for Redis clients and the HTTP API.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Connect to Dragonfly at redis://127.0.0.1:6379 using any Redis-compatible client with DRAGONFLY_PASSWORD from your .env file (e.g. redis-cli -h 127.0.0.1 -p 6379 -a <DRAGONFLY_PASSWORD>).",
+    "Because port 6379 is bound to 127.0.0.1, access it from outside <your-server> via an SSH tunnel or place a reverse proxy with TLS and authentication in front of it.",
+    "From the server (or over an SSH tunnel) use http://127.0.0.1:6379/metrics and POST http://127.0.0.1:6379/api with Basic Auth user default and DRAGONFLY_PASSWORD; /metrics needs no password so it must not be exposed without an authenticating reverse proxy."
+  ],
+  "source": {
+    "url": "https://raw.githubusercontent.com/dragonflydb/dragonfly/main/contrib/docker/docker-compose.yml",
+    "notes": "Official Dragonfly Docker Compose setup. Pinned image to v2.0.2, bound port to 127.0.0.1, added generated password authentication via --requirepass, enabled HTTP API with Basic Auth, and configured healthcheck."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-10-23T17:13:48Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 18,
+    "readySec": 0,
+    "peakMemMb": 254,
+    "containersCount": 1,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "docker.dragonflydb.io/dragonflydb/dragonfly:v2.0.2",
+        "digest": "sha256:061f00b201b58e12f974e4e96c761a881ee1c05e9d8ee967466a604b7299753b"
+      }
+    ],
+    "recipeHash": "cf0c7c09e76be7b6"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "slug": "nextcloud",
+  "name": "Nextcloud",
+  "version": "35.0.2",
+  "license": "AGPL-3.0",
+  "categorySlug": "cloud-storage",
+  "categoryName": "Cloud Storage & Sync",
+  "replaces": [
+    "Box",
+    "Dropbox",
+    "Google Drive",
+    "Apple iCloud Drive",
+    "Mega",
+    "Microsoft OneDrive",
+    "pCloud",
+    "Sync.com"
+  ],
+  "replacesSlugs": [
+    "box",
+    "dropbox",
+    "google-drive",
+    "icloud",
+    "mega",
+    "onedrive",
+    "pcloud",
+    "sync-com"
+  ],
+  "githubUrl": "https://github.com/nextcloud/server",
+  "websiteUrl": "https://nextcloud.com",
+  "toolUrl": "https://open-source.store/tools/nextcloud",
+  "installGuideUrl": "https://open-source.store/tools/nextcloud#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "NEXTCLOUD_ADMIN_PASSWORD": {
+      "description": "Initial administrator password for the Nextcloud admin user.",
+      "generate": "password"
+    },
+    "NEXTCLOUD_TRUSTED_DOMAINS": {
+      "description": "Space-separated list of hostnames allowed to access Nextcloud; add your server domain or IP address here.",
+      "value": "localhost 127.0.0.1"
+    },
+    "OVERWRITECLIURL": {
+      "description": "Base URL used by Nextcloud for CLI operations and link generation; set this to your server's public URL (e.g. http://<your-server>:8080).",
+      "value": "http://localhost:8080"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password for the bundled PostgreSQL database user.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Set NEXTCLOUD_TRUSTED_DOMAINS and OVERWRITECLIURL in .env to your domain or server IP before first start (or run 'docker compose exec --user www-data app php occ config:system:set trusted_domains 2 --value=<your-server>' if already started).",
+    "Open http://<your-server>:8080 and sign in with username admin and the NEXTCLOUD_ADMIN_PASSWORD generated in .env.",
+    "Change the administrator password under Personal Settings → Security."
+  ],
+  "source": {
+    "url": "https://github.com/nextcloud/docker/blob/master/.examples/docker-compose/insecure/postgres/apache/compose.yaml",
+    "notes": "Official Nextcloud docker-compose with PostgreSQL and Redis. Pinned images to 35.0.2-apache, 16-alpine, and 7.4-alpine; moved database and admin passwords to .env with automated initial installation."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T00:38:38Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 123,
+    "readySec": 22,
+    "peakMemMb": 1662,
+    "containersCount": 4,
+    "checksPassed": 21,
+    "checksTotal": 21,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      },
+      {
+        "image": "redis:7.4-alpine",
+        "digest": "sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f"
+      },
+      {
+        "image": "nextcloud:35.0.2-apache",
+        "digest": "sha256:e0b1a2af52c82c07b7a0e8e59878bd8769e704447734d5d238a836982f51b9c8"
+      },
+      {
+        "image": "nextcloud:35.0.2-apache",
+        "digest": "sha256:e0b1a2af52c82c07b7a0e8e59878bd8769e704447734d5d238a836982f51b9c8"
+      }
+    ],
+    "recipeHash": "6076592f1b4376c0"
+  }
+}

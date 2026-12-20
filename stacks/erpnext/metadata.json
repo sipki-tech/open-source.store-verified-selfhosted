@@ -1,0 +1,137 @@
+{
+  "slug": "erpnext",
+  "name": "ERPNext",
+  "version": "16.53.0",
+  "license": "GPL-3.0",
+  "categorySlug": "erp",
+  "categoryName": "ERP Systems",
+  "replaces": [
+    "Acumatica",
+    "Clover",
+    "Epicor ERP",
+    "Epos Now",
+    "Lightspeed POS",
+    "Microsoft Dynamics 365",
+    "Oracle NetSuite",
+    "Odoo Enterprise",
+    "Revel Systems",
+    "Sage X3",
+    "Shopify POS",
+    "Square POS",
+    "Toast POS",
+    "Vend"
+  ],
+  "replacesSlugs": [
+    "acumatica",
+    "clover",
+    "epicor",
+    "epos-now",
+    "lightspeed-pos",
+    "microsoft-dynamics-365",
+    "netsuite",
+    "odoo",
+    "revel-systems",
+    "sage-x3",
+    "shopify-pos",
+    "square-pos",
+    "toast-pos",
+    "vend"
+  ],
+  "githubUrl": "https://github.com/frappe/erpnext",
+  "websiteUrl": "https://erpnext.com",
+  "toolUrl": "https://open-source.store/tools/erpnext",
+  "installGuideUrl": "https://open-source.store/tools/erpnext#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Administrator password for ERPNext.",
+      "generate": "password"
+    },
+    "DB_ROOT_PASSWORD": {
+      "description": "Root password for the bundled MariaDB database.",
+      "generate": "password"
+    },
+    "SERVER_URL": {
+      "description": "Public URL of the ERPNext instance; set it to your domain or server IP address in production.",
+      "value": "http://localhost:8080"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080 (or your configured SERVER_URL) and sign in as Administrator with the ADMIN_PASSWORD from .env.",
+    "Complete the Setup Wizard to configure your country, currency, timezone, and initial company details.",
+    "Check 'Disable Signup' under Website Settings before exposing the instance publicly, and manage users under Settings → Users."
+  ],
+  "source": {
+    "url": "https://github.com/frappe/frappe_docker/blob/main/pwd.yml",
+    "notes": "Official frappe_docker Play-with-Docker compose. Images pinned to v16.53.0, mariadb:11.8.2, and redis:6.2.16-alpine; passwords and public URL moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T19:22:32Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 160,
+    "readySec": 37,
+    "peakMemMb": 2037,
+    "containersCount": 11,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 2,
+    "images": [
+      {
+        "image": "redis:6.2.16-alpine",
+        "digest": "sha256:eaba718fecd1196d88533de7ba49bf903ad33664a92debb24660a922ecd9cac8"
+      },
+      {
+        "image": "mariadb:11.8.2",
+        "digest": "sha256:2bcbaec92bd9d4f6591bc8103d3a8e6d0512ee2235506e47a2e129d190444405"
+      },
+      {
+        "image": "frappe/erpnext:v16.53.0",
+        "digest": "sha256:b192e88b4fb7ec18bd63d1aa01c466010e6a155ec92387ba214afb3c29731a64"
+      },
+      {
+        "image": "frappe/erpnext:v16.53.0",
+        "digest": "sha256:b192e88b4fb7ec18bd63d1aa01c466010e6a155ec92387ba214afb3c29731a64"
+      },
+      {
+        "image": "redis:6.2.16-alpine",
+        "digest": "sha256:eaba718fecd1196d88533de7ba49bf903ad33664a92debb24660a922ecd9cac8"
+      },
+      {
+        "image": "frappe/erpnext:v16.53.0",
+        "digest": "sha256:b192e88b4fb7ec18bd63d1aa01c466010e6a155ec92387ba214afb3c29731a64"
+      },
+      {
+        "image": "frappe/erpnext:v16.53.0",
+        "digest": "sha256:b192e88b4fb7ec18bd63d1aa01c466010e6a155ec92387ba214afb3c29731a64"
+      },
+      {
+        "image": "frappe/erpnext:v16.53.0",
+        "digest": "sha256:b192e88b4fb7ec18bd63d1aa01c466010e6a155ec92387ba214afb3c29731a64"
+      },
+      {
+        "image": "frappe/erpnext:v16.53.0",
+        "digest": "sha256:b192e88b4fb7ec18bd63d1aa01c466010e6a155ec92387ba214afb3c29731a64"
+      },
+      {
+        "image": "frappe/erpnext:v16.53.0",
+        "digest": "sha256:b192e88b4fb7ec18bd63d1aa01c466010e6a155ec92387ba214afb3c29731a64"
+      },
+      {
+        "image": "frappe/erpnext:v16.53.0",
+        "digest": "sha256:b192e88b4fb7ec18bd63d1aa01c466010e6a155ec92387ba214afb3c29731a64"
+      }
+    ],
+    "recipeHash": "484ca1df42d96738"
+  }
+}

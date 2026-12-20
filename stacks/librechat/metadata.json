@@ -1,0 +1,111 @@
+{
+  "slug": "librechat",
+  "name": "LibreChat",
+  "version": "0.8.8",
+  "license": "MIT",
+  "categorySlug": "local-llm",
+  "categoryName": "Local & Cloud LLM Interfaces",
+  "replaces": [
+    "ChatGPT",
+    "Claude",
+    "Copy.ai Chat",
+    "Jasper Chat",
+    "Perplexity AI",
+    "Phind",
+    "Poe"
+  ],
+  "replacesSlugs": [
+    "chatgpt",
+    "claude-ai",
+    "copy-ai-chat",
+    "jasper-chat",
+    "perplexity-ai",
+    "phind",
+    "poe"
+  ],
+  "githubUrl": "https://github.com/danny-avila/LibreChat",
+  "websiteUrl": "https://www.librechat.ai/",
+  "toolUrl": "https://open-source.store/tools/librechat",
+  "installGuideUrl": "https://open-source.store/tools/librechat#install",
+  "port": 3080,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Password used by smoke tests to register the initial administrator account.",
+      "generate": "password"
+    },
+    "ALLOW_REGISTRATION": {
+      "description": "Allow user registration. The first registered user becomes admin; set to false after creating your account to close registration.",
+      "value": "true"
+    },
+    "CREDS_IV": {
+      "description": "32-character hex initialization vector for credential encryption.",
+      "generate": "hex32"
+    },
+    "CREDS_KEY": {
+      "description": "64-character hex key that encrypts credentials stored in MongoDB.",
+      "generate": "hex64"
+    },
+    "DOMAIN_CLIENT": {
+      "description": "Public URL of the web client. Set to your domain or public IP in production.",
+      "value": "http://localhost:3080"
+    },
+    "DOMAIN_SERVER": {
+      "description": "Public URL of the backend API server. Set to your domain or public IP in production.",
+      "value": "http://localhost:3080"
+    },
+    "JWT_REFRESH_SECRET": {
+      "description": "Secret key used to sign and verify refresh tokens.",
+      "generate": "hex64"
+    },
+    "JWT_SECRET": {
+      "description": "Secret key used to sign and verify JSON Web Tokens.",
+      "generate": "hex64"
+    },
+    "SESSION_COOKIE_SECURE": {
+      "description": "Mark auth cookies secure. Default false for local HTTP; set to true when serving over HTTPS.",
+      "value": "false"
+    }
+  },
+  "firstRun": [
+    "Set DOMAIN_CLIENT and DOMAIN_SERVER in .env to your public URL (e.g. http://<your-server>:3080) before starting, and set SESSION_COOKIE_SECURE=true when serving over HTTPS.",
+    "Open http://<your-server>:3080 right after start and register; the first registered user automatically becomes the system administrator.",
+    "Set ALLOW_REGISTRATION=false in .env and restart containers (docker compose up -d) to disable open registration and prevent unauthorized accounts."
+  ],
+  "source": {
+    "url": "https://github.com/danny-avila/LibreChat/blob/main/docker-compose.yml",
+    "notes": "Official compose. Image pinned to v0.8.8; secrets, cookies, and public domain URLs moved to .env; search and vector RAG disabled to run within 2 CPU / 4 GB without external AI keys."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T22:05:26Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 454,
+    "readySec": 10,
+    "peakMemMb": 1934,
+    "containersCount": 2,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/librechat-ai/librechat:v0.8.8",
+        "digest": "sha256:5b706bcee1ca154a1e2987303aaeca0eb27f97919cccee4bb604226c2f8abf61"
+      },
+      {
+        "image": "mongo:8.0.20",
+        "digest": "sha256:098862b1339f031900ca66cf8fef799e616d6324fa41b9a263f2ec899552c1ef"
+      }
+    ],
+    "recipeHash": "e2f4c76e58a262e8"
+  }
+}

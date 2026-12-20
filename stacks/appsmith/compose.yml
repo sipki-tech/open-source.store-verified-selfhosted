@@ -1,0 +1,19 @@
+services:
+  appsmith:
+    image: appsmith/appsmith-ce:v2.5.1
+    ports:
+      - "8080:80"
+    environment:
+      APPSMITH_ENCRYPTION_PASSWORD: ${APPSMITH_ENCRYPTION_PASSWORD}
+      APPSMITH_ENCRYPTION_SALT: ${APPSMITH_ENCRYPTION_SALT}
+    volumes:
+      - appsmith-stacks:/appsmith-stacks
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:80/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  appsmith-stacks:

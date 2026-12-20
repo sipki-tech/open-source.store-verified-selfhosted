@@ -1,0 +1,26 @@
+services:
+  linkstack:
+    image: linkstackorg/linkstack:v4.8.8
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      SERVER_ADMIN: ${SERVER_ADMIN}
+      HTTP_SERVER_NAME: ${HTTP_SERVER_NAME}
+      HTTPS_SERVER_NAME: ${HTTPS_SERVER_NAME}
+      APP_URL: ${APP_URL}
+      LOG_LEVEL: info
+      PHP_MEMORY_LIMIT: 256M
+      UPLOAD_MAX_FILESIZE: 8M
+      TZ: UTC
+    volumes:
+      - linkstack_data:/htdocs
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f -L http://localhost/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  linkstack_data:

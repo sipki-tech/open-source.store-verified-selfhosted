@@ -1,0 +1,81 @@
+{
+  "slug": "duplicati",
+  "name": "Duplicati",
+  "version": "2.4.1.0",
+  "license": "LGPL-2.1",
+  "categorySlug": "backup",
+  "categoryName": "Backup Solutions",
+  "replaces": [
+    "Acronis Cyber Protect Home Office",
+    "Backblaze",
+    "Carbonite",
+    "CrashPlan",
+    "IDrive",
+    "Apple Time Machine"
+  ],
+  "replacesSlugs": [
+    "acronis",
+    "backblaze",
+    "carbonite",
+    "crashplan",
+    "idrive",
+    "time-machine"
+  ],
+  "githubUrl": "https://github.com/duplicati/duplicati",
+  "websiteUrl": "https://www.duplicati.com",
+  "toolUrl": "https://open-source.store/tools/duplicati",
+  "installGuideUrl": "https://open-source.store/tools/duplicati#install",
+  "port": 8200,
+  "extraPorts": [],
+  "env": {
+    "DUPLICATI_ALLOWED_HOSTNAMES": {
+      "description": "Semicolon-separated hostnames you use to open the UI; set your public domain.",
+      "value": "localhost"
+    },
+    "DUPLICATI_PASSWORD": {
+      "description": "Administrator password for the web interface.",
+      "generate": "password"
+    },
+    "SETTINGS_ENCRYPTION_KEY": {
+      "description": "64-character hex key that encrypts the internal settings database.",
+      "generate": "hex64"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8200 and sign in with DUPLICATI_PASSWORD from .env. Accessing by raw IP works without extra configuration; if opening by a domain name, add your domain to DUPLICATI_ALLOWED_HOSTNAMES in .env. Note that DUPLICATI__WEBSERVICE_PASSWORD from .env resets the UI password on every container restart: keep using the .env password, or remove DUPLICATI__WEBSERVICE_PASSWORD from compose.yml after first sign-in to keep a password changed in the UI.",
+    "Save your SETTINGS_ENCRYPTION_KEY from .env; it is required to decrypt the configuration database if the container is recreated.",
+    "The ./source folder is an empty bind mount by default: edit compose.yml to mount the directories you want to back up (e.g. /srv/data:/source:ro) or place data in ./source, then run docker compose up -d again. Afterwards, click 'Add backup' in the web interface to configure backup jobs from /source."
+  ],
+  "source": {
+    "url": "https://docs.duplicati.com/platform-specific-guides/using-duplicati-from-docker",
+    "notes": "Official Duplicati image pinned to 2.4.1.0. WEBSERVICE_INTERFACE=any as in upstream's Docker image; web UI password, settings encryption key, and allowed hostnames set via env; ./source read-only mount empty by default."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-10-31T23:12:33Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 79,
+    "readySec": 3,
+    "peakMemMb": 1360,
+    "containersCount": 1,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "duplicati/duplicati:2.4.1.0",
+        "digest": "sha256:5df64d95abd79ddaa41897a6c234c956d6de03df767a1b8eb8c5baecf3162bbf"
+      }
+    ],
+    "recipeHash": "39f7173c32beee48"
+  }
+}

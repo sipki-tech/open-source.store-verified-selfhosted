@@ -1,0 +1,86 @@
+services:
+  writefreely-web:
+    image: ghcr.io/writefreely/writefreely:v0.17.1
+    ports:
+      - "8080:8080"
+    depends_on:
+      writefreely-db:
+        condition: service_healthy
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      DB_PASSWORD: ${DB_PASSWORD}
+      APP_URL: ${APP_URL}
+    volumes:
+      - web-keys:/go/keys
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        cat <<EOF > /go/config.ini
+        [server]
+        port = 8080
+        bind = 0.0.0.0
+        keys_parent_dir = /go
+
+        [database]
+        type = mysql
+        username = writefreely
+        password = ${DB_PASSWORD}
+        database = writefreely
+        host = writefreely-db
+        port = 3306
+
+        [app]
+        site_name = WriteFreely
+        site_description = A clean, minimalist publishing platform made for writers.
+        host = ${APP_URL}
+        theme = write
+        single_user = false
+        open_registration = false
+        min_username_len = 3
+        max_blogs = 1
+        federation = true
+        public_stats = true
+        private = false
+        local_timeline = true
+        EOF
+
+        if [ ! -f /go/keys/email.aes256 ]; then
+          /go/cmd/writefreely/writefreely -c /go/config.ini --gen-keys
+        fi
+
+        if [ ! -f /go/keys/.db_initialized ]; then
+          /go/cmd/writefreely/writefreely -c /go/config.ini --init-db
+          /go/cmd/writefreely/writefreely -c /go/config.ini --create-admin "wfadmin:${ADMIN_PASSWORD}"
+          touch /go/keys/.db_initialized
+        fi
+
+        exec /go/cmd/writefreely/writefreely -c /go/config.ini
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8080/ >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    restart: always
+
+  writefreely-db:
+    image: mariadb:10.11
+    environment:
+      MYSQL_DATABASE: writefreely
+      MYSQL_USER: writefreely
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u $$MYSQL_USER -p$$MYSQL_PASSWORD || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    restart: always
+
+volumes:
+  web-keys:
+  db-data:

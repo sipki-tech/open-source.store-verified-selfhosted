@@ -1,0 +1,85 @@
+{
+  "slug": "grafana",
+  "name": "Grafana",
+  "version": "13.3.0",
+  "license": "AGPL-3.0",
+  "categorySlug": "apm",
+  "categoryName": "Application Performance Monitoring",
+  "replaces": [
+    "Coralogix",
+    "Databox",
+    "Looker",
+    "New Relic",
+    "Paessler PRTG",
+    "Power BI",
+    "Splunk",
+    "Tableau"
+  ],
+  "replacesSlugs": [
+    "coralogix",
+    "databox",
+    "looker",
+    "new-relic",
+    "paessler-prtg",
+    "power-bi",
+    "splunk",
+    "tableau"
+  ],
+  "githubUrl": "https://github.com/grafana/grafana",
+  "websiteUrl": "https://grafana.com",
+  "toolUrl": "https://open-source.store/tools/grafana",
+  "installGuideUrl": "https://open-source.store/tools/grafana#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "GF_SECURITY_ADMIN_PASSWORD": {
+      "description": "Initial password for the default admin user account.",
+      "generate": "password"
+    },
+    "GF_SECURITY_SECRET_KEY": {
+      "description": "Secret key used for signing session cookies and encrypting data source secrets.",
+      "generate": "hex32"
+    },
+    "GF_SERVER_ROOT_URL": {
+      "description": "Public URL where Grafana is reached (e.g. http://<your-server>:3000 or https://grafana.example.com); set this to your server's public URL.",
+      "value": "http://localhost:3000"
+    }
+  },
+  "firstRun": [
+    "Set GF_SERVER_ROOT_URL in .env to your public URL (e.g. http://<your-server>:3000 or https://grafana.example.com).",
+    "Open http://<your-server>:3000 and sign in as admin using the generated GF_SECURITY_ADMIN_PASSWORD from .env.",
+    "Add your first data source under Connections → Data sources (such as Prometheus, Loki, or PostgreSQL) and create dashboards."
+  ],
+  "source": {
+    "url": "https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/",
+    "notes": "Official compose with a named volume. Uses the open-source grafana/grafana image pinned to 13.3.0 instead of grafana-enterprise, healthcheck added, root URL, encryption secret key, and initial admin password moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T00:49:00Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 52,
+    "readySec": 3,
+    "peakMemMb": 1737,
+    "containersCount": 1,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "grafana/grafana:13.3.0",
+        "digest": "sha256:488984b716c0862639f91a698adbe2862677a5a07bad42da5f03f3030883b205"
+      }
+    ],
+    "recipeHash": "ad34508f075ee493"
+  }
+}

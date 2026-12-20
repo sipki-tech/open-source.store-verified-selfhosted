@@ -1,0 +1,75 @@
+{
+  "slug": "qdrant",
+  "name": "Qdrant",
+  "version": "1.20.0",
+  "license": "Apache-2.0",
+  "categorySlug": "vector-db",
+  "categoryName": "Vector Databases",
+  "replaces": [
+    "Elasticsearch Vector",
+    "Pinecone",
+    "Qdrant Cloud",
+    "Vespa Cloud",
+    "Weaviate Cloud",
+    "Milvus Zilliz"
+  ],
+  "replacesSlugs": [
+    "elasticsearch-vector",
+    "pinecone",
+    "qdrant-cloud",
+    "vespa-cloud",
+    "weaviate-cloud",
+    "zilliz"
+  ],
+  "githubUrl": "https://github.com/qdrant/qdrant",
+  "websiteUrl": "https://qdrant.tech/",
+  "toolUrl": "https://open-source.store/tools/qdrant",
+  "installGuideUrl": "https://open-source.store/tools/qdrant#install",
+  "port": 6333,
+  "extraPorts": [
+    6334
+  ],
+  "env": {
+    "QDRANT_API_KEY": {
+      "description": "API key for authenticating REST and gRPC requests to Qdrant.",
+      "generate": "hex32"
+    }
+  },
+  "firstRun": [
+    "Qdrant starts with an empty vector database and listens on http://127.0.0.1:6333 (REST API and web UI at /dashboard) and port 6334 (gRPC API). Ports are bound to 127.0.0.1: access from outside <your-server> via an SSH tunnel (ssh -L 6333:127.0.0.1:6333 user@<your-server>) or place an authenticating reverse proxy with TLS in front of it.",
+    "Authenticate API requests using the generated QDRANT_API_KEY from .env via the 'api-key: <key>' header or 'Authorization: Bearer <key>'.",
+    "Access the web dashboard at http://127.0.0.1:6333/dashboard or connect using official client libraries (Python, TypeScript, Go, Rust, Java, C#) to create collections and query vectors."
+  ],
+  "source": {
+    "url": "https://qdrant.tech/documentation/installation/",
+    "notes": "Official Docker setup from Qdrant documentation. Image pinned to v1.20.0, API key configured via QDRANT__SERVICE__API_KEY in .env, data directory mounted to named volume, and bound to 127.0.0.1 per step 4a."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T00:51:43Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 62,
+    "readySec": 0,
+    "peakMemMb": 245,
+    "containersCount": 1,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "qdrant/qdrant:v1.20.0",
+        "digest": "sha256:9bfc89f9914fc14876a88c05270685921a55b8877b254a98bcc1cc2f0a424cd2"
+      }
+    ],
+    "recipeHash": "781707736409bd3b"
+  }
+}

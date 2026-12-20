@@ -1,0 +1,22 @@
+services:
+  databend:
+    image: datafuselabs/databend:v1.2.881
+    ports:
+      - "8000:8000"
+    environment:
+      QUERY_DEFAULT_USER: ${QUERY_DEFAULT_USER}
+      QUERY_DEFAULT_PASSWORD: ${QUERY_DEFAULT_PASSWORD}
+      QUERY_STORAGE_TYPE: fs
+    volumes:
+      - databend-data:/var/lib/databend
+      - databend-logs:/var/log/databend
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  databend-data:
+  databend-logs:

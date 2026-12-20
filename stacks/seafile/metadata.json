@@ -1,0 +1,105 @@
+{
+  "slug": "seafile",
+  "name": "Seafile",
+  "version": "13.0.28",
+  "license": "GPL-2.0",
+  "categorySlug": "cloud-storage",
+  "categoryName": "Cloud Storage & Sync",
+  "replaces": [
+    "Box",
+    "Dropbox",
+    "Google Drive",
+    "Apple iCloud Drive",
+    "Mega",
+    "Microsoft OneDrive",
+    "pCloud",
+    "Sync.com"
+  ],
+  "replacesSlugs": [
+    "box",
+    "dropbox",
+    "google-drive",
+    "icloud",
+    "mega",
+    "onedrive",
+    "pcloud",
+    "sync-com"
+  ],
+  "githubUrl": "https://github.com/haiwen/seafile",
+  "websiteUrl": "https://www.seafile.com",
+  "toolUrl": "https://open-source.store/tools/seafile",
+  "installGuideUrl": "https://open-source.store/tools/seafile#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "DB_PASSWORD": {
+      "description": "Password for the seafile database user.",
+      "generate": "password"
+    },
+    "INIT_SEAFILE_ADMIN_PASSWORD": {
+      "description": "Initial password for the default admin account.",
+      "generate": "password"
+    },
+    "JWT_PRIVATE_KEY": {
+      "description": "Secret key for signing internal tokens and session data.",
+      "generate": "hex64"
+    },
+    "MYSQL_ROOT_PASSWORD": {
+      "description": "Root password of the bundled MariaDB database.",
+      "generate": "password"
+    },
+    "REDIS_PASSWORD": {
+      "description": "Password for the bundled Redis cache service.",
+      "generate": "password"
+    },
+    "SEAFILE_SERVER_HOSTNAME": {
+      "description": "Public domain or IP where Seafile is reached (e.g. seafile.example.com or your server IP); set this to your server's public domain or IP so file download and upload links resolve correctly.",
+      "value": "127.0.0.1"
+    }
+  },
+  "firstRun": [
+    "Set SEAFILE_SERVER_HOSTNAME in .env to <your-server>:8080 when accessing port 8080 directly (or seafile.example.com behind a reverse proxy) and run docker compose up -d to apply the change.",
+    "Open http://<your-server>:8080 and sign in with admin@example.com and the generated INIT_SEAFILE_ADMIN_PASSWORD from .env.",
+    "Change the administrator password right away under System Admin → Users, and review registration and notification settings under System Admin → Settings."
+  ],
+  "source": {
+    "url": "https://manual.seafile.com/13.0/repo/docker/ce/seafile-server.yml",
+    "notes": "Official Seafile 13.0 CE compose. Images pinned to concrete tags (13.0.28, 10.11.19, 7.4-alpine); exposed web port directly without Caddy Docker proxy; disabled optional SeaDoc collaborative editor; replaced hard-coded localhost/127.0.0.1 with SEAFILE_SERVER_HOSTNAME in .env; moved database, redis, and admin passwords and JWT key to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T09:51:44Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 34,
+    "readySec": 12,
+    "peakMemMb": 2110,
+    "containersCount": 3,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "seafileltd/seafile-mc:13.0.28",
+        "digest": "sha256:b0c90832126bf432db908449f1bb450211e6bbf75a2193bab3399e2a9636eccf"
+      },
+      {
+        "image": "mariadb:10.11.19",
+        "digest": "sha256:d769e37960821dfdcf096954f6e7ac89f747e116c1bba98e48edd265dfc7deae"
+      },
+      {
+        "image": "redis:7.4-alpine",
+        "digest": "sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f"
+      }
+    ],
+    "recipeHash": "03ba99d0de0f0c4a"
+  }
+}

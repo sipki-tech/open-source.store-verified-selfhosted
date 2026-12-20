@@ -1,0 +1,91 @@
+{
+  "slug": "nocobase",
+  "name": "NocoBase",
+  "version": "2.2.37",
+  "license": "LicenseRef-NocoBase-License-Agreement",
+  "categorySlug": "internal-tools",
+  "categoryName": "Internal Tool Builders",
+  "replaces": [
+    "Airplane",
+    "Airtable",
+    "AppSheet",
+    "OutSystems",
+    "Power Apps",
+    "Retool",
+    "Stackby"
+  ],
+  "replacesSlugs": [
+    "airplane",
+    "airtable",
+    "appsheet",
+    "outsystems",
+    "power-apps",
+    "retool",
+    "stackby"
+  ],
+  "githubUrl": "https://github.com/nocobase/nocobase",
+  "websiteUrl": "https://www.nocobase.com",
+  "toolUrl": "https://open-source.store/tools/nocobase",
+  "installGuideUrl": "https://open-source.store/tools/nocobase#install",
+  "port": 13000,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_EMAIL": {
+      "description": "Email address for the initial root administrator account.",
+      "value": "admin@nocobase.com"
+    },
+    "ADMIN_PASSWORD": {
+      "description": "Password for the initial root administrator account.",
+      "generate": "password"
+    },
+    "APP_KEY": {
+      "description": "Secret key used to generate tokens and secure application data.",
+      "generate": "hex64"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the bundled PostgreSQL database.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:13000 in your browser and sign in with the ADMIN_EMAIL and generated ADMIN_PASSWORD from .env.",
+    "Change the administrator password right away under Personal Settings.",
+    "Open Settings → Authentication → Password and turn off 'Allow to sign up' before exposing the server, as public registration is enabled by default."
+  ],
+  "source": {
+    "url": "https://docs.nocobase.com/welcome/getting-started/installation/docker-compose",
+    "notes": "Official Docker Compose setup with PostgreSQL using the upstream-recommended full image (includes database clients and LibreOffice for backup/migration plugins and PDF template printing). Pinned images to 2.2.37-full and 16-alpine; database password, admin credentials, and application key moved to environment variables."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T04:55:04Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 122,
+    "readySec": 16,
+    "peakMemMb": 1784,
+    "containersCount": 2,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      },
+      {
+        "image": "nocobase/nocobase:2.2.37-full",
+        "digest": "sha256:4d219e0965c3f36b35d94da301188455a8aa18a70eb92f6a99eeea16f9b04298"
+      }
+    ],
+    "recipeHash": "4d47da0f0ff38970"
+  }
+}

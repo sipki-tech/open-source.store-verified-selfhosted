@@ -1,0 +1,105 @@
+{
+  "slug": "planka",
+  "name": "Planka",
+  "version": "2.2.1",
+  "license": "LicenseRef-Planka-Community-License-1.1",
+  "categorySlug": "kanban",
+  "categoryName": "Kanban Boards",
+  "replaces": [
+    "ClickUp",
+    "KanbanFlow",
+    "Kanban Tool",
+    "Planview LeanKit",
+    "MeisterTask",
+    "Pipefy",
+    "SwiftKanban",
+    "Trello"
+  ],
+  "replacesSlugs": [
+    "clickup",
+    "kanbanflow",
+    "kanbantool",
+    "leankit",
+    "meistertask",
+    "pipefy",
+    "swiftkanban",
+    "trello"
+  ],
+  "githubUrl": "https://github.com/plankanban/planka",
+  "websiteUrl": "https://planka.app",
+  "toolUrl": "https://open-source.store/tools/planka",
+  "installGuideUrl": "https://open-source.store/tools/planka#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "BASE_URL": {
+      "description": "Public base URL where Planka is accessed; set to your server's public domain or IP in production.",
+      "value": "http://localhost:3000"
+    },
+    "DEFAULT_ADMIN_EMAIL": {
+      "description": "Email address for the initial administrator account.",
+      "value": "admin@example.com"
+    },
+    "DEFAULT_ADMIN_NAME": {
+      "description": "Display name of the initial administrator account.",
+      "value": "Admin"
+    },
+    "DEFAULT_ADMIN_PASSWORD": {
+      "description": "Initial password for the administrator account.",
+      "generate": "password"
+    },
+    "DEFAULT_ADMIN_USERNAME": {
+      "description": "Username of the initial administrator account.",
+      "value": "admin"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the PostgreSQL database.",
+      "generate": "password"
+    },
+    "SECRET_KEY": {
+      "description": "Secret encryption key used to sign JWT access tokens and session data.",
+      "generate": "hex64"
+    }
+  },
+  "firstRun": [
+    "Set BASE_URL in .env to your server's public URL (e.g. http://<your-server>:3000) before accessing Planka in production.",
+    "Open http://<your-server>:3000 in your browser and sign in using the administrator email (admin@example.com) and the password generated in DEFAULT_ADMIN_PASSWORD in .env.",
+    "Accept the terms and conditions on first login, then change your password under user profile settings."
+  ],
+  "source": {
+    "url": "https://github.com/plankanban/planka/blob/master/docker-compose.yml",
+    "notes": "Official compose. Image pinned to 2.2.1; database password, secret key, and admin credentials moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T02:09:59Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 33,
+    "readySec": 6,
+    "peakMemMb": 1461,
+    "containersCount": 2,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/plankanban/planka:2.2.1",
+        "digest": "sha256:125f45330853210c678fed1132bedc0912b4a11a27779b79802fbca108e069e2"
+      },
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      }
+    ],
+    "recipeHash": "0eb13bd5ea2d4e7f"
+  }
+}

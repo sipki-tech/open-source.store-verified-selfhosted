@@ -1,0 +1,103 @@
+{
+  "slug": "mediawiki",
+  "name": "MediaWiki",
+  "version": "1.46.2",
+  "license": "GPL-2.0",
+  "categorySlug": "docs-wiki",
+  "categoryName": "Docs & Wikis",
+  "replaces": [
+    "Almanac",
+    "Coda",
+    "Flowlu",
+    "KnowledgeOwl",
+    "Nuclino",
+    "Slab",
+    "YouNeedAWiki"
+  ],
+  "replacesSlugs": [
+    "almanac",
+    "coda",
+    "flowlu",
+    "knowledgeowl",
+    "nuclino",
+    "slab",
+    "youneedawiki"
+  ],
+  "githubUrl": "https://github.com/wikimedia/mediawiki",
+  "websiteUrl": "https://www.mediawiki.org",
+  "toolUrl": "https://open-source.store/tools/mediawiki",
+  "installGuideUrl": "https://open-source.store/tools/mediawiki#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "MARIADB_ROOT_PASSWORD": {
+      "description": "Root administrative password for the MariaDB database server.",
+      "generate": "password"
+    },
+    "MEDIAWIKI_ADMIN_PASSWORD": {
+      "description": "Password for the initial administrator account created at startup.",
+      "generate": "password"
+    },
+    "MEDIAWIKI_ADMIN_USER": {
+      "description": "Username for the initial administrator account created at startup.",
+      "value": "Admin"
+    },
+    "MEDIAWIKI_DB_PASSWORD": {
+      "description": "Password for the MediaWiki database user.",
+      "generate": "password"
+    },
+    "MEDIAWIKI_SECRET_KEY": {
+      "description": "Cryptographic secret key used by MediaWiki for signing sessions and tokens.",
+      "generate": "hex64"
+    },
+    "MEDIAWIKI_SITE_NAME": {
+      "description": "Name of the wiki displayed in page titles and navigation.",
+      "value": "MediaWiki"
+    },
+    "MEDIAWIKI_SITE_URL": {
+      "description": "Public URL where MediaWiki is accessible (e.g. http://<your-server>:8080); set this to your server's public URL.",
+      "value": "http://localhost:8080"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080 and sign in with username Admin and the password generated in MEDIAWIKI_ADMIN_PASSWORD in your .env file.",
+    "Set MEDIAWIKI_SITE_URL in .env to your public URL (e.g. http://<your-server>:8080 or https://wiki.example.com).",
+    "By default, anonymous account creation and editing are disabled; modify LocalSettings.php to enable public contributions if desired."
+  ],
+  "source": {
+    "url": "https://github.com/docker-library/docs/blob/master/mediawiki/README.md",
+    "notes": "Official MediaWiki Apache image with MariaDB 11.4; automated initial installation via maintenance/run.php install, database passwords and site URL moved to .env, and healthchecks added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T02:29:09Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 45,
+    "readySec": 9,
+    "peakMemMb": 1978,
+    "containersCount": 2,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "mariadb:11.4.13",
+        "digest": "sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620"
+      },
+      {
+        "image": "mediawiki:1.46.2",
+        "digest": "sha256:13e538ae39045e78a7219269d036db3328f980f1a94ef1faabde075ba46eeb59"
+      }
+    ],
+    "recipeHash": "bad3ac43e68c8b7a"
+  }
+}

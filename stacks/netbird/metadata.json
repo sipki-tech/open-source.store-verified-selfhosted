@@ -1,0 +1,98 @@
+{
+  "slug": "netbird",
+  "name": "Netbird",
+  "version": "0.82.0",
+  "license": "AGPL-3.0-only",
+  "categorySlug": "vpn",
+  "categoryName": "VPN & Mesh Networks",
+  "replaces": [
+    "Appgate",
+    "Cisco Secure Access",
+    "Cloudflare Tunnel",
+    "Twingate",
+    "Zerotier"
+  ],
+  "replacesSlugs": [
+    "appgate",
+    "cisco-secure-access",
+    "cloudflare-tunnel",
+    "twingate",
+    "zerotier"
+  ],
+  "githubUrl": "https://github.com/netbirdio/netbird",
+  "websiteUrl": "https://netbird.io/",
+  "toolUrl": "https://open-source.store/tools/netbird",
+  "installGuideUrl": "https://open-source.store/tools/netbird#install",
+  "port": 8080,
+  "extraPorts": [
+    3478
+  ],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Password used by smoke tests to create the initial admin user via /api/setup.",
+      "generate": "password"
+    },
+    "NETBIRD_AUTH_SECRET": {
+      "description": "Shared secret for relay authentication.",
+      "generate": "hex32"
+    },
+    "NETBIRD_DATASTORE_ENCRYPTION_KEY": {
+      "description": "Key that encrypts the SQLite datastore.",
+      "generate": "base64-32"
+    },
+    "NETBIRD_SESSION_COOKIE_ENCRYPTION_KEY": {
+      "description": "Key that encrypts embedded IdP session cookies.",
+      "generate": "base64-32"
+    },
+    "NETBIRD_URL": {
+      "description": "Public URL where NetBird is reached (e.g. https://netbird.example.com); set this to your server's public URL.",
+      "value": "http://localhost:8080"
+    }
+  },
+  "firstRun": [
+    "Terminate TLS on your own reverse proxy (443 -> 127.0.0.1:8080, with WebSocket and gRPC/HTTP2 support) and set NETBIRD_URL=https://<your-domain> (the same value in the OIDC issuer/redirects); Caddy serves plain HTTP on host port 8080 only and the dashboard login needs HTTPS in the browser.",
+    "Edit .env to set NETBIRD_URL to the public URL, then run docker compose up -d.",
+    "Immediately open that URL, which redirects to /setup, and create the first admin account (the first visitor claims it).",
+    "Open 3478/udp in the firewall."
+  ],
+  "source": {
+    "url": "https://github.com/netbirdio/netbird/blob/main/infrastructure_files/getting-started.sh",
+    "notes": "Official quickstart architecture pinned to netbird-server 0.82.0 and dashboard v2.96.0. Upstream's built-in Traefik with Let's Encrypt TLS and ports 80/443 was replaced by a plain-HTTP Caddy on 8080 (no TLS or ACME included, bring your own HTTPS proxy; proxy/CrowdSec options not included). Uses combined netbird-server (management, signal, relay, embedded Dex IdP) with dashboard and Caddy reverse proxy; STUN (3478/udp) published; secrets moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T04:32:13Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 22,
+    "readySec": 16,
+    "peakMemMb": 1375,
+    "containersCount": 3,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "netbirdio/netbird-server:0.82.0",
+        "digest": "sha256:7b5b53b2dc8bc25639f791cf72d47cf86911894ff3f8a97cb79bab9be958109c"
+      },
+      {
+        "image": "caddy:2.11.7-alpine",
+        "digest": "sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5"
+      },
+      {
+        "image": "netbirdio/dashboard:v2.96.0",
+        "digest": "sha256:340b13c00b84349572a2acc5605e907cb09250a9e6461c757097eabdb8e02f2c"
+      }
+    ],
+    "recipeHash": "b91539ce0d4426f6"
+  }
+}

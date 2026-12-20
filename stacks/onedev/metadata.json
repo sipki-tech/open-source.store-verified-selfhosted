@@ -1,0 +1,69 @@
+{
+  "slug": "onedev",
+  "name": "OneDev",
+  "version": "17.0.2",
+  "license": "MIT",
+  "categorySlug": "git-platforms",
+  "categoryName": "Git Platforms",
+  "replaces": [
+    "AWS CodeCommit",
+    "Azure DevOps"
+  ],
+  "replacesSlugs": [
+    "aws-codecommit",
+    "azure-devops"
+  ],
+  "githubUrl": "https://github.com/theonedev/onedev",
+  "websiteUrl": "https://github.com/theonedev/onedev",
+  "toolUrl": "https://open-source.store/tools/onedev",
+  "installGuideUrl": "https://open-source.store/tools/onedev#install",
+  "port": 6610,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Initial administrator password for OneDev.",
+      "generate": "password"
+    },
+    "SERVER_URL": {
+      "description": "Public URL where OneDev is reached (e.g. https://onedev.example.com); set this to your server's public URL.",
+      "value": "http://localhost:6610"
+    }
+  },
+  "firstRun": [
+    "Set SERVER_URL in .env to your public URL (e.g. http://<your-server>:6610 or https://onedev.example.com) before starting.",
+    "Open http://<your-server>:6610 and sign in as admin with the generated ADMIN_PASSWORD from .env; update your profile or credentials under My Profile.",
+    "Right after start, sign in as admin and go to Administration → Security Setting, untick \"Enable Account Self Sign-Up\" (anonymous access is already off); create users manually or re-enable signup only with an allowed email domain"
+  ],
+  "source": {
+    "url": "https://docs.onedev.io/installation-guide/run-as-docker-container",
+    "notes": "Official Docker server image with unattended admin setup and embedded database. Image pinned to 17.0.2; initial_server_url moved to .env; docker.sock dropped (host Docker execution for CI/CD jobs disabled; use remote agents) and Git SSH port 6611 dropped (use HTTP/HTTPS cloning)."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T05:18:32Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 358,
+    "readySec": 10,
+    "peakMemMb": 3709,
+    "containersCount": 1,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "1dev/server:17.0.2",
+        "digest": "sha256:a198460c10b6ef76780a169bc94df9751ebf0a4fdc4cf2d0d093ff76543168d4"
+      }
+    ],
+    "recipeHash": "6e532e39e50467e1"
+  }
+}

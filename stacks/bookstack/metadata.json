@@ -1,0 +1,97 @@
+{
+  "slug": "bookstack",
+  "name": "BookStack",
+  "version": "26.09.2",
+  "license": "MIT",
+  "categorySlug": "team-wiki",
+  "categoryName": "Team Wikis & Knowledge",
+  "replaces": [
+    "Archbee",
+    "Confluence",
+    "Document360",
+    "GitBook",
+    "Guru",
+    "Kipwise",
+    "Notion",
+    "Slite"
+  ],
+  "replacesSlugs": [
+    "archbee",
+    "confluence",
+    "document360",
+    "gitbook",
+    "guru",
+    "kipwise",
+    "notion",
+    "slite"
+  ],
+  "githubUrl": "https://github.com/BookStackApp/BookStack",
+  "websiteUrl": "https://www.bookstackapp.com",
+  "toolUrl": "https://open-source.store/tools/bookstack",
+  "installGuideUrl": "https://open-source.store/tools/bookstack#install",
+  "port": 6875,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Password used by smoke tests to configure the administrator account.",
+      "generate": "password"
+    },
+    "APP_KEY": {
+      "description": "Random 32-byte key that encrypts sessions and stored secrets.",
+      "generate": "base64-32"
+    },
+    "APP_URL": {
+      "description": "Public URL where BookStack is accessible; set to your public URL (e.g. http://<your-server>:6875 or https://wiki.example.com) for links, images, and redirects.",
+      "value": "http://localhost:6875"
+    },
+    "DB_PASSWORD": {
+      "description": "Password BookStack uses for its MariaDB database.",
+      "generate": "password"
+    },
+    "DB_ROOT_PASSWORD": {
+      "description": "Root password of the bundled MariaDB database.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Set APP_URL in .env to your public URL (e.g. http://<your-server>:6875 or https://wiki.example.com), then run docker compose up -d to apply it; if content already exists, also run: docker compose exec bookstack php /app/www/artisan bookstack:update-url <old-url> <new-url>",
+    "Open that URL and sign in as admin@admin.com / password.",
+    "Change the email and password immediately under Edit Profile."
+  ],
+  "source": {
+    "url": "https://github.com/linuxserver/docker-bookstack/blob/master/README.md",
+    "notes": "LinuxServer.io compose (the Docker image BookStack's install docs point to) with a bundled linuxserver/mariadb; images pinned, app key and passwords moved to .env, healthchecks added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-10-24T09:54:05Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 90,
+    "readySec": 19,
+    "peakMemMb": 1404,
+    "containersCount": 2,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "lscr.io/linuxserver/mariadb:11.8.8-r0-ls234",
+        "digest": "sha256:7f993451c80a8984dabda504bce9660f4809f6aa1dc9ae4d534462af7058fd4b"
+      },
+      {
+        "image": "lscr.io/linuxserver/bookstack:v26.09.2-ls292",
+        "digest": "sha256:f9de4213499f892570a93368aded13836c421b0f166f9d85be4d7b223071f7fd"
+      }
+    ],
+    "recipeHash": "6bc5615716d7655b"
+  }
+}

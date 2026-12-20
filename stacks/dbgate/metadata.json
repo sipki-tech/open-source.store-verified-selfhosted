@@ -1,0 +1,73 @@
+{
+  "slug": "dbgate",
+  "name": "DbGate",
+  "version": "7.3.4",
+  "license": "GPL-3.0",
+  "categorySlug": "db-clients",
+  "categoryName": "Database Clients",
+  "replaces": [
+    "DataGrip",
+    "DBVisualizer",
+    "Sequel Ace Pro",
+    "TablePlus"
+  ],
+  "replacesSlugs": [
+    "datagrip",
+    "dbvisualizer",
+    "sequel-ace-pro",
+    "tableplus"
+  ],
+  "githubUrl": "https://github.com/dbgate/dbgate",
+  "websiteUrl": "https://dbgate.org/",
+  "toolUrl": "https://open-source.store/tools/dbgate",
+  "installGuideUrl": "https://open-source.store/tools/dbgate#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "LOGIN": {
+      "description": "Username for web application authentication.",
+      "value": "admin"
+    },
+    "PASSWORD": {
+      "description": "Password for the web application admin account.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:3000 in your browser.",
+    "Sign in with username admin (configured in LOGIN) and the generated PASSWORD from .env.",
+    "Add database connections using the Add Connection button in the web UI, or configure pre-set connections in compose.yml via CONNECTIONS environment variables."
+  ],
+  "source": {
+    "url": "https://hub.docker.com/r/dbgate/dbgate",
+    "notes": "Official Docker setup with named volume for configuration data. Image pinned to 7.3.4, authenticated login enabled via environment variables, and healthcheck added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T21:15:09Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 22,
+    "readySec": 3,
+    "peakMemMb": 1398,
+    "containersCount": 1,
+    "checksPassed": 21,
+    "checksTotal": 21,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "dbgate/dbgate:7.3.4",
+        "digest": "sha256:ac3df6116e3bb15ea0cb7d1fc373c2f5378f42ee5327ff2c6e830e0fc8e86039"
+      }
+    ],
+    "recipeHash": "0910f4c87e047e43"
+  }
+}

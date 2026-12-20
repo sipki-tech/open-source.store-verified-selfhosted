@@ -1,0 +1,17 @@
+services:
+  gladys:
+    image: gladysassistant/gladys:v5.3.1
+    ports:
+      - "80:80"
+    environment:
+      NODE_ENV: production
+      SERVER_PORT: 80
+      TZ: UTC
+      SQLITE_FILE_PATH: /var/lib/gladysassistant/gladys-production.db
+      JWT_SECRET: ${JWT_SECRET}
+    volumes:
+      - gladys-data:/var/lib/gladysassistant
+    restart: always
+
+volumes:
+  gladys-data:

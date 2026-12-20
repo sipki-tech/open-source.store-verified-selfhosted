@@ -1,0 +1,81 @@
+{
+  "slug": "home-assistant",
+  "name": "Home Assistant",
+  "version": "2026.10.4",
+  "license": "Apache-2.0",
+  "categorySlug": "smart-home",
+  "categoryName": "Smart Home & IoT",
+  "replaces": [
+    "Amazon Alexa",
+    "Apple Home",
+    "Aqara Home",
+    "Google Home",
+    "Philips Hue",
+    "Samsung SmartThings",
+    "Tuya Smart",
+    "Xiaomi Home"
+  ],
+  "replacesSlugs": [
+    "amazon-alexa",
+    "apple-home",
+    "aqara-home",
+    "google-home",
+    "philips-hue",
+    "samsung-smartthings",
+    "tuya-smart",
+    "xiaomi-home"
+  ],
+  "githubUrl": "https://github.com/home-assistant/core",
+  "websiteUrl": "https://www.home-assistant.io",
+  "toolUrl": "https://open-source.store/tools/home-assistant",
+  "installGuideUrl": "https://open-source.store/tools/home-assistant#install",
+  "port": 8123,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Password used only by automated smoke checks to complete the onboarding wizard; not read by Home Assistant or compose.yml.",
+      "generate": "password"
+    },
+    "TZ": {
+      "description": "Time zone for Home Assistant.",
+      "value": "UTC"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8123 in your browser immediately after start: the initial onboarding wizard is unauthenticated and open, and ADMIN_PASSWORD is not read by the container.",
+    "Create your administrator account by setting your name, username, and password, then set your home location and unit preferences.",
+    "Add integrations under Settings → Devices & services (without host networking, local discovery, HomeKit, and Google Cast are disabled). Put an HTTPS reverse proxy in front of 8123; login over plain http on a public VPS is cleartext and browsers block the Assist microphone without HTTPS. Proxied requests fail with 400 otherwise: edit /config/configuration.yaml in the homeassistant-config volume (e.g. docker compose exec homeassistant vi /config/configuration.yaml) and list the proxy IP/subnet in trusted_proxies under http: with use_x_forwarded_for: true."
+  ],
+  "source": {
+    "url": "https://www.home-assistant.io/installation/linux",
+    "notes": "Official compose from Linux container docs. Image pinned to 2026.10.4; config stored in a named volume and port 8123 published. ADMIN_PASSWORD is not read by Home Assistant and is only used by smoke checks to complete onboarding immediately. Running without host networking disables automatic mDNS/UPnP discovery, HomeKit, and Google Cast. Privileged mode and the /run/dbus mount were dropped, so Bluetooth and USB radios (Zigbee/Z-Wave) don't work and DHCP discovery is lost."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T01:19:31Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 159,
+    "readySec": 4,
+    "peakMemMb": 1606,
+    "containersCount": 1,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/home-assistant/home-assistant:2026.10.4",
+        "digest": "sha256:23f4dfbb69ce76315dbc4de7915504f1c2dcecd7ca2648113a493a385972e133"
+      }
+    ],
+    "recipeHash": "9341551720352343"
+  }
+}

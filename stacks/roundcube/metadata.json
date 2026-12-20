@@ -1,0 +1,85 @@
+{
+  "slug": "roundcube",
+  "name": "Roundcube",
+  "version": "1.7.5",
+  "license": "GPL-3.0",
+  "categorySlug": "email-clients",
+  "categoryName": "Email Clients & Productivity",
+  "replaces": [
+    "Apple Mail",
+    "Canary Mail",
+    "eM Client",
+    "Mailbird",
+    "Newton Mail",
+    "Microsoft Outlook",
+    "Spark Mail",
+    "Superhuman"
+  ],
+  "replacesSlugs": [
+    "apple-mail",
+    "canary-mail",
+    "em-client",
+    "mailbird",
+    "newton-mail",
+    "outlook",
+    "spark-mail",
+    "superhuman"
+  ],
+  "githubUrl": "https://github.com/roundcube/roundcubemail",
+  "websiteUrl": "https://roundcube.net",
+  "toolUrl": "https://open-source.store/tools/roundcube",
+  "installGuideUrl": "https://open-source.store/tools/roundcube#install",
+  "port": 8000,
+  "extraPorts": [],
+  "env": {
+    "ROUNDCUBEMAIL_DEFAULT_HOST": {
+      "description": "Hostname or IP of the IMAP server (e.g. mail.example.com or tls://mail.example.com).",
+      "value": "mail.example.com"
+    },
+    "ROUNDCUBEMAIL_DES_KEY": {
+      "description": "24-character secret key for session encryption and temporary password storage.",
+      "generate": "password"
+    },
+    "ROUNDCUBEMAIL_SMTP_SERVER": {
+      "description": "Hostname or IP of the SMTP server for outgoing emails.",
+      "value": "mail.example.com"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8000 in your browser to access the Roundcube Webmail login page.",
+    "Configure ROUNDCUBEMAIL_DEFAULT_HOST and ROUNDCUBEMAIL_SMTP_SERVER in .env with the hostnames or IP addresses of your IMAP and SMTP mail servers.",
+    "Log in using the email address and password of an existing user account on your IMAP server."
+  ],
+  "source": {
+    "url": "https://github.com/roundcube/roundcubemail-docker/blob/master/examples/docker-compose-simple.yaml",
+    "notes": "Official Docker Compose setup with SQLite database. Image pinned to 1.7.5-apache; DES key and mail server hostnames moved to .env; healthcheck and persistent database volume added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T21:31:21Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 32,
+    "readySec": 3,
+    "peakMemMb": 1353,
+    "containersCount": 1,
+    "checksPassed": 21,
+    "checksTotal": 21,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "roundcube/roundcubemail:1.7.5-apache",
+        "digest": "sha256:e440257796672b039072bfb09c678984141559f8ff0ddff804bf21e7261d2b65"
+      }
+    ],
+    "recipeHash": "30cacf57580758eb"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "bitwarden",
+  "name": "Bitwarden",
+  "version": "2026.10.1",
+  "license": "AGPL-3.0",
+  "categorySlug": "password-managers",
+  "categoryName": "Password Managers",
+  "replaces": [
+    "1Password",
+    "Dashlane",
+    "Enpass",
+    "Keeper",
+    "LastPass",
+    "NordPass",
+    "RoboForm",
+    "Sticky Password"
+  ],
+  "replacesSlugs": [
+    "1password",
+    "dashlane",
+    "enpass",
+    "keeper",
+    "lastpass",
+    "nordpass",
+    "roboform",
+    "sticky-password"
+  ],
+  "githubUrl": "https://github.com/bitwarden/server",
+  "websiteUrl": "https://bitwarden.com/",
+  "toolUrl": "https://open-source.store/tools/bitwarden",
+  "installGuideUrl": "https://open-source.store/tools/bitwarden#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "BASE_URL": {
+      "description": "Public HTTPS URL of the vault, e.g. https://vault.example.com; browsers require HTTPS to unlock the web vault.",
+      "value": "http://localhost:8080"
+    },
+    "BW_INSTALLATION_ID": {
+      "description": "Installation ID in GUID format obtained from https://bitwarden.com/host.",
+      "value": "11111111-2222-3333-4444-555555555555"
+    },
+    "BW_INSTALLATION_KEY": {
+      "description": "Installation Key string obtained from https://bitwarden.com/host.",
+      "generate": "password"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password for the bundled PostgreSQL database.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Configure BASE_URL in .env with your public HTTPS URL (e.g. https://vault.<your-server>) and put an HTTPS reverse proxy (such as Caddy, Traefik, or Nginx) in front of port 8080; browsers require HTTPS to enable the WebCrypto API needed to unlock the vault.",
+    "Open your public HTTPS URL, click \"Create account\", and register your account immediately; on a fresh install no accounts exist.",
+    "Public registration is open by default: once you have registered, disable open signups by adding globalSettings__disableUserRegistration=true to your compose environment."
+  ],
+  "source": {
+    "url": "https://github.com/bitwarden/self-host/blob/main/bitwarden-lite/docker-compose.yml",
+    "notes": "Official Bitwarden Lite compose with bundled PostgreSQL database, SSL disabled for reverse proxying, and backup service disabled."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T01:12:23Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 621,
+    "readySec": 18,
+    "peakMemMb": 1693,
+    "containersCount": 2,
+    "checksPassed": 16,
+    "checksTotal": 16,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/bitwarden/lite:2026.10.1",
+        "digest": "sha256:f2d693cc9ebf73f22c969dae3c36b3747b06edbd1fe2fca7291e5b61e309b960"
+      },
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      }
+    ],
+    "recipeHash": "02f473991bcc3e0e"
+  }
+}

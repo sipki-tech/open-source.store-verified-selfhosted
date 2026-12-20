@@ -1,0 +1,44 @@
+services:
+  athens:
+    image: ghcr.io/athensresearch/athens:v2.0.0
+    restart: always
+    depends_on:
+      fluree:
+        condition: service_healthy
+    volumes:
+      - athens-logs:/srv/athens/logs
+      - athens-datascript:/srv/athens/datascript
+    environment:
+      - CONFIG_EDN={:password "${ATHENS_PASSWORD}"}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f localhost:3010/health-check || exit 1"]
+      interval: 15s
+      timeout: 60s
+      retries: 10
+      start_period: 15s
+
+  nginx:
+    image: ghcr.io/athensresearch/nginx:v2.0.0
+    restart: always
+    depends_on:
+      athens:
+        condition: service_healthy
+    ports:
+      - "80:80"
+
+  fluree:
+    image: fluree/ledger:1.0.0-beta17
+    restart: always
+    volumes:
+      - fluree-data:/var/lib/fluree
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f localhost:8090/fdb/health || exit 1"]
+      interval: 15s
+      timeout: 30s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  athens-logs:
+  athens-datascript:
+  fluree-data:

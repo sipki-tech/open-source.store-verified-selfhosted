@@ -1,0 +1,87 @@
+{
+  "slug": "piwigo",
+  "name": "Piwigo",
+  "version": "16.4.0",
+  "license": "GPL-2.0",
+  "categorySlug": "photo-backup",
+  "categoryName": "Photo Backup",
+  "replaces": [
+    "Amazon Photos Backup",
+    "Dropbox Photos",
+    "Google Photos App",
+    "iCloud Photos",
+    "OneDrive Photos",
+    "Photobucket",
+    "Amazon Prime Photos"
+  ],
+  "replacesSlugs": [
+    "amazon-photos-backup",
+    "dropbox-photos",
+    "google-photos-app",
+    "icloud-photos",
+    "onedrive-photos",
+    "photobucket",
+    "prime-photos"
+  ],
+  "githubUrl": "https://github.com/Piwigo/Piwigo",
+  "websiteUrl": "https://piwigo.org",
+  "toolUrl": "https://open-source.store/tools/piwigo",
+  "installGuideUrl": "https://open-source.store/tools/piwigo#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "DB_USER_PASSWORD": {
+      "description": "Password for the Piwigo MariaDB database user.",
+      "generate": "password"
+    },
+    "MARIADB_ROOT_PASSWORD": {
+      "description": "Root administrative password for the MariaDB database server.",
+      "generate": "password"
+    },
+    "TIMEZONE": {
+      "description": "Timezone for the application and database container (e.g. UTC).",
+      "value": "UTC"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080 right after starting the container to complete the initial setup wizard (/install.php) before anyone else can claim the administrator account.",
+    "Enter the database connection details: Host 'piwigo-db:3306', User 'piwigodb_user', Database 'piwigodb', and the database password from DB_USER_PASSWORD in your .env file, then configure your administrator account.",
+    "After completing the installation, log into the administration panel and immediately disable public registration under Administration → Configuration → Options → Main (uncheck 'Allow user registration')."
+  ],
+  "source": {
+    "url": "https://raw.githubusercontent.com/Piwigo/piwigo-docker/refs/heads/main/compose.yaml",
+    "notes": "Official compose from Piwigo Docker repository. Pinned images to 16.4.0 and mariadb:11.4.13 with healthchecks added; passwords and timezone moved to .env; volumes converted to named volumes."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T06:23:55Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 57,
+    "readySec": 9,
+    "peakMemMb": 1379,
+    "containersCount": 2,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "mariadb:11.4.13",
+        "digest": "sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620"
+      },
+      {
+        "image": "piwigo/piwigo:16.4.0",
+        "digest": "sha256:26daede316535ba1f6209aa4cd6a2c595b241dbb423e95da8d46f9e7a083ff0c"
+      }
+    ],
+    "recipeHash": "4cca9ecd5e6e6bb0"
+  }
+}

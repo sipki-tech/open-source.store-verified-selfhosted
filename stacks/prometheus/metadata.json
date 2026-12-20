@@ -1,0 +1,58 @@
+{
+  "slug": "prometheus",
+  "name": "Prometheus",
+  "version": "3.15.1",
+  "license": "Apache-2.0",
+  "categorySlug": "monitoring",
+  "categoryName": "Monitoring & Observability",
+  "replaces": [
+    "Datadog"
+  ],
+  "replacesSlugs": [
+    "datadog"
+  ],
+  "githubUrl": "https://github.com/prometheus/prometheus",
+  "websiteUrl": "https://prometheus.io",
+  "toolUrl": "https://open-source.store/tools/prometheus",
+  "installGuideUrl": "https://open-source.store/tools/prometheus#install",
+  "port": 9090,
+  "extraPorts": [],
+  "env": {},
+  "firstRun": [
+    "Prometheus has no built-in authentication. Port 9090 is bound to 127.0.0.1: access it from outside <your-server> through an SSH tunnel (ssh -L 9090:127.0.0.1:9090 user@<your-server>) or place an authenticating reverse proxy with TLS in front of it.",
+    "On a fresh install, access the web UI at http://127.0.0.1:9090 (or http://localhost:9090 via your SSH tunnel) to query PromQL metrics; Status → Targets lists the default active scrape target (Prometheus scraping itself).",
+    "The default configuration scrapes Prometheus itself; because /etc/prometheus/prometheus.yml is not mounted, any edits inside the container are lost on restart. To add custom scrape targets or alerting rules, mount a host configuration file into /etc/prometheus/prometheus.yml in compose.yml and restart Prometheus or reload via SIGHUP (docker compose kill -s HUP prometheus)."
+  ],
+  "source": {
+    "url": "https://prometheus.io/docs/prometheus/latest/installation/",
+    "notes": "Official Docker setup with named volume for TSDB data. Image pinned to v3.15.1, bound to 127.0.0.1 because Prometheus has no native authentication, web lifecycle disabled, and healthcheck added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T08:05:33Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 43,
+    "readySec": 0,
+    "peakMemMb": 288,
+    "containersCount": 1,
+    "checksPassed": 16,
+    "checksTotal": 16,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "prom/prometheus:v3.15.1",
+        "digest": "sha256:fa3302279710be2f21a8301ec17a8b4f2301fd829bd113839b3b6b02b6f191a2"
+      }
+    ],
+    "recipeHash": "97fecd2a15f92dc2"
+  }
+}

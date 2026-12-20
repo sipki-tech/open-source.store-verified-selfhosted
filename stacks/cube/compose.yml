@@ -1,0 +1,39 @@
+services:
+  cube:
+    image: cubejs/cube:v1.6.75
+    ports:
+      - "4000:4000"
+    environment:
+      CUBEJS_DEV_MODE: "false"
+      CUBEJS_CACHE_AND_QUEUE_DRIVER: memory
+      CUBEJS_DB_TYPE: postgres
+      CUBEJS_DB_HOST: db
+      CUBEJS_DB_PORT: "5432"
+      CUBEJS_DB_NAME: cubedb
+      CUBEJS_DB_USER: cube
+      CUBEJS_DB_PASS: ${POSTGRES_PASSWORD}
+      CUBEJS_API_SECRET: ${CUBEJS_API_SECRET}
+    volumes:
+      - ./model:/cube/conf/model
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: always
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cubedb
+      POSTGRES_USER: cube
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cube -d cubedb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg_data: {}

@@ -1,0 +1,59 @@
+{
+  "slug": "bazarr",
+  "name": "Bazarr",
+  "version": "1.6.2",
+  "license": "GPL-3.0",
+  "categorySlug": "media-automation",
+  "categoryName": "Media Automation",
+  "replaces": [],
+  "replacesSlugs": [],
+  "githubUrl": "https://github.com/morpheus65535/bazarr",
+  "websiteUrl": "https://www.bazarr.media",
+  "toolUrl": "https://open-source.store/tools/bazarr",
+  "installGuideUrl": "https://open-source.store/tools/bazarr#install",
+  "port": 6767,
+  "extraPorts": [],
+  "env": {
+    "BAZARR_API_KEY": {
+      "description": "API key for authenticating with Bazarr and connecting external tools.",
+      "generate": "hex32"
+    }
+  },
+  "firstRun": [
+    "Port 6767 is bound to 127.0.0.1 because Bazarr starts without web UI authentication by default: reach http://localhost:6767 via an SSH tunnel (`ssh -NL 6767:127.0.0.1:6767 user@<your-server>`) or put a reverse proxy with authentication and TLS in front of it before enabling Form or Basic authentication under Settings → General → Security.",
+    "Under Settings → General → Security, set Authentication to Form or Basic and configure a username and password to protect the web UI.",
+    "Under Settings → Sonarr and Settings → Radarr, connect your Sonarr and Radarr instances using their URLs and API keys to sync your media library."
+  ],
+  "source": {
+    "url": "https://github.com/linuxserver/docker-bazarr/blob/master/README.md",
+    "notes": "LinuxServer.io compose (official Docker image recommended by Bazarr); image pinned to v1.6.2-ls370, API key configured via environment, healthcheck added, port 6767 bound to 127.0.0.1 because web UI authentication is disabled by default."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T04:43:54Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 22,
+    "readySec": 20,
+    "peakMemMb": 419,
+    "containersCount": 1,
+    "checksPassed": 21,
+    "checksTotal": 21,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "lscr.io/linuxserver/bazarr:v1.6.2-ls370",
+        "digest": "sha256:9a625883f054e722795affe5e3ca71057e6ed817ecdf99f4a99624346fcc509c"
+      }
+    ],
+    "recipeHash": "0521183c45c0a22e"
+  }
+}

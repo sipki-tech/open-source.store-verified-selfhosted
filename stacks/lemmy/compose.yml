@@ -1,0 +1,171 @@
+services:
+  proxy:
+    image: nginx:1-alpine
+    ports:
+      - "1236:1236"
+    restart: always
+    depends_on:
+      lemmy:
+        condition: service_healthy
+      lemmy-ui:
+        condition: service_healthy
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        cat <<'EOF' > /etc/nginx/nginx.conf
+        worker_processes 1;
+        events {
+            worker_connections 1024;
+        }
+        http {
+            upstream lemmy {
+                server lemmy:8536;
+            }
+            upstream lemmy-ui {
+                server lemmy-ui:1234;
+            }
+
+            server {
+                listen 1236;
+                server_name localhost;
+                server_tokens off;
+
+                client_max_body_size 20M;
+
+                location / {
+                    set $$proxpass "http://lemmy-ui";
+
+                    if ($$http_accept ~* "application/(?:activity|ld)\+json") {
+                        set $$proxpass "http://lemmy";
+                    }
+                    if ($$request_method = POST) {
+                        set $$proxpass "http://lemmy";
+                    }
+                    proxy_pass $$proxpass;
+
+                    rewrite ^(.+)/+$$ $$1 permanent;
+                    proxy_set_header Host $$http_host;
+                    proxy_set_header X-Forwarded-For $$proxy_add_x_forwarded_for;
+                }
+
+                location ~ ^/(api|pictrs|feeds|nodeinfo|version|\.well-known) {
+                    proxy_pass http://lemmy;
+                    proxy_http_version 1.1;
+                    proxy_set_header Upgrade $$http_upgrade;
+                    proxy_set_header Connection "upgrade";
+
+                    proxy_set_header Host $$http_host;
+                    proxy_set_header X-Forwarded-For $$proxy_add_x_forwarded_for;
+                }
+            }
+        }
+        EOF
+        exec nginx -g "daemon off;"
+
+  lemmy:
+    image: dessalines/lemmy:0.19.21
+    hostname: lemmy
+    restart: always
+    environment:
+      - RUST_LOG=warn
+      - LEMMY_CONFIG_LOCATION=/tmp/lemmy.hjson
+      - LEMMY_EXTERNAL_URL=${LEMMY_EXTERNAL_URL}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      pictrs:
+        condition: service_started
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        H="$${LEMMY_EXTERNAL_URL#http*://}"
+        H="$${H%/}"
+        case "$$LEMMY_EXTERNAL_URL" in https://*) TLS=true ;; *) TLS=false ;; esac
+        cat <<EOF > /tmp/lemmy.hjson
+        {
+          setup: {
+            admin_username: "admin"
+            admin_password: "${LEMMY_ADMIN_PASSWORD}"
+            site_name: "Lemmy"
+          }
+          database: {
+            host: "postgres"
+            password: "${POSTGRES_PASSWORD}"
+            user: "lemmy"
+            database: "lemmy"
+          }
+          hostname: "$$H"
+          bind: "0.0.0.0"
+          port: 8536
+          tls_enabled: $$TLS
+          pictrs: {
+            url: "http://pictrs:8080/"
+            api_key: "${PICTRS_API_KEY}"
+          }
+        }
+        EOF
+        exec lemmy_server
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8536/api/v3/site || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  lemmy-ui:
+    image: dessalines/lemmy-ui:0.19.21
+    restart: always
+    environment:
+      - LEMMY_UI_LEMMY_INTERNAL_HOST=lemmy:8536
+      - LEMMY_EXTERNAL_URL=${LEMMY_EXTERNAL_URL}
+    depends_on:
+      lemmy:
+        condition: service_healthy
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        EXT="$${LEMMY_EXTERNAL_URL#http*://}"
+        EXT="$${EXT%/}"
+        export LEMMY_UI_LEMMY_EXTERNAL_HOST="$$EXT"
+        case "$$LEMMY_EXTERNAL_URL" in https://*) export LEMMY_UI_HTTPS=true ;; *) export LEMMY_UI_HTTPS=false ;; esac
+        exec node dist/js/server.js
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fSs http://localhost:1234/ > /dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  pictrs:
+    image: asonix/pictrs:0.5.24
+    hostname: pictrs
+    environment:
+      - PICTRS__SERVER__API_KEY=${PICTRS_API_KEY}
+      - PICTRS__API_KEY=${PICTRS_API_KEY}
+    user: 991:991
+    volumes:
+      - lemmy-pictrs-data:/mnt
+    restart: always
+
+  postgres:
+    image: postgres:16-alpine
+    hostname: postgres
+    environment:
+      - POSTGRES_USER=lemmy
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=lemmy
+    volumes:
+      - lemmy-postgres-data:/var/lib/postgresql/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  lemmy-postgres-data:
+  lemmy-pictrs-data:

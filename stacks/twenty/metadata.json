@@ -1,0 +1,101 @@
+{
+  "slug": "twenty",
+  "name": "Twenty",
+  "version": "2.54.0",
+  "license": "AGPL-3.0",
+  "categorySlug": "crm-core",
+  "categoryName": "CRM Core & Sales",
+  "replaces": [
+    "Close",
+    "Copper",
+    "Freshsales",
+    "HubSpot",
+    "Keap",
+    "Pipedrive",
+    "Salesforce",
+    "Zoho CRM"
+  ],
+  "replacesSlugs": [
+    "close",
+    "copper",
+    "freshsales",
+    "hubspot",
+    "keap",
+    "pipedrive",
+    "salesforce",
+    "zoho-crm"
+  ],
+  "githubUrl": "https://github.com/twentyhq/twenty",
+  "websiteUrl": "https://twenty.com",
+  "toolUrl": "https://open-source.store/tools/twenty",
+  "installGuideUrl": "https://open-source.store/tools/twenty#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "ENCRYPTION_KEY": {
+      "description": "Random 32-byte base64 key that encrypts tokens and secrets stored in the database.",
+      "generate": "base64-32"
+    },
+    "PG_DATABASE_PASSWORD": {
+      "description": "Password of the bundled PostgreSQL database.",
+      "generate": "hex32"
+    },
+    "SERVER_URL": {
+      "description": "Public URL where Twenty is reached (e.g. http://<your-server>:3000 or https://twenty.example.com); set this to your server's public URL.",
+      "value": "http://localhost:3000"
+    },
+    "STORAGE_TYPE": {
+      "description": "Where uploaded files are kept; local stores them in the server-local-data volume.",
+      "value": "local"
+    }
+  },
+  "firstRun": [
+    "Set SERVER_URL in .env to your public URL (e.g. http://<your-server>:3000 or https://twenty.example.com) before starting.",
+    "Open http://<your-server>:3000 immediately after starting to complete onboarding and claim the admin account; the first visitor to sign up creates the workspace.",
+    "Go to Settings → Workspace to invite team members and configure SMTP in the compose environment if email notifications are needed."
+  ],
+  "source": {
+    "url": "https://github.com/twentyhq/twenty/blob/twenty/v2.54.0/packages/twenty-docker/docker-compose.yml",
+    "notes": "Official compose with images pinned (twenty v2.54.0, redis 8.2); unused S3, legacy APP_SECRET/FALLBACK_ENCRYPTION_KEY and commented OAuth/SMTP variables dropped since storage is local."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T15:09:51Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 300,
+    "readySec": 37,
+    "peakMemMb": 3334,
+    "containersCount": 4,
+    "checksPassed": 21,
+    "checksTotal": 21,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "postgres:16",
+        "digest": "sha256:5db6dac2ef5dcff512f4f00a009c3c332b9f2f28f24277175bf3e4a3d02ef83a"
+      },
+      {
+        "image": "redis:8.2",
+        "digest": "sha256:99ffb973380cc2f47bca06bd094f7f8c7138a0879a63cb8939896a22b7a65bba"
+      },
+      {
+        "image": "twentycrm/twenty:v2.54.0",
+        "digest": "sha256:e64479a4daa9211864eb45ffdf15ce7a44a3664850dab06213105027538fce1e"
+      },
+      {
+        "image": "twentycrm/twenty:v2.54.0",
+        "digest": "sha256:e64479a4daa9211864eb45ffdf15ce7a44a3664850dab06213105027538fce1e"
+      }
+    ],
+    "recipeHash": "98b4725be08e6e9a"
+  }
+}

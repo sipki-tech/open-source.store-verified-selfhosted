@@ -1,0 +1,12 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:2026.10.4
+    ports:
+      - "8123:8123"
+    volumes:
+      - homeassistant-config:/config
+    environment:
+      TZ: ${TZ}
+    restart: unless-stopped
+volumes:
+  homeassistant-config:

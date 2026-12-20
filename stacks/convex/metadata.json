@@ -1,0 +1,94 @@
+{
+  "slug": "convex",
+  "name": "Convex",
+  "version": "precompiled-2026-10-22-1447815",
+  "license": "FSL-1.1-ALv2",
+  "categorySlug": "baas",
+  "categoryName": "Backend-as-a-Service",
+  "replaces": [
+    "AppWrite",
+    "Fauna",
+    "Firebase",
+    "MongoDB",
+    "Supabase"
+  ],
+  "replacesSlugs": [
+    "appwrite",
+    "fauna",
+    "firebase",
+    "mongodb",
+    "supabase"
+  ],
+  "githubUrl": "https://github.com/get-convex/convex-backend",
+  "websiteUrl": "https://convex.dev",
+  "toolUrl": "https://open-source.store/tools/convex",
+  "installGuideUrl": "https://open-source.store/tools/convex#install",
+  "port": 3210,
+  "extraPorts": [
+    3211,
+    6791
+  ],
+  "env": {
+    "CONVEX_CLOUD_ORIGIN": {
+      "description": "Public URL where the Convex backend API is reachable.",
+      "value": "http://localhost:3210"
+    },
+    "CONVEX_SITE_ORIGIN": {
+      "description": "Public URL for Convex HTTP actions site proxy.",
+      "value": "http://localhost:3211"
+    },
+    "INSTANCE_NAME": {
+      "description": "Identifier name for this self-hosted Convex deployment.",
+      "value": "convex-self-hosted"
+    },
+    "INSTANCE_SECRET": {
+      "description": "64-character secret key used to authenticate instances and issue admin keys.",
+      "generate": "hex64"
+    },
+    "NEXT_PUBLIC_DEPLOYMENT_URL": {
+      "description": "Public backend URL accessed by the web dashboard in the browser.",
+      "value": "http://localhost:3210"
+    }
+  },
+  "firstRun": [
+    "Configure CONVEX_CLOUD_ORIGIN (http://<your-server>:3210), CONVEX_SITE_ORIGIN (http://<your-server>:3211), and NEXT_PUBLIC_DEPLOYMENT_URL in .env with your public domain or server IP, then run `docker compose up -d`.",
+    "Generate an admin deployment key by running: docker compose exec backend ./generate_admin_key.sh",
+    "Open the web dashboard at http://<your-server>:6791 and paste your backend URL (http://<your-server>:3210) and the generated admin key to manage your deployment."
+  ],
+  "source": {
+    "url": "https://github.com/get-convex/convex-backend/blob/main/self-hosted/docker/docker-compose.yml",
+    "notes": "Official self-hosted compose. Images pinned to 1447815c8c697c55a35ab0fff64aa7580ca01cc8; secrets and public URLs moved to .env; metrics endpoint disabled; dashboard healthcheck added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T02:20:15Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 48,
+    "readySec": 6,
+    "peakMemMb": 1488,
+    "containersCount": 2,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/convex/convex-backend:1447815c8c697c55a35ab0fff64aa7580ca01cc8",
+        "digest": "sha256:d52c213b4c24b49f5b60bd2ca4eec66f164e137e37c5237e924da2489ce357a1"
+      },
+      {
+        "image": "ghcr.io/convex/convex-dashboard:1447815c8c697c55a35ab0fff64aa7580ca01cc8",
+        "digest": "sha256:20a5e507c559af44877d85787c13d15405374b19b198e95aac91da202fc23dae"
+      }
+    ],
+    "recipeHash": "09fe382f1febba2a"
+  }
+}

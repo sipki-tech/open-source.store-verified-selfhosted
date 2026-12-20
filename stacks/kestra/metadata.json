@@ -1,0 +1,99 @@
+{
+  "slug": "kestra",
+  "name": "Kestra",
+  "version": "2.0.8",
+  "license": "Apache-2.0",
+  "categorySlug": "orchestration",
+  "categoryName": "Data Orchestration",
+  "replaces": [
+    "Activeeon",
+    "Astronomer Cloud",
+    "AWS Step Functions",
+    "Control-M",
+    "Dagster Cloud",
+    "Prefect Cloud",
+    "Rundeck Enterprise",
+    "Stonebranch Universal Controller",
+    "Workato"
+  ],
+  "replacesSlugs": [
+    "activeeon",
+    "astronomer-cloud",
+    "aws-step-functions",
+    "control-m",
+    "dagster-cloud",
+    "prefect-cloud",
+    "rundeck-enterprise",
+    "stonebranch",
+    "workato"
+  ],
+  "githubUrl": "https://github.com/kestra-io/kestra",
+  "websiteUrl": "https://kestra.io",
+  "toolUrl": "https://open-source.store/tools/kestra",
+  "installGuideUrl": "https://open-source.store/tools/kestra#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_EMAIL": {
+      "description": "Administrator email address used for Kestra web UI and API authentication.",
+      "value": "admin@example.com"
+    },
+    "ADMIN_PASSWORD": {
+      "description": "Administrator password for Kestra web UI and API authentication.",
+      "generate": "password"
+    },
+    "KESTRA_ENCRYPTION_SECRET_KEY": {
+      "description": "Base64-encoded 32-byte key used to encrypt secrets and sign CSRF tokens.",
+      "generate": "base64-32"
+    },
+    "KESTRA_URL": {
+      "description": "Public URL where Kestra is accessed; set to your domain or public IP in production.",
+      "value": "http://localhost:8080"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password for the PostgreSQL database user.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080 and sign in with the administrator email and password from your .env file.",
+    "Set KESTRA_URL in your .env file to your public domain or IP address before running in production.",
+    "Navigate to Flows to create, monitor, and manage your orchestration workflows."
+  ],
+  "source": {
+    "url": "https://github.com/kestra-io/kestra/blob/develop/docker-compose.yml",
+    "notes": "Official compose. Image pinned to v2.0.8-slim: -slim omits pre-bundled plugins (auto-installed on demand) and removing /var/run/docker.sock disables Docker task runners (use the Process task runner instead). Database password, encryption key, and administrator credentials moved to .env; healthchecks added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T01:48:29Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 150,
+    "readySec": 12,
+    "peakMemMb": 2064,
+    "containersCount": 2,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      },
+      {
+        "image": "kestra/kestra:v2.0.8-slim",
+        "digest": "sha256:d7bb1af55f4b5730247e5c8c852e2c912ccd36a58c7846ac96d2d749295ba365"
+      }
+    ],
+    "recipeHash": "770e7bcfbd8fd4bd"
+  }
+}

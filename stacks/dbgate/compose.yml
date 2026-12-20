@@ -1,0 +1,20 @@
+services:
+  dbgate:
+    image: dbgate/dbgate:7.3.4
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      LOGIN: ${LOGIN}
+      PASSWORD: ${PASSWORD}
+    volumes:
+      - dbgate-data:/root/.dbgate
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/ || curl -f http://127.0.0.1:3000/ || node -e \"fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  dbgate-data:

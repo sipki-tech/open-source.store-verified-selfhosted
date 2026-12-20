@@ -1,0 +1,67 @@
+{
+  "slug": "raneto",
+  "name": "Raneto",
+  "version": "0.18.1",
+  "license": "MIT",
+  "categorySlug": "docs-wiki",
+  "categoryName": "Docs & Wikis",
+  "replaces": [
+    "Almanac",
+    "KnowledgeOwl",
+    "Nuclino"
+  ],
+  "replacesSlugs": [
+    "almanac",
+    "knowledgeowl",
+    "nuclino"
+  ],
+  "githubUrl": "https://github.com/ryanlelek/Raneto",
+  "websiteUrl": "http://raneto.com",
+  "toolUrl": "https://open-source.store/tools/raneto",
+  "installGuideUrl": "https://open-source.store/tools/raneto#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "SESSION_SECRET": {
+      "description": "Random string of at least 16 characters for signing session cookies.",
+      "generate": "hex32"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080 to browse the knowledge base.",
+    "Sign in at /login with default credentials: username admin and password password.",
+    "Change the default credentials in your configuration file or mount a custom config.js before exposing the service publicly."
+  ],
+  "source": {
+    "url": "https://github.com/ryanlelek/Raneto/blob/0.18.1/content/pages/deployment/containers.md",
+    "notes": "Official Docker setup from deployment documentation. Image pinned to 0.18.1; SESSION_SECRET configured via environment variable; NODE_ENV cleared so session cookies work over HTTP; persistent volume added for content pages."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T08:55:37Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 125,
+    "readySec": 4,
+    "peakMemMb": 1328,
+    "containersCount": 1,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "raneto/raneto:0.18.1",
+        "digest": "sha256:75dc64b8c94f0ecba614a4ab08e449761ddbb1cda5613a2f57aaaf5d12caf50c"
+      }
+    ],
+    "recipeHash": "5c5c1eb9b40c984b"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "yaade",
+  "name": "Yaade",
+  "version": "sha-0b4dea7",
+  "license": "MIT",
+  "categorySlug": "api-clients",
+  "categoryName": "API Clients",
+  "replaces": [
+    "Hoppscotch Pro",
+    "Insomnia"
+  ],
+  "replacesSlugs": [
+    "hopscotch-pro",
+    "insomnia-api"
+  ],
+  "githubUrl": "https://github.com/EsperoTech/yaade",
+  "websiteUrl": "https://yaade.io",
+  "toolUrl": "https://open-source.store/tools/yaade",
+  "installGuideUrl": "https://open-source.store/tools/yaade#install",
+  "port": 9339,
+  "extraPorts": [],
+  "env": {
+    "YAADE_ADMIN_USERNAME": {
+      "description": "Username of the initial administrator account.",
+      "value": "admin"
+    },
+    "YAADE_DEFAULT_PASSWORD": {
+      "description": "Initial password for the administrator account.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:9339 in your browser and sign in using the administrator username ('admin') and the password generated in YAADE_DEFAULT_PASSWORD in your .env file.",
+    "After signing in, navigate to Settings (gear icon in the top right) → Account to manage your account or update your password.",
+    "Create collections and API requests to start collaborating; install the Yaade browser extension for Chrome or Firefox if you need to proxy CORS requests through your browser."
+  ],
+  "source": {
+    "url": "https://github.com/EsperoTech/yaade/blob/main/README.md",
+    "notes": "Official container setup pinned by multi-arch image digest (commit 0b4dea7); administrator credentials moved to generated .env variables."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T13:20:31Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 55,
+    "readySec": 3,
+    "peakMemMb": 1504,
+    "containersCount": 1,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "esperotech/yaade@sha256:2f4f9021e4dc28e386e395f9b3fd04bb0a6dc02f16816fd5a00bc809b8cdd91a",
+        "digest": "sha256:2f4f9021e4dc28e386e395f9b3fd04bb0a6dc02f16816fd5a00bc809b8cdd91a"
+      }
+    ],
+    "recipeHash": "4c64300e799cf346"
+  }
+}

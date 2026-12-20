@@ -1,0 +1,84 @@
+services:
+  caddy:
+    image: caddy:2.11.7-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        cat <<'EOF' > /etc/caddy/Caddyfile
+        :80 {
+            reverse_proxy https://quickstart:1280 {
+                transport http {
+                    tls_insecure_skip_verify
+                }
+            }
+        }
+        EOF
+        exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+    depends_on:
+      quickstart:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/edge/client/v1/version"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    networks:
+      - quickstart
+
+  quickstart:
+    image: openziti/ziti-controller:2.0.8
+    restart: unless-stopped
+    networks:
+      quickstart:
+        aliases:
+          - ${ZITI_CTRL_ADVERTISED_ADDRESS}
+          - ${ZITI_ROUTER_ADVERTISED_ADDRESS}
+    entrypoint:
+      - bash
+      - -euc
+      - |
+        exec ziti edge quickstart --home /home/ziggy/quickstart \
+          --ctrl-address "$${ZITI_CTRL_ADVERTISED_ADDRESS}" \
+          --ctrl-port 1280 \
+          --router-address "$${ZITI_ROUTER_ADVERTISED_ADDRESS}" \
+          --router-port 3022 \
+          --password "$${ZITI_PWD}"
+    user: "1000:1000"
+    environment:
+      ZITI_PWD: ${ZITI_PWD}
+      ZITI_CTRL_ADVERTISED_ADDRESS: ${ZITI_CTRL_ADVERTISED_ADDRESS}
+      ZITI_ROUTER_ADVERTISED_ADDRESS: ${ZITI_ROUTER_ADVERTISED_ADDRESS}
+      PFXLOG_NO_JSON: "true"
+      ZITI_ROUTER_NAME: quickstart-router
+    volumes:
+      - ziti_home:/home/ziggy
+    ports:
+      - "1280:1280"
+      - "3022:3022"
+    depends_on:
+      quickstart-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "ziti edge list identities || exit 1"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  quickstart-init:
+    image: busybox:1.37.0
+    command: chown -R 1000:1000 /home/ziggy
+    user: root
+    volumes:
+      - ziti_home:/home/ziggy
+
+networks:
+  quickstart:
+
+volumes:
+  ziti_home:

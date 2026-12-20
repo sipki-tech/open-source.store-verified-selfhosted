@@ -1,0 +1,57 @@
+services:
+  app:
+    image: etherpad/etherpad:3.3.12
+    user: "5001:0"
+    ports:
+      - "9001:9001"
+    environment:
+      NODE_ENV: production
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      AUTHENTICATION_METHOD: apikey
+      DB_CHARSET: utf8mb4
+      DB_HOST: postgres
+      DB_NAME: etherpad
+      DB_PASS: ${POSTGRES_PASSWORD}
+      DB_PORT: 5432
+      DB_TYPE: postgres
+      DB_USER: etherpad
+      DEFAULT_PAD_TEXT: "Welcome to Etherpad!\n\nThis pad text is synchronized as you type.\n"
+      DISABLE_IP_LOGGING: "false"
+      SOFFICE: "null"
+      TRUST_PROXY: "false"
+      PUBLIC_URL: ${PUBLIC_URL}
+      REQUIRE_AUTHENTICATION: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: always
+    volumes:
+      - plugins:/opt/etherpad-lite/src/plugin_packages
+      - etherpad-var:/opt/etherpad-lite/var
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9001/health | grep -q pass || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: etherpad
+      POSTGRES_USER: etherpad
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    restart: always
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  plugins:
+  etherpad-var:

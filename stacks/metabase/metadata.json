@@ -1,0 +1,89 @@
+{
+  "slug": "metabase",
+  "name": "Metabase",
+  "version": "0.64.4",
+  "license": "AGPL-3.0",
+  "categorySlug": "bi",
+  "categoryName": "Business Intelligence & BI",
+  "replaces": [
+    "Domo",
+    "Looker",
+    "MicroStrategy",
+    "Mode",
+    "Power BI",
+    "Qlik Sense",
+    "Sisense",
+    "Tableau"
+  ],
+  "replacesSlugs": [
+    "domo",
+    "looker",
+    "microstrategy",
+    "mode-analytics",
+    "power-bi",
+    "qlik-sense",
+    "sisense",
+    "tableau"
+  ],
+  "githubUrl": "https://github.com/metabase/metabase",
+  "websiteUrl": "https://www.metabase.com",
+  "toolUrl": "https://open-source.store/tools/metabase",
+  "installGuideUrl": "https://open-source.store/tools/metabase#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "MB_ENCRYPTION_SECRET_KEY": {
+      "description": "256-bit encryption key to encrypt stored database credentials in the application database.",
+      "generate": "base64-32"
+    },
+    "MB_SITE_URL": {
+      "description": "Public URL where users access Metabase, e.g. https://metabase.example.com.",
+      "value": "http://localhost:3000"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the PostgreSQL application database.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:3000 right after start and complete the setup wizard to claim the admin account before anyone else can.",
+    "Logins travel over plain HTTP, so do not expose port 3000 directly: put an HTTPS reverse proxy in front and set MB_SITE_URL in .env to https://<host>, then run docker compose up -d to recreate Metabase.",
+    "Connect your databases under Admin settings → Databases, and keep the pg_data volume and MB_ENCRYPTION_SECRET_KEY backed up."
+  ],
+  "source": {
+    "url": "https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker",
+    "notes": "Official PostgreSQL compose. Image pinned to v0.64.4.5 (production LTS line); database password, encryption secret key and site URL moved to .env; Jetty max threads and JVM memory tuned; the /dev/urandom host mount dropped; PostgreSQL healthcheck added so Metabase waits for it."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T04:11:25Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 98,
+    "readySec": 24,
+    "peakMemMb": 3085,
+    "containersCount": 2,
+    "checksPassed": 21,
+    "checksTotal": 21,
+    "securityFindings": 2,
+    "images": [
+      {
+        "image": "metabase/metabase:v0.64.4.5",
+        "digest": "sha256:0dd46b02da7f1cdbe8c0b92b74b23a3c99180f640afeb5f3ee6234f88ba46a65"
+      },
+      {
+        "image": "postgres:16",
+        "digest": "sha256:1beaa3084eee2676f20a9cd9928f0bf2c5bf674f8e49f81017912183d377c61c"
+      }
+    ],
+    "recipeHash": "9196bb76c12febcf"
+  }
+}

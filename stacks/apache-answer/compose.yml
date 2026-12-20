@@ -1,0 +1,29 @@
+services:
+  answer:
+    image: apache/answer:2.0.3
+    ports:
+      - "9080:80"
+    environment:
+      AUTO_INSTALL: "true"
+      DB_TYPE: sqlite3
+      DB_FILE: /data/answer.db
+      LANGUAGE: en_US
+      SITE_NAME: Answer
+      SITE_URL: ${SITE_URL}
+      CONTACT_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_NAME: admin
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      EXTERNAL_CONTENT_DISPLAY: always_display
+    volumes:
+      - answer-data:/data
+    restart: on-failure
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:80/healthz || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+volumes:
+  answer-data:

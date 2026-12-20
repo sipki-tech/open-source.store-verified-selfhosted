@@ -1,0 +1,99 @@
+{
+  "slug": "hoarder",
+  "name": "Hoarder",
+  "version": "0.34.1",
+  "license": "AGPL-3.0",
+  "categorySlug": "bookmarks",
+  "categoryName": "Bookmarks & Read-it-Later",
+  "replaces": [
+    "Diigo",
+    "Dropmark",
+    "Instapaper",
+    "Papaly",
+    "Pinboard",
+    "Pocket",
+    "Raindrop.io",
+    "Readwise",
+    "Readwise Reader"
+  ],
+  "replacesSlugs": [
+    "diigo",
+    "dropmark",
+    "instapaper",
+    "papaly",
+    "pinboard",
+    "pocket",
+    "raindrop",
+    "readwise",
+    "readwise-reader"
+  ],
+  "githubUrl": "https://github.com/hoarder-app/hoarder",
+  "websiteUrl": "https://hoarder.app",
+  "toolUrl": "https://open-source.store/tools/hoarder",
+  "installGuideUrl": "https://open-source.store/tools/hoarder#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "DISABLE_SIGNUPS": {
+      "description": "Set to true after registering the admin account to disable open user registration.",
+      "value": "false"
+    },
+    "MEILI_MASTER_KEY": {
+      "description": "Master key for Meilisearch authentication.",
+      "generate": "hex32"
+    },
+    "NEXTAUTH_SECRET": {
+      "description": "Random secret key used to sign session cookies.",
+      "generate": "hex32"
+    },
+    "NEXTAUTH_URL": {
+      "description": "Public URL where Hoarder is reached (e.g. http://<your-server>:3000); set this to your server's public URL.",
+      "value": "http://localhost:3000"
+    }
+  },
+  "firstRun": [
+    "Set NEXTAUTH_URL in .env to your public URL (e.g. http://<your-server>:3000 or https://hoarder.example.com) before starting.",
+    "Open http://<your-server>:3000 right after start and register; the first account created claims the administrator role.",
+    "Set DISABLE_SIGNUPS=true in .env and restart containers (docker compose up -d) to disable open registration."
+  ],
+  "source": {
+    "url": "https://github.com/karakeep-app/karakeep/blob/v0.34.1/docker/docker-compose.yml",
+    "notes": "Official compose. Images pinned to concrete tags; Meilisearch master key, NextAuth secret, and signups config moved to .env; healthchecks added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T01:02:13Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 101,
+    "readySec": 10,
+    "peakMemMb": 2249,
+    "containersCount": 3,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/karakeep-app/karakeep-chrome:156.0.8078.47-r1",
+        "digest": "sha256:4ad61127638dd27bfe685222787c5780dd1d083d23a7658c39af657775814c44"
+      },
+      {
+        "image": "getmeili/meilisearch:v1.41.0",
+        "digest": "sha256:860fa4baed04ae1c235de870edab0c8006227546dea1bbb6411fbfc5e27cf1db"
+      },
+      {
+        "image": "ghcr.io/karakeep-app/karakeep:0.34.1",
+        "digest": "sha256:69ae5315c618b7c14c1af3e34c6e211acdb231793af424ecd1cab0b70691d987"
+      }
+    ],
+    "recipeHash": "159a2c4d7dd8ad66"
+  }
+}

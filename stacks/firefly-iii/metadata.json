@@ -1,0 +1,83 @@
+{
+  "slug": "firefly-iii",
+  "name": "Firefly III",
+  "version": "6.7.9",
+  "license": "AGPL-3.0",
+  "categorySlug": "accounting",
+  "categoryName": "Accounting & Invoicing",
+  "replaces": [],
+  "replacesSlugs": [],
+  "githubUrl": "https://github.com/firefly-iii/firefly-iii",
+  "websiteUrl": "https://www.firefly-iii.org",
+  "toolUrl": "https://open-source.store/tools/firefly-iii",
+  "installGuideUrl": "https://open-source.store/tools/firefly-iii#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Password used only by verification smoke checks to register the initial administrator; not read by Firefly III or compose.yml.",
+      "generate": "password"
+    },
+    "APP_KEY": {
+      "description": "32-character random encryption key for sessions and data.",
+      "generate": "hex32"
+    },
+    "APP_URL": {
+      "description": "Public URL where Firefly III is accessible.",
+      "value": "http://localhost:8080"
+    },
+    "DB_PASSWORD": {
+      "description": "Password of the bundled MariaDB database.",
+      "generate": "password"
+    },
+    "STATIC_CRON_TOKEN": {
+      "description": "32-character static secret token to trigger Firefly III cron jobs.",
+      "generate": "hex32"
+    }
+  },
+  "firstRun": [
+    "Set APP_URL in .env to your public URL (e.g. http://<your-server>:8080 or https://firefly.example.com) before starting.",
+    "Open http://<your-server>:8080 in your browser right after start and register immediately; the initial setup is unauthenticated and the first visitor claims the administrator account (ADMIN_PASSWORD in .env is not used by Firefly III). Once registered, single-user mode closes public signups automatically.",
+    "Complete the first-time onboarding prompt to select your primary currency and create your initial asset bank account."
+  ],
+  "source": {
+    "url": "https://github.com/firefly-iii/docker/blob/main/docker-compose.yml",
+    "notes": "Official compose. Image pinned to version-6.7.9, database password, app key, and static cron token moved to .env, MariaDB pinned to 11.4.13, cron service added with Alpine 3.21.3, healthchecks added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T19:30:28Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 74,
+    "readySec": 12,
+    "peakMemMb": 1375,
+    "containersCount": 3,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "fireflyiii/core:version-6.7.9",
+        "digest": "sha256:d51ab6a3a7b91a5c892441578e0da7f2935f84f36bd1151fc3833acc6e060871"
+      },
+      {
+        "image": "mariadb:11.4.13",
+        "digest": "sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620"
+      },
+      {
+        "image": "alpine:3.21.3",
+        "digest": "sha256:a8560b36e8b8210634f77d9f7f9efd7ffa463e380b75e2e74aff4511df3ef88c"
+      }
+    ],
+    "recipeHash": "f6f36f62f9826f5f"
+  }
+}

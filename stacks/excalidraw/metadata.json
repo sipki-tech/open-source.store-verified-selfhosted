@@ -1,0 +1,58 @@
+{
+  "slug": "excalidraw",
+  "name": "Excalidraw",
+  "version": "master-2026-05-06",
+  "license": "MIT",
+  "categorySlug": "prototyping",
+  "categoryName": "Prototyping & Wireframing",
+  "replaces": [
+    "Balsamiq Wireframes"
+  ],
+  "replacesSlugs": [
+    "balsamiq"
+  ],
+  "githubUrl": "https://github.com/excalidraw/excalidraw",
+  "websiteUrl": "https://excalidraw.com",
+  "toolUrl": "https://open-source.store/tools/excalidraw",
+  "installGuideUrl": "https://open-source.store/tools/excalidraw#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {},
+  "firstRun": [
+    "Open http://<your-server>:3000 in your browser. On a fresh install, Excalidraw opens an empty whiteboard canvas ready for drawing; serve over HTTPS behind a reverse proxy to enable the File System Access API and clipboard integration in modern browsers.",
+    "Drawings, scenes, and custom libraries are stored locally in your browser (IndexedDB and localStorage); no data is sent to or saved on the server.",
+    "Save or export your work to .excalidraw JSON files, PNG images, or SVG vector graphics from the canvas menu in the upper-left corner."
+  ],
+  "source": {
+    "url": "https://github.com/excalidraw/excalidraw/blob/master/Dockerfile",
+    "notes": "Official multi-arch image pinned by digest (master build 2026-05-06); optional collaboration backend (excalidraw-room) skipped because it lacks an official linux/arm64 image."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T19:10:27Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 86,
+    "readySec": 0,
+    "peakMemMb": 1284,
+    "containersCount": 1,
+    "checksPassed": 11,
+    "checksTotal": 11,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "excalidraw/excalidraw@sha256:f7ee194addd607bf831d2af0f0a34463dd4225e426cf35199ef0b12a803398e9",
+        "digest": "sha256:f7ee194addd607bf831d2af0f0a34463dd4225e426cf35199ef0b12a803398e9"
+      }
+    ],
+    "recipeHash": "346d7794dc4f444a"
+  }
+}

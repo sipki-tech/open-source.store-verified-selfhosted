@@ -1,0 +1,71 @@
+{
+  "slug": "vaultwarden",
+  "name": "Vaultwarden",
+  "version": "1.37.4",
+  "license": "AGPL-3.0",
+  "categorySlug": "password-managers",
+  "categoryName": "Password Managers",
+  "replaces": [
+    "1Password",
+    "Dashlane",
+    "LastPass",
+    "RoboForm",
+    "Sticky Password"
+  ],
+  "replacesSlugs": [
+    "1password",
+    "dashlane",
+    "lastpass",
+    "roboform",
+    "sticky-password"
+  ],
+  "githubUrl": "https://github.com/dani-garcia/vaultwarden",
+  "websiteUrl": "https://github.com/dani-garcia/vaultwarden",
+  "toolUrl": "https://open-source.store/tools/vaultwarden",
+  "installGuideUrl": "https://open-source.store/tools/vaultwarden#install",
+  "port": 8000,
+  "extraPorts": [],
+  "env": {
+    "DOMAIN": {
+      "description": "Public HTTPS URL of the vault, e.g. https://vault.example.com; browsers only unlock the web vault over HTTPS.",
+      "value": "http://localhost:8000"
+    }
+  },
+  "firstRun": [
+    "Configure DOMAIN in .env with your public HTTPS URL (e.g. https://vault.<your-server>) and put an HTTPS reverse proxy (such as Caddy, Traefik, or Nginx) in front of 127.0.0.1:8000; browsers require HTTPS to enable the WebCrypto API needed to unlock the vault.",
+    "Open your public HTTPS URL, click \"Create account\", and register your account immediately; on a fresh install no accounts exist and the first account has no special server privileges.",
+    "Public registration is open by default: once you have registered, disable open signups by adding SIGNUPS_ALLOWED=false to your compose environment to prevent unauthorized registrations, or set ADMIN_TOKEN to manage users via /admin."
+  ],
+  "source": {
+    "url": "https://github.com/dani-garcia/vaultwarden/blob/main/README.md",
+    "notes": "README compose. Image pinned to 1.37.4, DOMAIN moved to .env, the image's healthcheck repeated with a 10 s interval."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T15:45:39Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 22,
+    "readySec": 0,
+    "peakMemMb": 259,
+    "containersCount": 1,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "vaultwarden/server:1.37.4",
+        "digest": "sha256:efb3cde962015fcc036b2ea625242248611943b27212ebf4392841fb30fad055"
+      }
+    ],
+    "recipeHash": "107218ea98024f47"
+  }
+}

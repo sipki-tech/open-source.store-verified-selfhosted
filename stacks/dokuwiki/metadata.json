@@ -1,0 +1,77 @@
+{
+  "slug": "dokuwiki",
+  "name": "DokuWiki",
+  "version": "2026-07-14c",
+  "license": "GPL-2.0",
+  "categorySlug": "team-wiki",
+  "categoryName": "Team Wikis & Knowledge",
+  "replaces": [
+    "Archbee",
+    "Confluence",
+    "Document360",
+    "GitBook",
+    "Notion",
+    "Slite"
+  ],
+  "replacesSlugs": [
+    "archbee",
+    "confluence",
+    "document360",
+    "gitbook",
+    "notion",
+    "slite"
+  ],
+  "githubUrl": "https://github.com/dokuwiki/dokuwiki",
+  "websiteUrl": "https://www.dokuwiki.org",
+  "toolUrl": "https://open-source.store/tools/dokuwiki",
+  "installGuideUrl": "https://open-source.store/tools/dokuwiki#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Administrator password used by smoke tests during the initial installer setup.",
+      "generate": "password"
+    },
+    "PHP_TIMEZONE": {
+      "description": "Server timezone used by PHP (e.g. UTC, Europe/Berlin).",
+      "value": "UTC"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080/install.php in your browser to run the initial DokuWiki setup wizard.",
+    "Enter your Wiki Name, set up the administrator account (username, full name, email, and password), select the ACL policy (e.g., Public wiki or Closed wiki), and uncheck user registration if you want a private or curated wiki.",
+    "After completing installation, verify that the installer is disabled and access your wiki at http://<your-server>:8080/doku.php."
+  ],
+  "source": {
+    "url": "https://github.com/dokuwiki/docker/blob/main/docker-compose.yml",
+    "notes": "Official DokuWiki Docker image pinned to 2026-07-14c with named storage volume."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T03:41:32Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 45,
+    "readySec": 1,
+    "peakMemMb": 1545,
+    "containersCount": 1,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "dokuwiki/dokuwiki:2026-07-14c",
+        "digest": "sha256:cdff2da12458b91ad7bb2bd14a1b45c451f1a112891d7a29b5f63b6c160bc8c2"
+      }
+    ],
+    "recipeHash": "6c4047f51fad1273"
+  }
+}

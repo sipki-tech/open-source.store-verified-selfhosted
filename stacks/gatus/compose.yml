@@ -1,0 +1,33 @@
+services:
+  gatus:
+    image: twinproduction/gatus:v5.38.0
+    restart: always
+    ports:
+      - "8080:8080"
+    volumes:
+      - gatus-data:/data
+    configs:
+      - source: gatus_config
+        target: /config/config.yaml
+
+configs:
+  gatus_config:
+    content: |
+      storage:
+        type: sqlite
+        path: /data/data.db
+
+      ui:
+        title: "Service Status"
+        header: "Status Dashboard"
+
+      endpoints:
+        - name: example
+          group: core
+          url: "https://example.com"
+          interval: 10s
+          conditions:
+            - "[STATUS] == 200"
+
+volumes:
+  gatus-data: {}

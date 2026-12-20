@@ -1,0 +1,99 @@
+{
+  "slug": "codimd",
+  "name": "CodiMD",
+  "version": "2.6.1",
+  "license": "AGPL-3.0",
+  "categorySlug": "collab-docs",
+  "categoryName": "Collaborative Documents",
+  "replaces": [
+    "Bit.ai",
+    "Box Notes",
+    "Dropbox Paper",
+    "Google Docs",
+    "Microsoft Word Online",
+    "Quip Docs",
+    "Zoho Writer"
+  ],
+  "replacesSlugs": [
+    "bit-ai",
+    "box-notes",
+    "dropbox-paper",
+    "google-docs",
+    "microsoft-word-online",
+    "quip-docs",
+    "zoho-writer"
+  ],
+  "githubUrl": "https://github.com/hackmdio/codimd",
+  "websiteUrl": "https://github.com/hackmdio/codimd",
+  "toolUrl": "https://open-source.store/tools/codimd",
+  "installGuideUrl": "https://open-source.store/tools/codimd#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "CMD_DOMAIN": {
+      "description": "Domain name that CodiMD uses to construct its public base URL.",
+      "value": "localhost"
+    },
+    "CMD_SERVER_URL": {
+      "description": "Public URL of the instance; set to your external domain in production.",
+      "value": "http://localhost:3000"
+    },
+    "CMD_SESSION_SECRET": {
+      "description": "Secret key for signing HTTP session cookies.",
+      "generate": "hex64"
+    },
+    "CODIMD_ADMIN_EMAIL": {
+      "description": "Admin email address used by smoke tests to register the initial account.",
+      "value": "admin@example.com"
+    },
+    "CODIMD_ADMIN_PASSWORD": {
+      "description": "Password used by smoke tests to register and authenticate the admin account.",
+      "generate": "password"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the PostgreSQL database.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:3000 in your browser.",
+    "Click Sign In at the top right and switch to Register to create your account with your email and password.",
+    "To configure for production, set CMD_DOMAIN and CMD_SERVER_URL to your public domain, and optionally set CMD_ALLOW_EMAIL_REGISTER=false to close public signup."
+  ],
+  "source": {
+    "url": "https://github.com/hackmdio/codimd/blob/2.6.1/deployments/docker-compose.yml",
+    "notes": "Upstream compose with PostgreSQL 15 and CodiMD pinned to 2.6.1. Passwords, domain, and session secret externalized to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T06:19:02Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 87,
+    "readySec": 9,
+    "peakMemMb": 1429,
+    "containersCount": 2,
+    "checksPassed": 21,
+    "checksTotal": 21,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "hackmdio/hackmd:2.6.1",
+        "digest": "sha256:fba91d815ced9e8ef32f4cf3070ebe0d3c6a3f73ab94c27b3a67230f7799f7af"
+      },
+      {
+        "image": "postgres:15-alpine",
+        "digest": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984"
+      }
+    ],
+    "recipeHash": "bcf767a0fe3dbe6f"
+  }
+}

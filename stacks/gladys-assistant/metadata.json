@@ -1,0 +1,71 @@
+{
+  "slug": "gladys-assistant",
+  "name": "Gladys Assistant",
+  "version": "5.3.1",
+  "license": "Apache-2.0",
+  "categorySlug": "smart-home",
+  "categoryName": "Smart Home & IoT",
+  "replaces": [
+    "Apple Home",
+    "Google Home",
+    "Samsung SmartThings"
+  ],
+  "replacesSlugs": [
+    "apple-home",
+    "google-home",
+    "samsung-smartthings"
+  ],
+  "githubUrl": "https://github.com/GladysAssistant/Gladys",
+  "websiteUrl": "https://gladysassistant.com",
+  "toolUrl": "https://open-source.store/tools/gladys-assistant",
+  "installGuideUrl": "https://open-source.store/tools/gladys-assistant#install",
+  "port": 80,
+  "extraPorts": [],
+  "env": {
+    "GLADYS_ADMIN_PASSWORD": {
+      "description": "Password set during automated smoke steps to create the initial admin account.",
+      "generate": "password"
+    },
+    "JWT_SECRET": {
+      "description": "Random 64-character secret key used to sign and verify JSON Web Tokens (JWT) for user sessions.",
+      "generate": "hex64"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server> in your browser to start the initial setup wizard.",
+    "Fill in the onboarding form to create your administrator account (name, email, password, and language). The first visitor claims this account.",
+    "Follow the prompts to configure your house, rooms, and smart home integrations."
+  ],
+  "source": {
+    "url": "https://github.com/GladysAssistant/Gladys/blob/v5.3.1/docker/docker-compose.yml",
+    "notes": "Official compose. Pinned image to v5.3.1; dropped watchtower, host networking, privileged mode, docker.sock and host device mounts (/dev, /run/udev, /run/dbus) required only for hardware dongles and Bluetooth; persistent data stored in a named volume."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T08:13:07Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 103,
+    "readySec": 6,
+    "peakMemMb": 1820,
+    "containersCount": 1,
+    "checksPassed": 23,
+    "checksTotal": 23,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "gladysassistant/gladys:v5.3.1",
+        "digest": "sha256:648a0e53ffb1af1be3354008916d89611b26e14aeb6bac5c6f3c07ea43962c94"
+      }
+    ],
+    "recipeHash": "00acb60413dcddce"
+  }
+}

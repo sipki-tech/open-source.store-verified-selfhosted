@@ -1,0 +1,23 @@
+services:
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:4.0.20.3014-ls329
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: Etc/UTC
+      SONARR__AUTH__APIKEY: ${SONARR_API_KEY}
+    volumes:
+      - sonarr-config:/config
+      - sonarr-tv:/tv
+    ports:
+      - "8989:8989"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8989/ping || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+volumes:
+  sonarr-config:
+  sonarr-tv:

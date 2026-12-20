@@ -1,0 +1,93 @@
+{
+  "slug": "kill-bill",
+  "name": "Kill Bill",
+  "version": "0.24.22",
+  "license": "Apache-2.0",
+  "categorySlug": "payments",
+  "categoryName": "Payments & Billing",
+  "replaces": [
+    "Adyen",
+    "Authorize.Net",
+    "Braintree",
+    "Checkout.com",
+    "Paddle",
+    "PayPal",
+    "Stripe",
+    "2Checkout"
+  ],
+  "replacesSlugs": [
+    "adyen",
+    "authorizenet",
+    "braintree",
+    "checkout-com",
+    "paddle",
+    "paypal",
+    "stripe",
+    "two-checkout"
+  ],
+  "githubUrl": "https://github.com/killbill/killbill",
+  "websiteUrl": "https://killbill.io",
+  "toolUrl": "https://open-source.store/tools/kill-bill",
+  "installGuideUrl": "https://open-source.store/tools/kill-bill#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "KB_ADMIN_PASSWORD": {
+      "description": "Password for the Kill Bill admin user.",
+      "generate": "password"
+    },
+    "KILLBILL_API_KEY": {
+      "description": "API key used by smoke tests to create the initial billing tenant.",
+      "generate": "hex32"
+    },
+    "KILLBILL_API_SECRET": {
+      "description": "API secret used by smoke tests to create the initial billing tenant.",
+      "generate": "password"
+    },
+    "MARIADB_ROOT_PASSWORD": {
+      "description": "Root password for the bundled MariaDB database.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080/api.html to explore the Kill Bill interactive Swagger API documentation and verify the server is running.",
+    "Authenticate as username admin with KB_ADMIN_PASSWORD from .env via HTTP Basic Authentication to access administrative endpoints.",
+    "Run POST /1.0/kb/tenants (authenticated as admin with KB_ADMIN_PASSWORD from .env) using KILLBILL_API_KEY and KILLBILL_API_SECRET from .env to create the initial tenant before connecting your application."
+  ],
+  "source": {
+    "url": "https://github.com/killbill/killbill-cloud/blob/master/docker/compose/docker-compose.kb.yml",
+    "notes": "Official compose from killbill-cloud adapted for standalone server deployment. Image pinned to 0.24.22; MariaDB root password and Shiro admin password moved to .env; debug port 8000 and OSGi telnet port 12345 omitted; healthchecks added for database and server. Kaui (admin UI) is omitted as Kill Bill operates headlessly via REST API on port 8080."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T01:42:28Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 107,
+    "readySec": 11,
+    "peakMemMb": 2227,
+    "containersCount": 2,
+    "checksPassed": 21,
+    "checksTotal": 21,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "killbill/killbill:0.24.22",
+        "digest": "sha256:e135615bd14f8ff52d258a4b6a936b4cd0276e30a874a7e2c4690f7a1e28f7f1"
+      },
+      {
+        "image": "killbill/mariadb:0.24",
+        "digest": "sha256:8fddf7d564befcea3e3d762c01b3e65fb4b45fb8db077297998ad935468372fa"
+      }
+    ],
+    "recipeHash": "b77d91f70ab71966"
+  }
+}

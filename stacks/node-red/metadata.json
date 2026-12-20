@@ -1,0 +1,69 @@
+{
+  "slug": "node-red",
+  "name": "Node-RED",
+  "version": "5.0.9",
+  "license": "Apache-2.0",
+  "categorySlug": "workflow",
+  "categoryName": "Workflow Automation",
+  "replaces": [
+    "IFTTT",
+    "Make",
+    "Workato",
+    "Zapier"
+  ],
+  "replacesSlugs": [
+    "ifttt",
+    "make-com",
+    "workato",
+    "zapier"
+  ],
+  "githubUrl": "https://github.com/node-red/node-red",
+  "websiteUrl": "https://nodered.org",
+  "toolUrl": "https://open-source.store/tools/node-red",
+  "installGuideUrl": "https://open-source.store/tools/node-red#install",
+  "port": 1880,
+  "extraPorts": [],
+  "env": {
+    "TZ": {
+      "description": "Timezone for Node-RED scheduling and timestamps.",
+      "value": "UTC"
+    }
+  },
+  "firstRun": [
+    "Node-RED listens locally on 127.0.0.1:1880 without authentication. Because the flow editor allows running arbitrary code (via Function and Exec nodes), port 1880 is bound to 127.0.0.1: access it from outside <your-server> through an SSH tunnel (ssh -L 1880:127.0.0.1:1880 user@<your-server>) or place an authenticating reverse proxy with TLS in front of it.",
+    "On a fresh install, open http://localhost:1880 (via the SSH tunnel) to see the empty visual flow canvas and the node palette ready for building automations.",
+    "To secure the editor with a password instead of or in addition to a reverse proxy, configure adminAuth in /data/settings.js in the node-red-data volume using a bcrypt hash generated with node-red-admin hash-pw."
+  ],
+  "source": {
+    "url": "https://github.com/node-red/node-red-docker/blob/master/README.md",
+    "notes": "Official Node-RED Docker setup. Pinned image to 5.0.9, persisted data volume to /data, added healthcheck, and bound port 1880 to 127.0.0.1 because Node-RED has no authentication by default and the editor allows arbitrary code execution."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T04:41:09Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 46,
+    "readySec": 4,
+    "peakMemMb": 354,
+    "containersCount": 1,
+    "checksPassed": 14,
+    "checksTotal": 14,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "nodered/node-red:5.0.9",
+        "digest": "sha256:2ccd38b4066648bd5e17430c50a2f8102c566a82fd4f2fc5c342e61664d6896f"
+      }
+    ],
+    "recipeHash": "fd085b263e89bf02"
+  }
+}

@@ -1,0 +1,12 @@
+services:
+  quickwit:
+    image: quickwit/quickwit:0.9.3
+    command: ["run"]
+    ports:
+      - "127.0.0.1:7280:7280"
+    volumes:
+      - quickwit-data:/quickwit/qwdata
+    restart: always
+
+volumes:
+  quickwit-data: {}

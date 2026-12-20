@@ -1,0 +1,83 @@
+{
+  "slug": "easy-appointments",
+  "name": "Easy!Appointments",
+  "version": "1.6.1",
+  "license": "GPL-3.0",
+  "categorySlug": "scheduling",
+  "categoryName": "Scheduling & Booking",
+  "replaces": [
+    "Acuity Scheduling",
+    "Calendly",
+    "HubSpot Meetings",
+    "OnceHub",
+    "YouCanBook.me"
+  ],
+  "replacesSlugs": [
+    "acuity-scheduling",
+    "calendly",
+    "hubspot-meetings",
+    "oncehub",
+    "youcanbookme"
+  ],
+  "githubUrl": "https://github.com/alextselegidis/easyappointments",
+  "websiteUrl": "https://easyappointments.org",
+  "toolUrl": "https://open-source.store/tools/easy-appointments",
+  "installGuideUrl": "https://open-source.store/tools/easy-appointments#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "BASE_URL": {
+      "description": "Public base URL of the Easy!Appointments application (e.g. http://<your-server>:8080 or https://appointments.example.com); set without a trailing slash.",
+      "value": "http://localhost:8080"
+    },
+    "DB_PASSWORD": {
+      "description": "Password for the Easy!Appointments database user.",
+      "generate": "password"
+    },
+    "MYSQL_ROOT_PASSWORD": {
+      "description": "Root password for the MySQL database server.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080 in your browser immediately after startup to complete the installation wizard; the initial setup is unauthenticated and open until completed, allowing the first visitor to create the administrator account.",
+    "Set BASE_URL in .env to your public URL (e.g. https://<your-server> or http://<your-server>:8080) and restart with docker compose up -d so email links, assets, and redirects resolve correctly.",
+    "Log into the backend at http://<your-server>:8080/index.php/login to configure your services, business hours, and calendar sync settings under Settings."
+  ],
+  "source": {
+    "url": "https://github.com/alextselegidis/easyappointments-docker/blob/main/README.md",
+    "notes": "Official compose setup from easyappointments-docker. Images pinned to 1.6.1 and mysql:8.0.46; database passwords and public base URL moved to environment variables; healthchecks added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T04:02:06Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 49,
+    "readySec": 11,
+    "peakMemMb": 1833,
+    "containersCount": 2,
+    "checksPassed": 22,
+    "checksTotal": 22,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "alextselegidis/easyappointments:1.6.1",
+        "digest": "sha256:6d3a927dc16db11827018bcbc708e6ee7d4be7f577e5d0967e90a1b08b71e2e0"
+      },
+      {
+        "image": "mysql:8.0.46",
+        "digest": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b"
+      }
+    ],
+    "recipeHash": "267d5b0a93f4ad4e"
+  }
+}

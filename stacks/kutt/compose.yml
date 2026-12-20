@@ -1,0 +1,24 @@
+services:
+  server:
+    image: kutt/kutt:v3.2.6
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      DB_FILENAME: /var/lib/kutt/data.sqlite
+      DEFAULT_DOMAIN: ${DEFAULT_DOMAIN}
+      JWT_SECRET: ${JWT_SECRET}
+      SITE_URL: ${SITE_URL}
+    volumes:
+      - kutt-data:/var/lib/kutt
+      - kutt-custom:/kutt/custom
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  kutt-data:
+  kutt-custom:

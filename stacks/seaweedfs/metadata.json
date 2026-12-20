@@ -1,0 +1,93 @@
+{
+  "slug": "seaweedfs",
+  "name": "SeaweedFS",
+  "version": "4.51",
+  "license": "Apache-2.0",
+  "categorySlug": "object-storage",
+  "categoryName": "Object Storage",
+  "replaces": [
+    "AWS S3",
+    "Azure Blob Storage",
+    "Backblaze B2",
+    "Cloudflare R2",
+    "DigitalOcean Spaces",
+    "Google Cloud Storage",
+    "Linode Object Storage",
+    "Wasabi Hot Cloud Storage"
+  ],
+  "replacesSlugs": [
+    "aws-s3",
+    "azure-blob-storage",
+    "backblaze-b2",
+    "cloudflare-r2",
+    "digitalocean-spaces",
+    "google-cloud-storage",
+    "linode-object-storage",
+    "wasabi"
+  ],
+  "githubUrl": "https://github.com/seaweedfs/seaweedfs",
+  "websiteUrl": "https://github.com/seaweedfs/seaweedfs",
+  "toolUrl": "https://open-source.store/tools/seaweedfs",
+  "installGuideUrl": "https://open-source.store/tools/seaweedfs#install",
+  "port": 8333,
+  "extraPorts": [],
+  "env": {
+    "AWS_ACCESS_KEY_ID": {
+      "description": "Access key ID for S3 API authentication.",
+      "generate": "hex32"
+    },
+    "AWS_SECRET_ACCESS_KEY": {
+      "description": "Secret access key for S3 API authentication.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "SeaweedFS starts with the S3 API gateway listening on http://<your-server>:8333 (health check at /status).",
+    "Configure your S3 clients, applications, or AWS CLI with endpoint http://<your-server>:8333, region 'us-east-1', and the generated AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY from .env.",
+    "The internal filer and volume servers are kept private on the Docker network; for production, terminate TLS with a reverse proxy in front of port 8333."
+  ],
+  "source": {
+    "url": "https://github.com/seaweedfs/seaweedfs/blob/master/docker/seaweedfs-compose.yml",
+    "notes": "Official SeaweedFS compose. Image pinned to 4.51; healthchecks added; named volumes added for persistence; S3 API gateway port 8333 exposed with generated credentials; internal filer not published."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T09:32:25Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 14,
+    "readySec": 17,
+    "peakMemMb": 1532,
+    "containersCount": 4,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "chrislusf/seaweedfs:4.51",
+        "digest": "sha256:f7a49e3f3972ebed5be2ed4befa4a0c68eb7bdddba6e692d42729ceb545134b8"
+      },
+      {
+        "image": "chrislusf/seaweedfs:4.51",
+        "digest": "sha256:f7a49e3f3972ebed5be2ed4befa4a0c68eb7bdddba6e692d42729ceb545134b8"
+      },
+      {
+        "image": "chrislusf/seaweedfs:4.51",
+        "digest": "sha256:f7a49e3f3972ebed5be2ed4befa4a0c68eb7bdddba6e692d42729ceb545134b8"
+      },
+      {
+        "image": "chrislusf/seaweedfs:4.51",
+        "digest": "sha256:f7a49e3f3972ebed5be2ed4befa4a0c68eb7bdddba6e692d42729ceb545134b8"
+      }
+    ],
+    "recipeHash": "6adf73893ce67d89"
+  }
+}

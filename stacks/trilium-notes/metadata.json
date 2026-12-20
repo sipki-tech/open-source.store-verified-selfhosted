@@ -1,0 +1,70 @@
+{
+  "slug": "trilium-notes",
+  "name": "Trilium Notes",
+  "version": "0.106.1",
+  "license": "AGPL-3.0",
+  "categorySlug": "personal-notes",
+  "categoryName": "Personal Notes",
+  "replaces": [
+    "Apple Notes",
+    "Bear App",
+    "Craft",
+    "Evernote",
+    "Obsidian",
+    "Microsoft OneNote",
+    "Zoho Notebook"
+  ],
+  "replacesSlugs": [
+    "apple-notes",
+    "bear",
+    "craft-docs",
+    "evernote",
+    "obsidian",
+    "onenote",
+    "zoho-notebook"
+  ],
+  "githubUrl": "https://github.com/zadam/trilium",
+  "websiteUrl": "https://github.com/zadam/trilium",
+  "toolUrl": "https://open-source.store/tools/trilium-notes",
+  "installGuideUrl": "https://open-source.store/tools/trilium-notes#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {},
+  "firstRun": [
+    "Open http://<your-server>:8080 right after start. The initial setup is unauthenticated and the first visitor claims the administrator account.",
+    "Choose \"I'm a new user and I want to create a new Trilium database for my notes\" and set a strong password immediately to secure the instance.",
+    "Put Trilium behind an HTTPS reverse proxy with WebSocket support before exposing it to the internet."
+  ],
+  "source": {
+    "url": "https://github.com/TriliumNext/Trilium/blob/main/docker-compose.yml",
+    "notes": "Official compose. Image pinned to v0.106.1 with named volume for data directory."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T11:36:27Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 55,
+    "readySec": 3,
+    "peakMemMb": 1513,
+    "containersCount": 1,
+    "checksPassed": 23,
+    "checksTotal": 23,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "triliumnext/trilium:v0.106.1",
+        "digest": "sha256:d87d810fdcb549db65710a40933acaa16bc75c9426a9164c547f7ba95592941b"
+      }
+    ],
+    "recipeHash": "7f9c979b04c850a8"
+  }
+}

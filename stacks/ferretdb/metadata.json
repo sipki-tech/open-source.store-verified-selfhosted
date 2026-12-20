@@ -1,0 +1,77 @@
+{
+  "slug": "ferretdb",
+  "name": "FerretDB",
+  "version": "2.7.0",
+  "license": "Apache-2.0",
+  "categorySlug": "managed-db",
+  "categoryName": "Managed Databases",
+  "replaces": [
+    "MongoDB Atlas"
+  ],
+  "replacesSlugs": [
+    "mongodb-atlas"
+  ],
+  "githubUrl": "https://github.com/FerretDB/FerretDB",
+  "websiteUrl": "https://www.ferretdb.io/",
+  "toolUrl": "https://open-source.store/tools/ferretdb",
+  "installGuideUrl": "https://open-source.store/tools/ferretdb#install",
+  "port": 8088,
+  "extraPorts": [
+    27017
+  ],
+  "env": {
+    "POSTGRES_DB": {
+      "description": "PostgreSQL database name with DocumentDB extension pre-installed.",
+      "value": "postgres"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password for the PostgreSQL database user.",
+      "generate": "password"
+    },
+    "POSTGRES_USER": {
+      "description": "Username for the PostgreSQL database user.",
+      "value": "ferretdb"
+    }
+  },
+  "firstRun": [
+    "Verify FerretDB is running by checking the readiness probe at http://127.0.0.1:8088/debug/readyz or Prometheus metrics at http://127.0.0.1:8088/debug/metrics on <your-server>; FerretDB and PostgreSQL have no built-in web login and are bound to 127.0.0.1 for security.",
+    "Connect MongoDB client applications, mongosh, or GUI tools locally via mongodb://${POSTGRES_USER}:${POSTGRES_PASSWORD}@127.0.0.1:27017/postgres; from outside <your-server>, connect through an SSH tunnel (ssh -L 27017:127.0.0.1:27017 -L 8088:127.0.0.1:8088 user@<your-server>) or an authenticating TLS reverse proxy.",
+    "Underlying document data is persisted in the ferretdb-postgres-data named volume managed by PostgreSQL with the DocumentDB extension; back up this volume or the PostgreSQL database with pg_dump for disaster recovery."
+  ],
+  "source": {
+    "url": "https://raw.githubusercontent.com/FerretDB/FerretDB/main/website/docs/installation/ferretdb/docker.md",
+    "notes": "Official FerretDB Docker Compose setup. Pinned ferretdb to 2.7.0 and postgres-documentdb to 17-0.107.0-ferretdb-2.7.0, moved credentials to .env, exposed debug HTTP port 8088 and MongoDB wire protocol port 27017, and bound both to 127.0.0.1 per step 4a."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T04:26:46Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 72,
+    "readySec": 7,
+    "peakMemMb": 478,
+    "containersCount": 2,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/ferretdb/postgres-documentdb:17-0.107.0-ferretdb-2.7.0",
+        "digest": "sha256:2386795ec2aa7ae559304361979f1dc5708d383ee9020ae63dadc2940dfe58f7"
+      },
+      {
+        "image": "ghcr.io/ferretdb/ferretdb:2.7.0",
+        "digest": "sha256:5706414241eb84f0515512c37b46db0f1b1eac9e5ceb7e4c2523211c184b1985"
+      }
+    ],
+    "recipeHash": "9b8813e5e8bae9e3"
+  }
+}

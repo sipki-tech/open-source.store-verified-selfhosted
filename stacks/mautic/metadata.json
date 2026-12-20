@@ -1,0 +1,101 @@
+{
+  "slug": "mautic",
+  "name": "Mautic",
+  "version": "7.2.2",
+  "license": "GPL-3.0",
+  "categorySlug": "email-marketing",
+  "categoryName": "Email Marketing & Campaigns",
+  "replaces": [
+    "ActiveCampaign",
+    "AWeber",
+    "Brevo",
+    "Constant Contact",
+    "ConvertKit",
+    "GetResponse",
+    "Klaviyo",
+    "Mailchimp"
+  ],
+  "replacesSlugs": [
+    "activecampaign",
+    "aweber",
+    "brevo",
+    "constant-contact",
+    "convertkit",
+    "getresponse",
+    "klaviyo",
+    "mailchimp"
+  ],
+  "githubUrl": "https://github.com/mautic/mautic",
+  "websiteUrl": "https://www.mautic.org",
+  "toolUrl": "https://open-source.store/tools/mautic",
+  "installGuideUrl": "https://open-source.store/tools/mautic#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Administrator password used by verification smoke tests to install Mautic.",
+      "generate": "password"
+    },
+    "DB_PASSWORD": {
+      "description": "Password for the Mautic MariaDB database user.",
+      "generate": "password"
+    },
+    "MARIADB_ROOT_PASSWORD": {
+      "description": "Root administrative password for the MariaDB database server.",
+      "generate": "password"
+    },
+    "MAUTIC_URL": {
+      "description": "Base URL used by verification smoke tests to install Mautic; production installs configure the site URL during the web installation wizard or under Settings → Configuration → System Settings.",
+      "value": "http://localhost:8080"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080 in your browser immediately after startup to complete the installation wizard and create your administrator account; the web installer is open and unauthenticated until completed.",
+    "Sign in to the administration dashboard at http://<your-server>:8080/s/login with the administrator credentials created during setup.",
+    "Access the web installer at your public URL or set Site URL in Settings → Configuration → System Settings so tracking links, landing pages, and email redirects use your public domain."
+  ],
+  "source": {
+    "url": "https://github.com/mautic/docker-mautic/blob/main/examples/basic/docker-compose.yml",
+    "notes": "Official Mautic basic compose with Apache and MariaDB. Pinned Mautic to 7.2.2-apache and MariaDB to 11.4.13, moved database credentials to .env, tuned worker counts for resource efficiency, and added healthchecks."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T05:46:21Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 252,
+    "readySec": 12,
+    "peakMemMb": 3644,
+    "containersCount": 4,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "mautic/mautic:7.2.2-apache",
+        "digest": "sha256:83461b9ec7c109413281490180e1f96c379aa935bd92f80c68294f98487a9015"
+      },
+      {
+        "image": "mariadb:11.4.13",
+        "digest": "sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620"
+      },
+      {
+        "image": "mautic/mautic:7.2.2-apache",
+        "digest": "sha256:83461b9ec7c109413281490180e1f96c379aa935bd92f80c68294f98487a9015"
+      },
+      {
+        "image": "mautic/mautic:7.2.2-apache",
+        "digest": "sha256:83461b9ec7c109413281490180e1f96c379aa935bd92f80c68294f98487a9015"
+      }
+    ],
+    "recipeHash": "6113326d7e412c8a"
+  }
+}

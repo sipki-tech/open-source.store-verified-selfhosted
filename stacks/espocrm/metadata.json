@@ -1,0 +1,101 @@
+{
+  "slug": "espocrm",
+  "name": "EspoCRM",
+  "version": "10.0.11",
+  "license": "AGPL-3.0",
+  "categorySlug": "crm-core",
+  "categoryName": "CRM Core & Sales",
+  "replaces": [
+    "Close",
+    "Copper",
+    "Freshsales",
+    "HubSpot",
+    "Keap",
+    "Pipedrive",
+    "Salesforce",
+    "Zoho CRM"
+  ],
+  "replacesSlugs": [
+    "close",
+    "copper",
+    "freshsales",
+    "hubspot",
+    "keap",
+    "pipedrive",
+    "salesforce",
+    "zoho-crm"
+  ],
+  "githubUrl": "https://github.com/espocrm/espocrm",
+  "websiteUrl": "https://www.espocrm.com",
+  "toolUrl": "https://open-source.store/tools/espocrm",
+  "installGuideUrl": "https://open-source.store/tools/espocrm#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "ESPOCRM_ADMIN_PASSWORD": {
+      "description": "Password for the initial administrator account.",
+      "generate": "password"
+    },
+    "ESPOCRM_ADMIN_USERNAME": {
+      "description": "Username for the initial administrator account.",
+      "value": "admin"
+    },
+    "ESPOCRM_SITE_URL": {
+      "description": "Public URL of the EspoCRM instance; change to your domain in production.",
+      "value": "http://localhost:8080"
+    },
+    "MARIADB_PASSWORD": {
+      "description": "Database user password for the espocrm user.",
+      "generate": "password"
+    },
+    "MARIADB_ROOT_PASSWORD": {
+      "description": "Root password for the bundled MariaDB database.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080 and sign in with username 'admin' and your generated ESPOCRM_ADMIN_PASSWORD.",
+    "Review your site settings and update the site URL under Administration → Settings to your public domain.",
+    "Verify the background daemon is processing scheduled jobs under Administration → Scheduled Jobs."
+  ],
+  "source": {
+    "url": "https://docs.espocrm.com/administration/docker/installation/",
+    "notes": "Official compose using MariaDB and background daemon; optional websocket omitted."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T07:11:55Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 236,
+    "readySec": 12,
+    "peakMemMb": 1597,
+    "containersCount": 3,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "espocrm/espocrm:10.0.11",
+        "digest": "sha256:8e1c7e97e0a1a08953a86af89c3808cb95410b6a5eb487d1e3475d2c7289357d"
+      },
+      {
+        "image": "mariadb:11.4.13",
+        "digest": "sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620"
+      },
+      {
+        "image": "espocrm/espocrm:10.0.11",
+        "digest": "sha256:8e1c7e97e0a1a08953a86af89c3808cb95410b6a5eb487d1e3475d2c7289357d"
+      }
+    ],
+    "recipeHash": "a39c5e04dbf654b8"
+  }
+}

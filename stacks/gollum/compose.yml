@@ -1,0 +1,21 @@
+services:
+  gollum:
+    image: gollumwiki/gollum:6.1.0
+    restart: always
+    user: root
+    ports:
+      - "127.0.0.1:4567:4567"
+    environment:
+      GOLLUM_AUTHOR_USERNAME: ${GOLLUM_AUTHOR_USERNAME}
+      GOLLUM_AUTHOR_EMAIL: ${GOLLUM_AUTHOR_EMAIL}
+    volumes:
+      - gollum-data:/wiki
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:4567/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  gollum-data:

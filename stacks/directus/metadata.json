@@ -1,0 +1,101 @@
+{
+  "slug": "directus",
+  "name": "Directus",
+  "version": "12.6.0",
+  "license": "LicenseRef-MSCL-1.0-GPL",
+  "categorySlug": "headless-cms",
+  "categoryName": "Headless CMS",
+  "replaces": [
+    "Agility CMS",
+    "ButterCMS",
+    "Contentful",
+    "DatoCMS",
+    "Hygraph",
+    "Prismic",
+    "Sanity",
+    "Storyblok"
+  ],
+  "replacesSlugs": [
+    "agility-cms",
+    "buttercms",
+    "contentful",
+    "datocms",
+    "graphcms",
+    "prismic",
+    "sanity",
+    "storyblok"
+  ],
+  "githubUrl": "https://github.com/directus/directus",
+  "websiteUrl": "https://directus.io",
+  "toolUrl": "https://open-source.store/tools/directus",
+  "installGuideUrl": "https://open-source.store/tools/directus#install",
+  "port": 8055,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_EMAIL": {
+      "description": "Email of the initial administrator created on the first start.",
+      "value": "admin@example.com"
+    },
+    "ADMIN_PASSWORD": {
+      "description": "Password of the initial administrator created on the first start.",
+      "generate": "password"
+    },
+    "DB_PASSWORD": {
+      "description": "Password of the bundled PostgreSQL database.",
+      "generate": "password"
+    },
+    "PUBLIC_URL": {
+      "description": "Public URL where Directus is reached (e.g. https://directus.example.com); set this to your server's public URL.",
+      "value": "http://localhost:8055"
+    },
+    "SECRET": {
+      "description": "Random string that signs access tokens.",
+      "generate": "hex64"
+    }
+  },
+  "firstRun": [
+    "Set PUBLIC_URL to your server's public URL (e.g. http://<your-server>:8055) and configure ADMIN_EMAIL and ADMIN_PASSWORD in .env before the first start.",
+    "Open http://<your-server>:8055 and sign in with the ADMIN_EMAIL and ADMIN_PASSWORD from .env, then change the password under your user profile.",
+    "Create your first collection in Settings → Data Model and configure role permissions in Settings → Access Control. Custom permission rules and SSO need a licence key (directus.com/oig)."
+  ],
+  "source": {
+    "url": "https://directus.io/docs/self-hosting/deploying",
+    "notes": "Official Postgres + Redis compose from the deployment docs. Image pinned to 12.6.0; postgis/postgis has no arm64 image, so plain postgres:17.10 is used (PostGIS only matters for geometry fields); placeholders moved to .env, ROOT_REDIRECT set to /admin, named volumes used for uploads and extensions, and the healthcheck pointed at 127.0.0.1 because Directus listens on IPv4 only and busybox wget resolves localhost to ::1. Custom permission rules and SSO need a licence key (directus.com/oig)."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-10-31T22:49:02Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 47,
+    "readySec": 18,
+    "peakMemMb": 1570,
+    "containersCount": 3,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "postgres:17.10",
+        "digest": "sha256:7958605b474b3d264a969cb3a123d6aa00ad1e1fe9da8a69984dabb704d93317"
+      },
+      {
+        "image": "redis:7.4.11",
+        "digest": "sha256:44960b3100c48159a66d28c18b0588c193492e25f7551d60e51dd464fc3eca5b"
+      },
+      {
+        "image": "directus/directus:12.6.0",
+        "digest": "sha256:5a475c31cf547da604b3ef1bd85097145825ca6aab8841dc784bb08eaa21681b"
+      }
+    ],
+    "recipeHash": "0e34607fa88c1192"
+  }
+}

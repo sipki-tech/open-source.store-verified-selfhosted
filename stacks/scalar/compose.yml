@@ -1,0 +1,13 @@
+services:
+  api-reference:
+    image: scalarapi/api-reference:0.6.21
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./docs:/docs:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 5

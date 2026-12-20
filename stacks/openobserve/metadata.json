@@ -1,0 +1,77 @@
+{
+  "slug": "openobserve",
+  "name": "OpenObserve",
+  "version": "1.1.2",
+  "license": "AGPL-3.0",
+  "categorySlug": "logs",
+  "categoryName": "Log Management",
+  "replaces": [
+    "Coralogix",
+    "Mezmo",
+    "Splunk",
+    "Sumo Logic"
+  ],
+  "replacesSlugs": [
+    "coralogix",
+    "mezmo",
+    "splunk",
+    "sumo-logic"
+  ],
+  "githubUrl": "https://github.com/openobserve/openobserve",
+  "websiteUrl": "https://openobserve.ai/",
+  "toolUrl": "https://open-source.store/tools/openobserve",
+  "installGuideUrl": "https://open-source.store/tools/openobserve#install",
+  "port": 5080,
+  "extraPorts": [],
+  "env": {
+    "ZO_ROOT_USER_EMAIL": {
+      "description": "Email address for the initial root admin user.",
+      "value": "root@example.com"
+    },
+    "ZO_ROOT_USER_PASSWORD": {
+      "description": "Initial password for the root admin user.",
+      "generate": "base64-32"
+    },
+    "ZO_WEB_URL": {
+      "description": "Public URL for web UI access, redirects, and alert links.",
+      "value": "http://localhost:5080"
+    }
+  },
+  "firstRun": [
+    "Set ZO_WEB_URL in .env to your public URL (e.g. http://<your-server>:5080 or https://openobserve.example.com).",
+    "Open http://<your-server>:5080 in your browser and sign in with root@example.com and the generated ZO_ROOT_USER_PASSWORD from .env.",
+    "Under Management → Users, rotate the root password or create personal admin accounts; note that /metrics is exposed without authentication by design, so protect port 5080 with a reverse proxy or firewall if telemetry should not be public."
+  ],
+  "source": {
+    "url": "https://openobserve.ai/docs/quickstart/",
+    "notes": "Official Docker setup from OpenObserve documentation. Image pinned to v1.1.2, persistent data directory mounted to named volume, root credentials and public web URL configured via .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T05:46:40Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 19,
+    "readySec": 3,
+    "peakMemMb": 1514,
+    "containersCount": 1,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 2,
+    "images": [
+      {
+        "image": "openobserve/openobserve:v1.1.2",
+        "digest": "sha256:4a154849432f75c4fb024de32fe34163c02406c905dab22bf8d213d2e3386392"
+      }
+    ],
+    "recipeHash": "9cde9c3532215268"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "slug": "kimai",
+  "name": "Kimai",
+  "version": "2.71.0",
+  "license": "AGPL-3.0",
+  "categorySlug": "time-tracking",
+  "categoryName": "Time Tracking & Timesheet",
+  "replaces": [
+    "Clockify",
+    "Everhour",
+    "Harvest",
+    "Hubstaff",
+    "Time Doctor",
+    "Toggl Track"
+  ],
+  "replacesSlugs": [
+    "clockify",
+    "everhour",
+    "harvest",
+    "hubstaff",
+    "time-doctor",
+    "toggl-track"
+  ],
+  "githubUrl": "https://github.com/kimai/kimai",
+  "websiteUrl": "https://www.kimai.org",
+  "toolUrl": "https://open-source.store/tools/kimai",
+  "installGuideUrl": "https://open-source.store/tools/kimai#install",
+  "port": 8001,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_EMAIL": {
+      "description": "Email address for the initial administrator user.",
+      "value": "admin@example.com"
+    },
+    "ADMIN_PASSWORD": {
+      "description": "Password for the initial administrator account.",
+      "generate": "password"
+    },
+    "APP_SECRET": {
+      "description": "Secret key for CSRF protection and session encryption.",
+      "generate": "hex64"
+    },
+    "DATABASE_PASSWORD": {
+      "description": "Password of the Kimai database user.",
+      "generate": "password"
+    },
+    "DATABASE_ROOT_PASSWORD": {
+      "description": "Root password of the bundled MySQL database.",
+      "generate": "password"
+    },
+    "DEFAULT_URI": {
+      "description": "Public base URL of the Kimai installation.",
+      "value": "http://localhost:8001"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8001 in your browser and log in with username admin (or your ADMIN_EMAIL) and the ADMIN_PASSWORD generated in .env.",
+    "Change your administrator password and review account settings under your user profile.",
+    "Set DEFAULT_URI in .env to your public domain (e.g. https://kimai.example.com) for correct link generation in emails and exports."
+  ],
+  "source": {
+    "url": "https://www.kimai.org/documentation/docker-compose.html",
+    "notes": "Official compose. Image pinned to 2.71.0; passwords and secrets moved to environment variables."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T02:51:36Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 252,
+    "readySec": 20,
+    "peakMemMb": 1547,
+    "containersCount": 2,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "kimai/kimai2:2.71.0",
+        "digest": "sha256:19b34043e7631b122c5e5aca27c3f3caa0bb37d2bce1478342c666bcdfe84f48"
+      },
+      {
+        "image": "mysql:8.3",
+        "digest": "sha256:9de9d54fecee6253130e65154b930978b1fcc336bcc86dfd06e89b72a2588ebe"
+      }
+    ],
+    "recipeHash": "a99bfd37df6aa423"
+  }
+}

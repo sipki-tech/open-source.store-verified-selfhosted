@@ -1,0 +1,94 @@
+services:
+  superset:
+    image: apache/superset:6.1.0-dev
+    user: "root"
+    command: ["/app/docker/entrypoints/run-server.sh"]
+    ports:
+      - "8088:8088"
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY}
+      SUPERSET__SQLALCHEMY_DATABASE_URI: postgresql+psycopg2://superset:${POSTGRES_PASSWORD}@db:5432/superset
+      POSTGRES_DB: superset
+      POSTGRES_USER: superset
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      DATABASE_DB: superset
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_USER: superset
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+      DATABASE_DIALECT: postgresql
+      SUPERSET_LOAD_EXAMPLES: "no"
+      DEV_MODE: "false"
+      FLASK_DEBUG: "false"
+      SUPERSET_ENV: "production"
+    depends_on:
+      db:
+        condition: service_healthy
+      superset-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    volumes:
+      - superset_home:/app/superset_home
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8088/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  superset-init:
+    image: apache/superset:6.1.0-dev
+    user: "root"
+    command:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        superset db upgrade
+        superset fab create-admin --username admin --firstname Superset --lastname Admin --email admin@example.com --password "$${ADMIN_PASSWORD}"
+        superset init
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY}
+      SUPERSET__SQLALCHEMY_DATABASE_URI: postgresql+psycopg2://superset:${POSTGRES_PASSWORD}@db:5432/superset
+      POSTGRES_DB: superset
+      POSTGRES_USER: superset
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      DATABASE_DB: superset
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_USER: superset
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+      DATABASE_DIALECT: postgresql
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      SUPERSET_LOAD_EXAMPLES: "no"
+      DEV_MODE: "false"
+      FLASK_DEBUG: "false"
+      SUPERSET_ENV: "production"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+    volumes:
+      - superset_home:/app/superset_home
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: superset
+      POSTGRES_USER: superset
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - db_home:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U superset -d superset"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  superset_home:
+  db_home:

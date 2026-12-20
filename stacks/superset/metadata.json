@@ -1,0 +1,93 @@
+{
+  "slug": "superset",
+  "name": "Apache Superset",
+  "version": "6.1.0",
+  "license": "Apache-2.0",
+  "categorySlug": "bi",
+  "categoryName": "Business Intelligence & BI",
+  "replaces": [
+    "Domo",
+    "Looker",
+    "MicroStrategy",
+    "Mode",
+    "Power BI",
+    "Qlik Sense",
+    "Sisense",
+    "Tableau"
+  ],
+  "replacesSlugs": [
+    "domo",
+    "looker",
+    "microstrategy",
+    "mode-analytics",
+    "power-bi",
+    "qlik-sense",
+    "sisense",
+    "tableau"
+  ],
+  "githubUrl": "https://github.com/apache/superset",
+  "websiteUrl": "https://superset.apache.org",
+  "toolUrl": "https://open-source.store/tools/superset",
+  "installGuideUrl": "https://open-source.store/tools/superset#install",
+  "port": 8088,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Initial password for the admin account.",
+      "generate": "password"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password for the PostgreSQL database user.",
+      "generate": "password"
+    },
+    "SUPERSET_SECRET_KEY": {
+      "description": "Secret key used to encrypt user sessions and sensitive metadata.",
+      "generate": "hex64"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8088 in your browser and sign in with username admin and the ADMIN_PASSWORD generated in .env.",
+    "Change the admin password right away by clicking the user profile menu at the top right and selecting Reset Password or Edit Profile.",
+    "Connect your databases under Settings → Database Connections to start creating datasets and dashboards."
+  ],
+  "source": {
+    "url": "https://github.com/apache/superset/blob/master/docker-compose-image-tag.yml",
+    "notes": "Official tagged compose. 6.1.0-dev is the dev target of stable 6.1.0 (psycopg2); database password, secret key, and admin password moved to .env; Celery worker and beat omitted for lightweight single-node operation."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T23:17:38Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 148,
+    "readySec": 27,
+    "peakMemMb": 1246,
+    "containersCount": 3,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "postgres:17-alpine",
+        "digest": "sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b"
+      },
+      {
+        "image": "apache/superset:6.1.0-dev",
+        "digest": "sha256:be6a6d4938aeb7888bd29cd4b84fa37c6d071c36ae19fef8b929024bf6d5ab8f"
+      },
+      {
+        "image": "apache/superset:6.1.0-dev",
+        "digest": "sha256:be6a6d4938aeb7888bd29cd4b84fa37c6d071c36ae19fef8b929024bf6d5ab8f"
+      }
+    ],
+    "recipeHash": "1e605bcb6fe25faf"
+  }
+}

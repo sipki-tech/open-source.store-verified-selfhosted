@@ -1,0 +1,77 @@
+{
+  "slug": "stirling-pdf",
+  "name": "Stirling PDF",
+  "version": "3.2.2",
+  "license": "LGPL-3.0",
+  "categorySlug": "pdf",
+  "categoryName": "PDF Editors & Tools",
+  "replaces": [
+    "Adobe Acrobat",
+    "Foxit PDF Editor",
+    "iLovePDF",
+    "Nitro PDF Pro",
+    "Wondershare PDFelement",
+    "PDFfiller",
+    "Smallpdf",
+    "Soda PDF"
+  ],
+  "replacesSlugs": [
+    "adobe-acrobat",
+    "foxit-pdf",
+    "ilovepdf",
+    "nitro-pdf",
+    "pdfelement",
+    "pdffiller",
+    "smallpdf",
+    "soda-pdf"
+  ],
+  "githubUrl": "https://github.com/Stirling-Tools/Stirling-PDF",
+  "websiteUrl": "https://github.com/Stirling-Tools/Stirling-PDF",
+  "toolUrl": "https://open-source.store/tools/stirling-pdf",
+  "installGuideUrl": "https://open-source.store/tools/stirling-pdf#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "SYSTEM_FRONTENDURL": {
+      "description": "Public URL where people access Stirling-PDF; set it to your domain or server URL.",
+      "value": "http://localhost:8080"
+    }
+  },
+  "firstRun": [
+    "Set SYSTEM_FRONTENDURL in .env to your public URL (e.g. http://<your-server>:8080 or https://pdf.example.com).",
+    "Open http://<your-server>:8080 and sign in with default credentials admin / stirling.",
+    "Change the admin password immediately when prompted on first login, then manage additional accounts under Settings → Users."
+  ],
+  "source": {
+    "url": "https://docs.stirlingpdf.com/Server/Install/Docker/",
+    "notes": "Official Docker guide compose. Image pinned to 3.2.2; /configs and /storage use named volumes while optional /customFiles, /pipeline, /logs and /usr/share/tessdata mounts are omitted; healthcheck taken from the upstream repository compose."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T11:31:57Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 186,
+    "readySec": 16,
+    "peakMemMb": 1977,
+    "containersCount": 1,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "docker.stirlingpdf.com/stirlingtools/stirling-pdf:3.2.2",
+        "digest": "sha256:c6872dd056b0046a14c5de1e9970283e7f1e1ff685bb08090c6b37a231127d31"
+      }
+    ],
+    "recipeHash": "107b0643559a8c82"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "slug": "navidrome",
+  "name": "Navidrome",
+  "version": "0.64.2",
+  "license": "GPL-3.0",
+  "categorySlug": "music-selfhost",
+  "categoryName": "Music Self-Hosted",
+  "replaces": [
+    "Amazon Music",
+    "Apple Music",
+    "Deezer",
+    "Qobuz",
+    "Spotify",
+    "Tidal",
+    "YouTube Music"
+  ],
+  "replacesSlugs": [
+    "amazon-music",
+    "apple-music",
+    "deezer",
+    "qobuz",
+    "spotify",
+    "tidal",
+    "youtube-music"
+  ],
+  "githubUrl": "https://github.com/navidrome/navidrome",
+  "websiteUrl": "https://www.navidrome.org",
+  "toolUrl": "https://open-source.store/tools/navidrome",
+  "installGuideUrl": "https://open-source.store/tools/navidrome#install",
+  "port": 4533,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Not used by Navidrome; only the automated smoke test uses it. No account exists until you create the admin in the browser.",
+      "generate": "password"
+    },
+    "PASSWORD_ENCRYPTION_KEY": {
+      "description": "Secret key used to encrypt passwords and tokens in the database.",
+      "generate": "hex32"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:4533 right after start to create the administrator account; the setup screen is unauthenticated and the first visitor creates the admin and claims the server. Login is plain HTTP on :4533, so a TLS reverse proxy should be put in front before real use.",
+    "The .env file must be kept (it holds PASSWORD_ENCRYPTION_KEY, which is required to decrypt passwords and tokens in the database).",
+    "Put your audio files into the music folder next to compose.yml (it is mounted read-only at /music); Navidrome automatically scans and organizes the library, which you can stream via the web player or Subsonic clients."
+  ],
+  "source": {
+    "url": "https://www.navidrome.org/docs/installation/docker/",
+    "notes": "Official compose from the Docker installation docs. Image pinned to 0.64.2, persistent data kept in named volume data, music mounted read-only from ./music, database password encryption key moved to .env, healthcheck added. Upstream sets user 1000:1000; omitted here because the named volume data is root-owned, so the container runs as root. Jellyfin API auto-discovery (needs host networking) is not enabled."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T04:30:20Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 14,
+    "readySec": 3,
+    "peakMemMb": 1291,
+    "containersCount": 1,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "navidrome/navidrome:0.64.2",
+        "digest": "sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52"
+      }
+    ],
+    "recipeHash": "9fab4d84b1749076"
+  }
+}

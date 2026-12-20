@@ -1,0 +1,75 @@
+{
+  "slug": "jaeger",
+  "name": "Jaeger",
+  "version": "2.22.0",
+  "license": "Apache-2.0",
+  "categorySlug": "tracing",
+  "categoryName": "Distributed Tracing",
+  "replaces": [
+    "AWS X-Ray",
+    "Google Cloud Trace",
+    "Datadog Tracing",
+    "Dynatrace Tracing",
+    "Honeycomb",
+    "Lightstep Tracing",
+    "Logz.io Distributed Tracing",
+    "New Relic Tracing"
+  ],
+  "replacesSlugs": [
+    "aws-xray",
+    "cloud-trace",
+    "datadog-tracing",
+    "dynatrace-tracing",
+    "honeycomb",
+    "lightstep-tracing",
+    "logzio-tracing",
+    "new-relic-tracing"
+  ],
+  "githubUrl": "https://github.com/jaegertracing/jaeger",
+  "websiteUrl": "https://www.jaegertracing.io/",
+  "toolUrl": "https://open-source.store/tools/jaeger",
+  "installGuideUrl": "https://open-source.store/tools/jaeger#install",
+  "port": 16686,
+  "extraPorts": [
+    4317,
+    4318
+  ],
+  "env": {},
+  "firstRun": [
+    "Access the Jaeger UI at http://127.0.0.1:16686 on the server via an SSH tunnel (ssh -L 16686:127.0.0.1:16686 user@server) or an authenticating TLS reverse proxy; on a fresh install the UI is empty until telemetry is ingested.",
+    "Configure applications or OpenTelemetry SDKs on the local host to export OTLP traces to 127.0.0.1:4317 (gRPC) or http://127.0.0.1:4318 (HTTP); remote senders must go through an SSH tunnel or an authenticated proxy.",
+    "Storage is in-memory by default and traces are lost on restart; to persist traces across restarts, add your own configuration file, bind mount it into the container, and pass --config in compose.yml."
+  ],
+  "source": {
+    "url": "https://github.com/jaegertracing/jaeger/blob/v2.22.0/examples/hotrod/docker-compose.yml",
+    "notes": "Official Jaeger compose from examples. Image pinned to 2.22.0, demo service removed, and healthcheck added. Ports bound to 127.0.0.1 so remote OTLP ingestion and the public UI no longer work without a tunnel or proxy, storage is in-memory (not persistent), and upstream's 16687 port and LOG_LEVEL=debug were dropped."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T01:59:52Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 9,
+    "readySec": 0,
+    "peakMemMb": 274,
+    "containersCount": 1,
+    "checksPassed": 16,
+    "checksTotal": 16,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "jaegertracing/jaeger:2.22.0",
+        "digest": "sha256:836b967b5abcf1f7758066aa6b348619267a2f1459f72d472840570f9bd88a17"
+      }
+    ],
+    "recipeHash": "8b77365826527dbd"
+  }
+}

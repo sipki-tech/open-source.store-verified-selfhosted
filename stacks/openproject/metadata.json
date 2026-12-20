@@ -1,0 +1,85 @@
+{
+  "slug": "openproject",
+  "name": "OpenProject",
+  "version": "17.9.6",
+  "license": "GPL-3.0",
+  "categorySlug": "issue-tracking",
+  "categoryName": "Issue & Bug Tracking",
+  "replaces": [
+    "Assembla",
+    "Axosoft",
+    "Backlog",
+    "DevTrack",
+    "Jira",
+    "Linear",
+    "Shortcut",
+    "YouTrack"
+  ],
+  "replacesSlugs": [
+    "assembla",
+    "axosoft",
+    "backlog",
+    "devtrack",
+    "jira",
+    "linear",
+    "shortcut",
+    "youtrack"
+  ],
+  "githubUrl": "https://github.com/opf/openproject",
+  "websiteUrl": "https://www.openproject.org",
+  "toolUrl": "https://open-source.store/tools/openproject",
+  "installGuideUrl": "https://open-source.store/tools/openproject#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Initial password for the default administrator account (username: admin).",
+      "generate": "password"
+    },
+    "OPENPROJECT_HOST__NAME": {
+      "description": "Public domain or IP and port where OpenProject is reached (e.g. openproject.example.com or <your-server>:8080); set this to your server's public host.",
+      "value": "127.0.0.1:8080"
+    },
+    "SECRET_KEY_BASE": {
+      "description": "Random 64-character secret key used to encrypt session cookies and tokens.",
+      "generate": "hex64"
+    }
+  },
+  "firstRun": [
+    "Set OPENPROJECT_HOST__NAME in .env to your public domain or host (e.g. openproject.example.com or <your-server>:8080) so host validation and links work, then start with docker compose up -d.",
+    "Open http://<your-server>:8080 and sign in with username admin and the ADMIN_PASSWORD generated in .env.",
+    "Change the admin password under My account, and disable public self-registration if not desired under Administration → Authentication."
+  ],
+  "source": {
+    "url": "https://www.openproject.org/docs/installation-and-operations/installation/docker/",
+    "notes": "Official all-in-one container pinned to 17.9.6 with internal PostgreSQL and Apache proxy. Session key, admin password, and public host moved to environment variables."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T22:19:15Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 276,
+    "readySec": 40,
+    "peakMemMb": 3753,
+    "containersCount": 1,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "openproject/openproject:17.9.6",
+        "digest": "sha256:c4802aca392506c389ff10a2766caf949000383f20ac752ee5913e1793fdff98"
+      }
+    ],
+    "recipeHash": "7752427dd30c2783"
+  }
+}

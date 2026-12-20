@@ -1,0 +1,85 @@
+{
+  "slug": "writefreely",
+  "name": "WriteFreely",
+  "version": "0.17.1",
+  "license": "AGPL-3.0",
+  "categorySlug": "blogging",
+  "categoryName": "Blogging Platforms",
+  "replaces": [
+    "Blogger",
+    "Medium",
+    "Substack",
+    "Typepad"
+  ],
+  "replacesSlugs": [
+    "blogger",
+    "medium",
+    "substack",
+    "typepad"
+  ],
+  "githubUrl": "https://github.com/writefreely/writefreely",
+  "websiteUrl": "https://writefreely.org",
+  "toolUrl": "https://open-source.store/tools/writefreely",
+  "installGuideUrl": "https://open-source.store/tools/writefreely#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Initial password for the bootstrapped admin user.",
+      "generate": "password"
+    },
+    "APP_URL": {
+      "description": "Public URL of the WriteFreely instance.",
+      "value": "http://localhost:8080"
+    },
+    "DB_PASSWORD": {
+      "description": "Password for the writefreely database user.",
+      "generate": "password"
+    },
+    "DB_ROOT_PASSWORD": {
+      "description": "Root password for the MariaDB database.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080/login and sign in with username wfadmin and ADMIN_PASSWORD from .env.",
+    "Customize your username and password under /me/settings.",
+    "Update APP_URL in .env to match your public domain, then run docker compose up -d so federation and links resolve properly."
+  ],
+  "source": {
+    "url": "https://github.com/writefreely/writefreely/blob/develop/docker-compose.yml",
+    "notes": "Official compose setup using MariaDB. Pinned image to ghcr.io/writefreely/writefreely:v0.17.1 (the latest published official image because upstream's GHCR release workflow failed on v0.17.2); automated key generation, database schema initialization, and admin bootstrap in entrypoint; database password and secrets moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T02:38:53Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 15,
+    "readySec": 9,
+    "peakMemMb": 1383,
+    "containersCount": 2,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "mariadb:10.11",
+        "digest": "sha256:d769e37960821dfdcf096954f6e7ac89f747e116c1bba98e48edd265dfc7deae"
+      },
+      {
+        "image": "ghcr.io/writefreely/writefreely:v0.17.1",
+        "digest": "sha256:df88d3b8da76eef21a1bb2f0274c36901b1c4877f5fabd641d2156a31f5feab8"
+      }
+    ],
+    "recipeHash": "402c45a69a2526b3"
+  }
+}

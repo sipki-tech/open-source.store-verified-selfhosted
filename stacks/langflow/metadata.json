@@ -1,0 +1,75 @@
+{
+  "slug": "langflow",
+  "name": "Langflow",
+  "version": "1.13.0",
+  "license": "MIT",
+  "categorySlug": "ai-agents",
+  "categoryName": "AI Agents & Assistants",
+  "replaces": [
+    "OpenAI Assistants API"
+  ],
+  "replacesSlugs": [
+    "openai-assistants"
+  ],
+  "githubUrl": "https://github.com/langflow-ai/langflow",
+  "websiteUrl": "https://www.langflow.org/",
+  "toolUrl": "https://open-source.store/tools/langflow",
+  "installGuideUrl": "https://open-source.store/tools/langflow#install",
+  "port": 7860,
+  "extraPorts": [],
+  "env": {
+    "LANGFLOW_SUPERUSER": {
+      "description": "Username of the initial administrator account.",
+      "value": "admin"
+    },
+    "LANGFLOW_SUPERUSER_PASSWORD": {
+      "description": "Password of the initial administrator account.",
+      "generate": "password"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the bundled PostgreSQL database.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:7860 in your browser and sign in with username admin and the generated LANGFLOW_SUPERUSER_PASSWORD from .env.",
+    "Change the administrator password immediately under Settings → General → Password.",
+    "Plain HTTP on :7860 sends the login unencrypted, put a TLS reverse proxy in front, and OAuth connections need the public HTTPS URL."
+  ],
+  "source": {
+    "url": "https://github.com/langflow-ai/langflow/blob/main/docker_example/docker-compose.yml",
+    "notes": "Official docker-compose example. Pinned images to concrete tags, database and superuser credentials configured via environment variables, auto-login and public registration disabled for security."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T03:03:13Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 138,
+    "readySec": 16,
+    "peakMemMb": 2612,
+    "containersCount": 2,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 2,
+    "images": [
+      {
+        "image": "langflowai/langflow:1.13.0",
+        "digest": "sha256:ff2716e017f4a4bbb9e83556bf66c3d5d70a1d3eb7cffd893312600ba84e303f"
+      },
+      {
+        "image": "postgres:16-trixie",
+        "digest": "sha256:1beaa3084eee2676f20a9cd9928f0bf2c5bf674f8e49f81017912183d377c61c"
+      }
+    ],
+    "recipeHash": "065c74eaf43dfcb0"
+  }
+}

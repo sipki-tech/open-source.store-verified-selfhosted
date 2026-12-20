@@ -1,0 +1,62 @@
+{
+  "slug": "fluentd",
+  "name": "Fluentd",
+  "version": "1.20.1",
+  "license": "Apache-2.0",
+  "categorySlug": "logs",
+  "categoryName": "Log Management",
+  "replaces": [
+    "Logz.io",
+    "Papertrail"
+  ],
+  "replacesSlugs": [
+    "logzio",
+    "papertrail"
+  ],
+  "githubUrl": "https://github.com/fluent/fluentd",
+  "websiteUrl": "https://www.fluentd.org/",
+  "toolUrl": "https://open-source.store/tools/fluentd",
+  "installGuideUrl": "https://open-source.store/tools/fluentd#install",
+  "port": 9880,
+  "extraPorts": [
+    24224
+  ],
+  "env": {},
+  "firstRun": [
+    "Verify Fluentd is running on <your-server> by checking http://127.0.0.1:9880/fluentd.healthcheck (or through an SSH tunnel: ssh -L 9880:127.0.0.1:9880 -L 24224:127.0.0.1:24224 user@<your-server>).",
+    "Fluentd provides no built-in authentication. Ports 9880 (HTTP) and 24224 (TCP/UDP forward) are bound to 127.0.0.1: access them via an SSH tunnel or place an authenticating reverse proxy with TLS in front of them; if exposed on public interfaces, firewall both ports to trusted log forwarders only.",
+    "On a fresh install, the log buffer is empty; ingest test logs by sending an HTTP POST to http://127.0.0.1:9880/<tag> with a JSON payload (e.g. curl -X POST -H 'Content-Type: application/json' -d '{\"message\":\"hello\"}' http://127.0.0.1:9880/app.log), and verify ingested logs in the fluentd-log volume at /fluentd/log/data.log."
+  ],
+  "source": {
+    "url": "https://github.com/fluent/fluentd-docker-image",
+    "notes": "Official Docker image pinned to v1.20.1-debian-1.0 with HTTP and forward inputs, immediate file buffer flushing, and Ruby healthcheck."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T19:40:19Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 15,
+    "readySec": 3,
+    "peakMemMb": 372,
+    "containersCount": 1,
+    "checksPassed": 16,
+    "checksTotal": 16,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "fluent/fluentd:v1.20.1-debian-1.0",
+        "digest": "sha256:188ca130e9998adb2587cfa09416336b6d3bc309153b4564c48f9023fda12124"
+      }
+    ],
+    "recipeHash": "ed476ed4b662dcca"
+  }
+}

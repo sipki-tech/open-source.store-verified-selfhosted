@@ -1,0 +1,75 @@
+{
+  "slug": "typesense",
+  "name": "Typesense",
+  "version": "30.2",
+  "license": "GPL-3.0",
+  "categorySlug": "search",
+  "categoryName": "Search Engines",
+  "replaces": [
+    "Algolia",
+    "Cludo",
+    "Constructor.io",
+    "Coveo",
+    "Sajari",
+    "Searchspring",
+    "Swiftype"
+  ],
+  "replacesSlugs": [
+    "algolia",
+    "cludo",
+    "constructor-io",
+    "coveo",
+    "sajari",
+    "searchspring",
+    "swiftype"
+  ],
+  "githubUrl": "https://github.com/typesense/typesense",
+  "websiteUrl": "https://typesense.org/",
+  "toolUrl": "https://open-source.store/tools/typesense",
+  "installGuideUrl": "https://open-source.store/tools/typesense#install",
+  "port": 8108,
+  "extraPorts": [],
+  "env": {
+    "TYPESENSE_API_KEY": {
+      "description": "Admin API key for authenticating Typesense requests.",
+      "generate": "hex32"
+    }
+  },
+  "firstRun": [
+    "Typesense starts with an empty database and listens on http://127.0.0.1:8108 (health check at /health). Port 8108 is bound to 127.0.0.1: access it from outside <your-server> via an SSH tunnel (ssh -L 8108:127.0.0.1:8108 user@<your-server>) or place an authenticating reverse proxy with TLS in front of it.",
+    "Authenticate API requests by passing the generated TYPESENSE_API_KEY from .env in the X-TYPESENSE-API-KEY header.",
+    "Create collections and index documents via the REST API or client libraries; generate scoped search-only API keys via POST /keys for client-side search applications."
+  ],
+  "source": {
+    "url": "https://typesense.org/docs/guide/install-typesense.html",
+    "notes": "Official Docker Compose setup from Typesense documentation. Pinned image to 30.2, data directory mounted to named volume, API key configured via .env, and bound to 127.0.0.1 per step 4a."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T15:15:01Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 30,
+    "readySec": 3,
+    "peakMemMb": 287,
+    "containersCount": 1,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "typesense/typesense:30.2",
+        "digest": "sha256:610f2d34b1f93d00762869da2c67736775e5798d19a2c8b91b014b8a0cc1e110"
+      }
+    ],
+    "recipeHash": "1630680b1fe355f3"
+  }
+}

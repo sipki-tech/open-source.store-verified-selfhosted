@@ -1,0 +1,83 @@
+{
+  "slug": "multica",
+  "name": "Multica",
+  "version": "0.7.2",
+  "license": "LicenseRef-Multica",
+  "categorySlug": "ai-agents",
+  "categoryName": "AI Agents & Assistants",
+  "replaces": [
+    "Humanloop"
+  ],
+  "replacesSlugs": [
+    "humanloop"
+  ],
+  "githubUrl": "https://github.com/multica-ai/multica",
+  "websiteUrl": "https://multica.ai/",
+  "toolUrl": "https://open-source.store/tools/multica",
+  "installGuideUrl": "https://open-source.store/tools/multica#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "FRONTEND_ORIGIN": {
+      "description": "Public URL of the web frontend, used for CORS allowed origins (set to your public domain in production).",
+      "value": "http://localhost:3000"
+    },
+    "JWT_SECRET": {
+      "description": "Secret key used to sign and verify JWT authentication tokens.",
+      "generate": "hex64"
+    },
+    "MULTICA_APP_URL": {
+      "description": "Canonical URL of the web application, used for email links and redirects (set to your public domain in production).",
+      "value": "http://localhost:3000"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password for the PostgreSQL database user.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:3000 in your browser, enter your email address to register the first account, and retrieve the one-time verification code from backend container logs (`docker compose logs backend`).",
+    "For remote or production access, set FRONTEND_ORIGIN and MULTICA_APP_URL in .env to your public domain (e.g. https://<your-server>:3000).",
+    "To restrict user registration, configure ALLOWED_EMAILS or ALLOWED_EMAIL_DOMAINS in the backend environment."
+  ],
+  "source": {
+    "url": "https://github.com/multica-ai/multica/blob/main/docker-compose.selfhost.yml",
+    "notes": "Official self-hosting compose with Next.js frontend, Go backend, and PostgreSQL pgvector. Pinned images to v0.7.2 and pgvector to 0.8.0-pg17; database password, JWT secret, and public URLs moved to .env; runs in production mode."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T20:45:41Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 97,
+    "readySec": 15,
+    "peakMemMb": 3937,
+    "containersCount": 3,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/multica-ai/multica-web:v0.7.2",
+        "digest": "sha256:0b4a3be703053269fe6c68a9e8a70b9248a2bfd69c85a484c0992eafa8e55f73"
+      },
+      {
+        "image": "pgvector/pgvector:0.8.0-pg17",
+        "digest": "sha256:40b404964359299eefdd5f8518facf1886c562848cf4de13b6eaf91cb70c2b87"
+      },
+      {
+        "image": "ghcr.io/multica-ai/multica-backend:v0.7.2",
+        "digest": "sha256:29a8c3c2d3ca90d87e43058dc7317765ec11cd44e9e63d46afa01a5d23146fae"
+      }
+    ],
+    "recipeHash": "95f28f3ea1356295"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "koel",
+  "name": "Koel",
+  "version": "9.15.0",
+  "license": "MIT",
+  "categorySlug": "music-selfhost",
+  "categoryName": "Music Self-Hosted",
+  "replaces": [
+    "Amazon Music",
+    "Apple Music",
+    "Deezer",
+    "Pandora",
+    "Qobuz",
+    "Spotify",
+    "Tidal",
+    "YouTube Music"
+  ],
+  "replacesSlugs": [
+    "amazon-music",
+    "apple-music",
+    "deezer",
+    "pandora",
+    "qobuz",
+    "spotify",
+    "tidal",
+    "youtube-music"
+  ],
+  "githubUrl": "https://github.com/koel/koel",
+  "websiteUrl": "https://koel.dev",
+  "toolUrl": "https://open-source.store/tools/koel",
+  "installGuideUrl": "https://open-source.store/tools/koel#install",
+  "port": 80,
+  "extraPorts": [],
+  "env": {
+    "APP_KEY": {
+      "description": "Random 32-byte key used for Laravel encryption and session security.",
+      "generate": "base64-32"
+    },
+    "APP_URL": {
+      "description": "Public URL where Koel is accessible; set to your domain or reverse proxy address for streaming, media links, and redirects.",
+      "value": "http://localhost"
+    },
+    "DB_PASSWORD": {
+      "description": "Password used by Koel to connect to the MariaDB database.",
+      "generate": "password"
+    },
+    "DB_ROOT_PASSWORD": {
+      "description": "Root administrative password for the MariaDB database.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server> right after start and log in with default credentials admin@koel.dev / KoelIsCool, then change the administrator password immediately under Profile or via php artisan koel:admin:change-password in the container.",
+    "Set APP_URL in .env to your public URL (e.g. http://<your-server> or https://music.example.com); put Koel behind an HTTPS reverse proxy for secure media streaming.",
+    "Place audio tracks in the music volume (/music) and scan your library under Settings or by running php artisan koel:sync in the container."
+  ],
+  "source": {
+    "url": "https://github.com/koel/docker/blob/master/docker-compose.mysql.yml",
+    "notes": "Official MariaDB compose; image pinned to 9.15.0, app key, public URL, and database passwords moved to .env, container healthchecks added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T02:26:36Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 51,
+    "readySec": 12,
+    "peakMemMb": 1598,
+    "containersCount": 2,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "mariadb:10.11",
+        "digest": "sha256:d769e37960821dfdcf096954f6e7ac89f747e116c1bba98e48edd265dfc7deae"
+      },
+      {
+        "image": "phanan/koel:9.15.0",
+        "digest": "sha256:af1ec7daf06d22f6781d9e79716e52048108c21b05adfebccec2e474a29f6fde"
+      }
+    ],
+    "recipeHash": "363a10f2889a9cd4"
+  }
+}

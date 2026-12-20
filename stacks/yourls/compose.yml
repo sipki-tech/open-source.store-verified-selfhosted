@@ -1,0 +1,42 @@
+services:
+  yourls:
+    image: yourls:1.10.6-apache
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      YOURLS_DB_HOST: mysql
+      YOURLS_DB_USER: root
+      YOURLS_DB_PASS: ${YOURLS_DB_PASS}
+      YOURLS_DB_NAME: yourls
+      YOURLS_SITE: ${YOURLS_SITE}
+      YOURLS_USER: ${YOURLS_USER}
+      YOURLS_PASS: ${YOURLS_PASS}
+      YOURLS_COOKIEKEY: ${YOURLS_COOKIEKEY}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f -s http://localhost:8080/admin/install.php || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  mysql:
+    image: mariadb:11.4.13
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: ${YOURLS_DB_PASS}
+      MARIADB_DATABASE: yourls
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  db-data:

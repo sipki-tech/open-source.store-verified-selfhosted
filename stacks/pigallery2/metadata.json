@@ -1,0 +1,68 @@
+{
+  "slug": "pigallery2",
+  "name": "piGallery2",
+  "version": "3.5.2",
+  "license": "MIT",
+  "categorySlug": "photo-backup",
+  "categoryName": "Photo Backup",
+  "replaces": [
+    "Amazon Photos Backup",
+    "Dropbox Photos",
+    "Google Photos App",
+    "iCloud Photos",
+    "OneDrive Photos",
+    "Amazon Prime Photos"
+  ],
+  "replacesSlugs": [
+    "amazon-photos-backup",
+    "dropbox-photos",
+    "google-photos-app",
+    "icloud-photos",
+    "onedrive-photos",
+    "prime-photos"
+  ],
+  "githubUrl": "https://github.com/bpatrik/pigallery2",
+  "websiteUrl": "https://bpatrik.github.io/pigallery2/",
+  "toolUrl": "https://open-source.store/tools/pigallery2",
+  "installGuideUrl": "https://open-source.store/tools/pigallery2#install",
+  "port": 80,
+  "extraPorts": [],
+  "env": {},
+  "firstRun": [
+    "Open http://<your-server>:80 and sign in with the default administrator credentials: username admin and password admin.",
+    "Change the default admin password immediately under Settings → Users → admin or via your user profile.",
+    "Mount your photo collection into the images volume and trigger gallery indexing under Settings → Indexing."
+  ],
+  "source": {
+    "url": "https://github.com/bpatrik/pigallery2/blob/master/docker/docker-compose/pigallery2-only/docker-compose.yml",
+    "notes": "Official compose (pigallery2-only). Image pinned to 3.5.2; relative host paths changed to named volumes; healthcheck added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T12:23:07Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 281,
+    "readySec": 4,
+    "peakMemMb": 1456,
+    "containersCount": 1,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "bpatrik/pigallery2:3.5.2",
+        "digest": "sha256:d7a61b6daa410537064d4f661122545bc4d9b16cd91a3862d654c3555cb63992"
+      }
+    ],
+    "recipeHash": "d50d33868a7df0b0"
+  }
+}

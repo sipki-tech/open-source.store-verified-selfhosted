@@ -1,0 +1,93 @@
+{
+  "slug": "cryptpad",
+  "name": "CryptPad",
+  "version": "2026.10.0",
+  "license": "AGPL-3.0",
+  "categorySlug": "office-suites",
+  "categoryName": "Office Suites",
+  "replaces": [
+    "Apple iWork",
+    "Bit.ai",
+    "Box Notes",
+    "Dropbox Paper",
+    "Google Docs",
+    "Google Workspace",
+    "Hancom Office",
+    "Microsoft 365",
+    "Microsoft Word Online",
+    "Polaris Office",
+    "Quip Docs",
+    "WPS Office",
+    "Zoho Workplace",
+    "Zoho Writer"
+  ],
+  "replacesSlugs": [
+    "apple-work",
+    "bit-ai",
+    "box-notes",
+    "dropbox-paper",
+    "google-docs",
+    "google-workspace",
+    "hancom-office",
+    "microsoft-365",
+    "microsoft-word-online",
+    "polaris-office",
+    "quip-docs",
+    "wps-office",
+    "zoho-workplace",
+    "zoho-writer"
+  ],
+  "githubUrl": "https://github.com/cryptpad/cryptpad",
+  "websiteUrl": "https://cryptpad.fr",
+  "toolUrl": "https://open-source.store/tools/cryptpad",
+  "installGuideUrl": "https://open-source.store/tools/cryptpad#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "CPAD_MAIN_DOMAIN": {
+      "description": "Main public URL where visitors access CryptPad; set to your public domain in production.",
+      "value": "http://localhost:3000"
+    },
+    "CPAD_SANDBOX_DOMAIN": {
+      "description": "Sandbox URL for serving isolated iframe content; set to your separate public sandbox domain in production.",
+      "value": "http://localhost:3000"
+    }
+  },
+  "firstRun": [
+    "Set CPAD_MAIN_DOMAIN and CPAD_SANDBOX_DOMAIN in .env (behind an HTTPS reverse proxy with two domains in production, or http://<your-server>:3000 for initial testing) and recreate the container (`docker compose up -d`).",
+    "Retrieve the one-time admin setup URL printed in the container logs (`docker compose logs cryptpad`), then open http://<your-server>:3000/install/#<token> to register the first administrator account; check 'Close registration' on the final wizard step (or later under Administration → User Directory → Close registration) to disable public signup.",
+    "In production, deploy behind an HTTPS reverse proxy (such as Traefik or Nginx) forwarding both domains to port 3000 with WebSocket upgrades enabled for /cryptpad_websocket."
+  ],
+  "source": {
+    "url": "https://github.com/cryptpad/cryptpad/blob/main/docker-compose.yml",
+    "notes": "Official compose. Pinned image to version-2026.10.0; host paths replaced with named volumes, domains moved to .env, user set to root to resolve volume permissions on /cryptpad/config, healthcheck interval optimized, and optional EuroOffice/OnlyOffice integration (Sheet, Document, and Presentation apps) is not enabled by default."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T20:37:45Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 35,
+    "readySec": 4,
+    "peakMemMb": 1722,
+    "containersCount": 1,
+    "checksPassed": 16,
+    "checksTotal": 16,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "cryptpad/cryptpad:version-2026.10.0",
+        "digest": "sha256:61a12565a532a046996e47b3180a8ac9855d86c262dc98a1bb8d1107557bfe3a"
+      }
+    ],
+    "recipeHash": "74e27ac398456973"
+  }
+}

@@ -1,0 +1,33 @@
+services:
+  cryptpad:
+    image: cryptpad/cryptpad:version-2026.10.0
+    user: root
+    environment:
+      CPAD_MAIN_DOMAIN: ${CPAD_MAIN_DOMAIN}
+      CPAD_SANDBOX_DOMAIN: ${CPAD_SANDBOX_DOMAIN}
+    volumes:
+      - cryptpad-blob:/cryptpad/blob
+      - cryptpad-block:/cryptpad/block
+      - cryptpad-customize:/cryptpad/customize
+      - cryptpad-data:/cryptpad/data
+      - cryptpad-datastore:/cryptpad/datastore
+      - cryptpad-config:/cryptpad/config
+      - type: tmpfs
+        target: /tmp
+    ports:
+      - "3000:3000"
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/ || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+volumes:
+  cryptpad-blob:
+  cryptpad-block:
+  cryptpad-customize:
+  cryptpad-data:
+  cryptpad-datastore:
+  cryptpad-config:

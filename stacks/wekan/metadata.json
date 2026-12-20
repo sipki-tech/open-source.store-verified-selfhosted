@@ -1,0 +1,81 @@
+{
+  "slug": "wekan",
+  "name": "Wekan",
+  "version": "12.77",
+  "license": "MIT",
+  "categorySlug": "kanban",
+  "categoryName": "Kanban Boards",
+  "replaces": [
+    "ClickUp",
+    "KanbanFlow",
+    "Kanban Tool",
+    "Planview LeanKit",
+    "MeisterTask",
+    "Pipefy",
+    "SwiftKanban",
+    "Trello"
+  ],
+  "replacesSlugs": [
+    "clickup",
+    "kanbanflow",
+    "kanbantool",
+    "leankit",
+    "meistertask",
+    "pipefy",
+    "swiftkanban",
+    "trello"
+  ],
+  "githubUrl": "https://github.com/wekan/wekan",
+  "websiteUrl": "https://wekan.github.io",
+  "toolUrl": "https://open-source.store/tools/wekan",
+  "installGuideUrl": "https://open-source.store/tools/wekan#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "ROOT_URL": {
+      "description": "Public URL where WeKan is reached (e.g. http://<your-server>:8080 or https://wekan.example.com); set this to your server's public URL.",
+      "value": "http://localhost:8080"
+    }
+  },
+  "firstRun": [
+    "Set ROOT_URL in .env to your public domain or server URL (e.g. http://<your-server>:8080 or https://wekan.example.com) before starting.",
+    "Open http://<your-server>:8080 in your browser and click \"Register\" to create your account immediately; on a fresh install, the first registered user automatically claims the administrator role.",
+    "Open the Administration panel from your user avatar menu to configure instance settings, and disable open registration under Admin Panel → Settings → Registration if you do not want public signups."
+  ],
+  "source": {
+    "url": "https://github.com/wekan/wekan/blob/main/docker-compose.yml",
+    "notes": "Official FerretDB SQLite compose. Pinned WeKan to v12.77, pinned FerretDB release download, removed host localtime mount, and published web port 8080."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T16:02:21Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 97,
+    "readySec": 30,
+    "peakMemMb": 1902,
+    "containersCount": 2,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/wekan/wekan:v12.77",
+        "digest": "sha256:aca780ed114323acf8c519d115d7e45ce88ae4f506d1e7f8376dff8ded1da3ee"
+      },
+      {
+        "image": "debian:bookworm-slim",
+        "digest": "sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3"
+      }
+    ],
+    "recipeHash": "9e9ad3e1b49109b4"
+  }
+}

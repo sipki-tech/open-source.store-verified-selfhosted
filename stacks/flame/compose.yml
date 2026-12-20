@@ -1,0 +1,19 @@
+services:
+  flame:
+    image: pawelmalak/flame:multiarch2.4.0
+    ports:
+      - "5005:5005"
+    environment:
+      - PASSWORD=${PASSWORD}
+      - SECRET=${SECRET}
+    volumes:
+      - flame-data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:5005/api/config || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  flame-data:

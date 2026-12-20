@@ -1,0 +1,19 @@
+services:
+  shiori:
+    image: ghcr.io/go-shiori/shiori:alpine-v1.8.0
+    ports:
+      - "8080:8080"
+    environment:
+      SHIORI_DIR: /shiori
+      SHIORI_HTTP_SECRET_KEY: ${SHIORI_HTTP_SECRET_KEY}
+    volumes:
+      - shiori-data:/shiori
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/system/liveness || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  shiori-data:

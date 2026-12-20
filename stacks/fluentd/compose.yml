@@ -1,0 +1,65 @@
+services:
+  fluentd:
+    image: fluent/fluentd:v1.20.1-debian-1.0
+    restart: always
+    ports:
+      - "127.0.0.1:9880:9880"
+      - "127.0.0.1:24224:24224"
+      - "127.0.0.1:24224:24224/udp"
+    volumes:
+      - fluentd-log:/fluentd/log
+    configs:
+      - source: fluentd_conf
+        target: /fluentd/etc/fluent.conf
+    healthcheck:
+      test: ["CMD", "ruby", "-e", "require 'net/http'; begin; res = Net::HTTP.get_response(URI('http://127.0.0.1:9880/fluentd.healthcheck')); exit(res.is_a?(Net::HTTPSuccess) ? 0 : 1); rescue; exit 1; end"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+configs:
+  fluentd_conf:
+    content: |
+      <source>
+        @type http
+        @id input_http
+        @label @mainstream
+        port 9880
+        bind 0.0.0.0
+        body_size_limit 32m
+        keepalive_timeout 10s
+      </source>
+
+      <source>
+        @type forward
+        @id input_forward
+        @label @mainstream
+        port 24224
+        bind 0.0.0.0
+      </source>
+
+      <label @mainstream>
+        <match **>
+          @type copy
+          <store>
+            @type file
+            @id output_file
+            path /fluentd/log/data.*.log
+            symlink_path /fluentd/log/data.log
+            append true
+            <buffer time>
+              timekey 1d
+              timekey_wait 10m
+              flush_mode immediate
+            </buffer>
+          </store>
+          <store>
+            @type stdout
+            @id output_stdout
+          </store>
+        </match>
+      </label>
+
+volumes:
+  fluentd-log:

@@ -1,0 +1,70 @@
+{
+  "slug": "gatus",
+  "name": "Gatus",
+  "version": "5.38.0",
+  "license": "Apache-2.0",
+  "categorySlug": "uptime",
+  "categoryName": "Uptime & Status Pages",
+  "replaces": [
+    "Better Uptime",
+    "HetrixTools",
+    "Oh Dear",
+    "Pingdom",
+    "Sematext Synthetics",
+    "StatusCake",
+    "Uptime Robot"
+  ],
+  "replacesSlugs": [
+    "better-uptime",
+    "hetrixtools",
+    "oh-dear",
+    "pingdom",
+    "sematext-synthetics",
+    "statuscake",
+    "uptime-robot"
+  ],
+  "githubUrl": "https://github.com/TwiN/gatus",
+  "websiteUrl": "https://gatus.io/",
+  "toolUrl": "https://open-source.store/tools/gatus",
+  "installGuideUrl": "https://open-source.store/tools/gatus#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {},
+  "firstRun": [
+    "Open http://<your-server>:8080 to access your status dashboard; the page displays real-time health checks and uptime history.",
+    "Endpoints, intervals, conditions, and alerting providers are defined in /config/config.yaml; edit the config in compose.yml to add your own services.",
+    "Health check results and uptime history persist in the gatus-data SQLite volume at /data/data.db."
+  ],
+  "source": {
+    "url": "https://github.com/TwiN/gatus/blob/master/.examples/docker-compose-sqlite-storage/compose.yaml",
+    "notes": "Official compose with SQLite storage. Image pinned to v5.38.0; configuration provided via compose config with persistent SQLite data volume."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T02:31:09Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 6,
+    "readySec": 0,
+    "peakMemMb": 1045,
+    "containersCount": 1,
+    "checksPassed": 15,
+    "checksTotal": 15,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "twinproduction/gatus:v5.38.0",
+        "digest": "sha256:085ed63da963728965d00a3c78aa6167e3bf135218485b893201758e079e8415"
+      }
+    ],
+    "recipeHash": "349b1d38c52aaa01"
+  }
+}

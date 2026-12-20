@@ -1,0 +1,37 @@
+services:
+  parse-server:
+    image: parseplatform/parse-server:9.10.7
+    ports:
+      - "1337:1337"
+    environment:
+      PORT: 1337
+      PARSE_SERVER_APPLICATION_ID: ${PARSE_SERVER_APPLICATION_ID}
+      PARSE_SERVER_MASTER_KEY: ${PARSE_SERVER_MASTER_KEY}
+      PARSE_SERVER_MAINTENANCE_KEY: ${PARSE_SERVER_MAINTENANCE_KEY}
+      PARSE_SERVER_DATABASE_URI: mongodb://mongo:27017/parse
+      PARSE_SERVER_URL: ${PARSE_SERVER_URL}
+      PARSE_SERVER_MOUNT_PATH: /parse
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:1337/parse/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mongo:
+    image: mongo:8.0.20
+    restart: always
+    volumes:
+      - parse-mongo-data:/data/db
+    command: ["mongod", "--noauth", "--wiredTigerCacheSizeGB", "0.5"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  parse-mongo-data:

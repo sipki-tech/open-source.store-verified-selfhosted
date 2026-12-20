@@ -1,0 +1,80 @@
+{
+  "slug": "syncthing",
+  "name": "Syncthing",
+  "version": "2.1.7",
+  "license": "MPL-2.0",
+  "categorySlug": "cloud-storage",
+  "categoryName": "Cloud Storage & Sync",
+  "replaces": [
+    "Box",
+    "Dropbox",
+    "Google Drive",
+    "Apple iCloud Drive",
+    "Mega",
+    "Microsoft OneDrive",
+    "pCloud",
+    "Sync.com"
+  ],
+  "replacesSlugs": [
+    "box",
+    "dropbox",
+    "google-drive",
+    "icloud",
+    "mega",
+    "onedrive",
+    "pcloud",
+    "sync-com"
+  ],
+  "githubUrl": "https://github.com/syncthing/syncthing",
+  "websiteUrl": "https://syncthing.net",
+  "toolUrl": "https://open-source.store/tools/syncthing",
+  "installGuideUrl": "https://open-source.store/tools/syncthing#install",
+  "port": 8384,
+  "extraPorts": [
+    21027,
+    22000
+  ],
+  "env": {
+    "STGUIAPIKEY": {
+      "description": "API key for the Syncthing REST API and Web GUI.",
+      "generate": "hex32"
+    }
+  },
+  "firstRun": [
+    "Port 8384 is bound to 127.0.0.1 because Syncthing starts without GUI authentication by default. Access the web interface from outside <your-server> through an SSH tunnel (ssh -NL 8384:127.0.0.1:8384 user@<your-server>) or configure a reverse proxy with authentication and TLS.",
+    "Open http://localhost:8384 in your browser and set a GUI username and password right away under Actions → Settings → GUI to secure the web interface.",
+    "Obtain your Device ID under Actions → Show ID to pair with other devices and start synchronizing folders; sync traffic connects over port 22000 (TCP/UDP) and local discovery uses port 21027 (UDP)."
+  ],
+  "source": {
+    "url": "https://github.com/syncthing/syncthing/blob/main/README-Docker.md",
+    "notes": "Official Docker image. Image pinned to 2.1.7; Web GUI bound to 127.0.0.1 on port 8384 with STGUIAPIKEY for REST access; sync protocol (port 22000 TCP/UDP) and discovery (port 21027 UDP) published; data persisted in a named volume."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T11:10:06Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 31,
+    "readySec": 0,
+    "peakMemMb": 987,
+    "containersCount": 1,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "syncthing/syncthing:2.1.7",
+        "digest": "sha256:2b71da7c0d0a91a6ae5285ad079226fecc0a365d08b27720e1f7037b018f7546"
+      }
+    ],
+    "recipeHash": "55354872ac160c08"
+  }
+}

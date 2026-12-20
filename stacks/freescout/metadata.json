@@ -1,0 +1,101 @@
+{
+  "slug": "freescout",
+  "name": "FreeScout",
+  "version": "1.8.249",
+  "license": "AGPL-3.0",
+  "categorySlug": "helpdesk",
+  "categoryName": "Helpdesk & Support",
+  "replaces": [
+    "Freshdesk",
+    "Front",
+    "Gorgias",
+    "HappyFox",
+    "Help Scout",
+    "Intercom",
+    "Kustomer",
+    "Zendesk"
+  ],
+  "replacesSlugs": [
+    "freshdesk",
+    "front",
+    "gorgias",
+    "happyfox",
+    "help-scout",
+    "intercom",
+    "kustomer",
+    "zendesk"
+  ],
+  "githubUrl": "https://github.com/freescout-helpdesk/freescout",
+  "websiteUrl": "https://freescout.net",
+  "toolUrl": "https://open-source.store/tools/freescout",
+  "installGuideUrl": "https://open-source.store/tools/freescout#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_EMAIL": {
+      "description": "Email address for the initial administrator user created on first startup.",
+      "value": "admin@example.com"
+    },
+    "ADMIN_PASSWORD": {
+      "description": "Password for the initial administrator user.",
+      "generate": "password"
+    },
+    "APP_TRUSTED_HOSTS": {
+      "description": "Comma-separated list of trusted host headers when accessing FreeScout via alternate domains or proxies.",
+      "value": "localhost,127.0.0.1,oss-verify.example"
+    },
+    "APP_URL": {
+      "description": "Public URL where FreeScout is reached; set to your public domain (e.g. https://freescout.example.com) in production.",
+      "value": "http://localhost:8080"
+    },
+    "DB_PASSWORD": {
+      "description": "Password for the MariaDB database user.",
+      "generate": "password"
+    },
+    "DB_ROOT_PASSWORD": {
+      "description": "Root password for the MariaDB database server.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Set APP_URL in .env to your public URL (e.g. https://freescout.example.com or http://<your-server>:8080) and review the generated ADMIN_EMAIL and ADMIN_PASSWORD before starting the container.",
+    "Open http://<your-server>:8080 in your browser and sign in using the administrator email (admin@example.com) and the password from ADMIN_PASSWORD in .env.",
+    "Go to Manage → Mailboxes to create your first mailbox and configure your IMAP/SMTP connection settings for inbound and outbound email."
+  ],
+  "source": {
+    "url": "https://github.com/nfrastack/container-freescout/blob/main/examples/compose.yml",
+    "notes": "Official compose setup endorsed by freescout.net. Images pinned to 2.2.23 and mariadb 11.4.13; database credentials, app URL, trusted hosts, and admin password moved to environment variables; healthchecks added; dropped optional db-backup container."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T03:46:58Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 31,
+    "readySec": 21,
+    "peakMemMb": 533,
+    "containersCount": 2,
+    "checksPassed": 21,
+    "checksTotal": 21,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "nfrastack/freescout:2.2.23",
+        "digest": "sha256:1b22ddbc4f044ad838a885d091980554f9e9c477a006106bb3bca23f9728e5e9"
+      },
+      {
+        "image": "mariadb:11.4.13",
+        "digest": "sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620"
+      }
+    ],
+    "recipeHash": "442f3d2b6a71e7d6"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "lidarr",
+  "name": "Lidarr",
+  "version": "3.1.6.5079",
+  "license": "GPL-3.0",
+  "categorySlug": "media-automation",
+  "categoryName": "Media Automation",
+  "replaces": [],
+  "replacesSlugs": [],
+  "githubUrl": "https://github.com/Lidarr/Lidarr",
+  "websiteUrl": "https://lidarr.audio",
+  "toolUrl": "https://open-source.store/tools/lidarr",
+  "installGuideUrl": "https://open-source.store/tools/lidarr#install",
+  "port": 8686,
+  "extraPorts": [],
+  "env": {
+    "LIDARR_API_KEY": {
+      "description": "API key for authenticating with Lidarr and connecting external tools.",
+      "generate": "hex32"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8686 right after start to create your administrator username and password in the initial Authentication Required setup dialog; the setup screen is unauthenticated and the first visitor claims the admin account.",
+    "Under Settings → Media Management, add your root folder (/music mounted from the lidarr-music volume) and configure your download clients under Settings → Download Clients.",
+    "If exposing Lidarr behind a reverse proxy or accessing by domain name, configure your proxy to forward Host headers and optionally configure Allowed Hosts under Settings → General."
+  ],
+  "source": {
+    "url": "https://github.com/linuxserver/docker-lidarr/blob/master/README.md",
+    "notes": "LinuxServer.io compose (the Docker image Lidarr's install docs point to); image pinned to 3.1.6.5079-ls46, API key moved to .env, healthcheck added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T01:29:29Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 15,
+    "readySec": 3,
+    "peakMemMb": 1320,
+    "containersCount": 1,
+    "checksPassed": 22,
+    "checksTotal": 22,
+    "securityFindings": 2,
+    "images": [
+      {
+        "image": "ghcr.io/linuxserver/lidarr:3.1.6.5079-ls46",
+        "digest": "sha256:9fddcf5c613361edfce390d4e6b7c364282e71e90a40ce7793077fed788f6e63"
+      }
+    ],
+    "recipeHash": "3e47595e9baba0bd"
+  }
+}

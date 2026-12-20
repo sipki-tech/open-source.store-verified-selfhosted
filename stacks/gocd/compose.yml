@@ -1,0 +1,19 @@
+services:
+  gocd-server:
+    image: gocd/gocd-server:v26.1.0
+    ports:
+      - "127.0.0.1:8153:8153"
+    environment:
+      GOCD_SERVER_JVM_OPTS: "-XX:MaxRAMPercentage=50.0"
+    volumes:
+      - gocd-data:/godata
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8153/go/api/v1/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+volumes:
+  gocd-data:

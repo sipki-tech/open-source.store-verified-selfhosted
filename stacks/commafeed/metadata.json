@@ -1,0 +1,81 @@
+{
+  "slug": "commafeed",
+  "name": "CommaFeed",
+  "version": "7.4.1",
+  "license": "Apache-2.0",
+  "categorySlug": "rss",
+  "categoryName": "RSS Feed Readers",
+  "replaces": [
+    "Feedbin",
+    "Feeder",
+    "Feedly",
+    "Inoreader",
+    "NewsBlur",
+    "The Old Reader"
+  ],
+  "replacesSlugs": [
+    "feedbin",
+    "feeder",
+    "feedly",
+    "inoreader",
+    "newsblur",
+    "the-old-reader"
+  ],
+  "githubUrl": "https://github.com/Athou/commafeed",
+  "websiteUrl": "https://www.commafeed.com",
+  "toolUrl": "https://open-source.store/tools/commafeed",
+  "installGuideUrl": "https://open-source.store/tools/commafeed#install",
+  "port": 8082,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Initial administrator password set during setup wizard smoke test.",
+      "generate": "password"
+    },
+    "ADMIN_USERNAME": {
+      "description": "Initial administrator username set during setup wizard smoke test.",
+      "value": "admin"
+    },
+    "SESSION_KEY": {
+      "description": "Encryption key for user session cookies.",
+      "generate": "hex32"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8082 to access the initial setup wizard and create the administrator account.",
+    "Sign in with your newly created admin credentials to subscribe to RSS feeds or import an existing OPML file.",
+    "If running on a public server, navigate to Administration → Users to ensure public registration remains disabled if you want a private instance."
+  ],
+  "source": {
+    "url": "https://hub.docker.com/r/athou/commafeed",
+    "notes": "Official Docker Compose quickstart with embedded H2 database. Image pinned to 7.4.1-h2; session encryption key configured via environment variable."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T06:53:07Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 15,
+    "readySec": 3,
+    "peakMemMb": 1300,
+    "containersCount": 1,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "athou/commafeed:7.4.1-h2",
+        "digest": "sha256:59b59cf87cc2ab4501dfbd05079db77b0e0a3454bd17974fb733431d866223ee"
+      }
+    ],
+    "recipeHash": "1095626380210ef6"
+  }
+}

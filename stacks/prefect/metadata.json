@@ -1,0 +1,89 @@
+{
+  "slug": "prefect",
+  "name": "Prefect",
+  "version": "3.9.1",
+  "license": "Apache-2.0",
+  "categorySlug": "orchestration",
+  "categoryName": "Data Orchestration",
+  "replaces": [
+    "Activeeon",
+    "Astronomer Cloud",
+    "AWS Step Functions",
+    "Control-M",
+    "Dagster Cloud",
+    "Prefect Cloud",
+    "Rundeck Enterprise",
+    "Stonebranch Universal Controller"
+  ],
+  "replacesSlugs": [
+    "activeeon",
+    "astronomer-cloud",
+    "aws-step-functions",
+    "control-m",
+    "dagster-cloud",
+    "prefect-cloud",
+    "rundeck-enterprise",
+    "stonebranch"
+  ],
+  "githubUrl": "https://github.com/PrefectHQ/prefect",
+  "websiteUrl": "https://www.prefect.io",
+  "toolUrl": "https://open-source.store/tools/prefect",
+  "installGuideUrl": "https://open-source.store/tools/prefect#install",
+  "port": 4200,
+  "extraPorts": [],
+  "env": {
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the bundled PostgreSQL database.",
+      "generate": "password"
+    },
+    "PREFECT_SERVER_API_AUTH_STRING": {
+      "description": "Password for HTTP Basic Authentication to the Prefect API and UI (username: admin).",
+      "generate": "password"
+    },
+    "PREFECT_UI_API_URL": {
+      "description": "Public API URL used by the web UI in the browser; set this to your server's public URL.",
+      "value": "http://localhost:4200/api"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:4200 and authenticate using username admin and the generated password from PREFECT_SERVER_API_AUTH_STRING in .env.",
+    "Set PREFECT_UI_API_URL in .env to your public API URL (e.g. http://<your-server>:4200/api) so the browser UI can connect to the server.",
+    "Configure your local client with: prefect config set PREFECT_API_URL=\"http://<your-server>:4200/api\" && prefect config set PREFECT_API_AUTH_STRING=\"admin:<password>\""
+  ],
+  "source": {
+    "url": "https://docs.prefect.io/v3/advanced/self-hosted",
+    "notes": "Official self-hosted setup with PostgreSQL backend; image pinned to 3.9.1-python3.12, database password moved to .env, basic authentication enabled, and UI API URL made configurable via .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T08:05:19Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 54,
+    "readySec": 6,
+    "peakMemMb": 1515,
+    "containersCount": 2,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "prefecthq/prefect:3.9.1-python3.12",
+        "digest": "sha256:affb0ef57af6237c9f37d4e3e37cdf5501b69fd61720649b0ccc17978a14ae69"
+      },
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      }
+    ],
+    "recipeHash": "9007caf0b4986ca2"
+  }
+}

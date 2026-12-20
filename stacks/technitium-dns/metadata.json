@@ -1,0 +1,75 @@
+{
+  "slug": "technitium-dns",
+  "name": "Technitium DNS Server",
+  "version": "15.6.2",
+  "license": "GPL-3.0",
+  "categorySlug": "dns-adblock",
+  "categoryName": "DNS & Ad-blocking",
+  "replaces": [
+    "AdGuard DNS",
+    "Control D",
+    "NextDNS",
+    "Quad9"
+  ],
+  "replacesSlugs": [
+    "adguard-dns",
+    "control-d",
+    "nextdns",
+    "quad9"
+  ],
+  "githubUrl": "https://github.com/TechnitiumSoftware/DnsServer",
+  "websiteUrl": "https://technitium.com/dns/",
+  "toolUrl": "https://open-source.store/tools/technitium-dns",
+  "installGuideUrl": "https://open-source.store/tools/technitium-dns#install",
+  "port": 5380,
+  "extraPorts": [
+    53
+  ],
+  "env": {
+    "DNS_ADMIN_PASSWORD": {
+      "description": "Administrator password for the web console and management API.",
+      "generate": "password"
+    },
+    "DNS_SERVER_WEB_SERVICE_URL": {
+      "description": "Public URL of the DNS web console; change to your domain or server URL (e.g. http://<your-server>:5380) in production.",
+      "value": "http://localhost:5380"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:5380 and sign in as admin using the password generated in DNS_ADMIN_PASSWORD.",
+    "Change your administrator password or set up Two-Factor Authentication under Administration → Users.",
+    "Configure upstream DNS forwarders and block lists under Settings. Port 53 (UDP/TCP) is open for network name resolution; firewall it from public access if hosted on the internet."
+  ],
+  "source": {
+    "url": "https://github.com/TechnitiumSoftware/DnsServer/blob/master/docker-compose.yml",
+    "notes": "Official compose from Technitium DnsServer repository. Image pinned to 15.6.2; admin password and public URL moved to .env; web UI on port 5380 and plain DNS on port 53 (TCP/UDP) published; config and logs persisted in named volumes."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T06:28:21Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 17,
+    "readySec": 3,
+    "peakMemMb": 1386,
+    "containersCount": 1,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 2,
+    "images": [
+      {
+        "image": "technitium/dns-server:15.6.2",
+        "digest": "sha256:eb48ac5c135f4ab936b536f74f853d53e15ab39ef37fdbc9598a089b90d9f245"
+      }
+    ],
+    "recipeHash": "6b937416943f22e5"
+  }
+}

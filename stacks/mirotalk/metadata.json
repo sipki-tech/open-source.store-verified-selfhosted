@@ -1,0 +1,83 @@
+{
+  "slug": "mirotalk",
+  "name": "MiroTalk",
+  "version": "sha-a6d33e4",
+  "license": "AGPL-3.0",
+  "categorySlug": "video-calls",
+  "categoryName": "Video Conferencing",
+  "replaces": [
+    "BlueJeans",
+    "Google Meet",
+    "GoToMeeting",
+    "Skype",
+    "Cisco Webex",
+    "Whereby",
+    "Zoom"
+  ],
+  "replacesSlugs": [
+    "bluejeans",
+    "google-meet",
+    "gotomeeting",
+    "skype",
+    "webex",
+    "whereby",
+    "zoom"
+  ],
+  "githubUrl": "https://github.com/miroslavpejic85/mirotalk",
+  "websiteUrl": "https://mirotalk.com",
+  "toolUrl": "https://open-source.store/tools/mirotalk",
+  "installGuideUrl": "https://open-source.store/tools/mirotalk#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "API_KEY_SECRET": {
+      "description": "Secret key used to authenticate requests to the MiroTalk REST API.",
+      "generate": "hex32"
+    },
+    "HOST": {
+      "description": "Public URL of the MiroTalk server used for invite links and room URLs.",
+      "value": "http://localhost:3000"
+    },
+    "JWT_KEY": {
+      "description": "64-character secret key used to sign and verify JSON Web Tokens.",
+      "generate": "hex64"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:3000 to access MiroTalk P2P. Enter a room name to start or join a peer-to-peer video conference immediately.",
+    "In production, place MiroTalk behind a reverse proxy with HTTPS (e.g. Traefik, Caddy, or Nginx) and update HOST in your environment to your public domain, because modern browsers require a secure HTTPS context for camera, microphone, and screen sharing permissions.",
+    "To restrict room access or require passwords, configure HOST_PROTECTED=true and define users in HOST_USERS, or connect an OpenID Connect provider via OIDC_ENABLED."
+  ],
+  "source": {
+    "url": "https://github.com/miroslavpejic85/mirotalk/blob/master/docker-compose.template.yml",
+    "notes": "Official compose template. Image pinned by digest to master commit a6d33e4; secrets and public host moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T03:11:18Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 154,
+    "readySec": 3,
+    "peakMemMb": 1534,
+    "containersCount": 1,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "mirotalk/p2p@sha256:23036bbd62075385a6f0cbf3815f0dc1530b6c25bc5739474de421bd7ebd9541",
+        "digest": "sha256:23036bbd62075385a6f0cbf3815f0dc1530b6c25bc5739474de421bd7ebd9541"
+      }
+    ],
+    "recipeHash": "cf8dbbda5b05fc0a"
+  }
+}

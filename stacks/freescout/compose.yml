@@ -1,0 +1,58 @@
+services:
+  freescout-app:
+    image: nfrastack/freescout:2.2.23
+    ports:
+      - "8080:80"
+    environment:
+      - CONTAINER_NAME=freescout-app
+      - TIMEZONE=UTC
+      - DEBUG_MODE=FALSE
+      - DB_TYPE=mariadb
+      - DB_HOST=freescout-db
+      - DB_PORT=3306
+      - DB_NAME=freescout
+      - DB_USER=freescout
+      - DB_PASS=${DB_PASSWORD}
+      - ADMIN_EMAIL=${ADMIN_EMAIL}
+      - ADMIN_FIRST_NAME=FreeScout
+      - ADMIN_LAST_NAME=Admin
+      - ADMIN_PASS=${ADMIN_PASSWORD}
+      - APP_URL=${APP_URL}
+      - FREESCOUT_APP_LOCALE=en
+      - FREESCOUT_APP_TRUSTED_HOSTS=${APP_TRUSTED_HOSTS}
+      - FREESCOUT_APP_TRUSTED_PROXIES=**
+    volumes:
+      - freescout-data:/data
+      - freescout-logs:/logs
+    depends_on:
+      freescout-db:
+        condition: service_healthy
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost/login || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 25
+      start_period: 30s
+
+  freescout-db:
+    image: mariadb:11.4.13
+    restart: always
+    environment:
+      MYSQL_DATABASE: freescout
+      MYSQL_USER: freescout
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - freescout-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  freescout-data:
+  freescout-logs:
+  freescout-db-data:

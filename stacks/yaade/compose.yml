@@ -1,0 +1,19 @@
+services:
+  yaade:
+    image: esperotech/yaade@sha256:2f4f9021e4dc28e386e395f9b3fd04bb0a6dc02f16816fd5a00bc809b8cdd91a
+    ports:
+      - "9339:9339"
+    environment:
+      YAADE_ADMIN_USERNAME: ${YAADE_ADMIN_USERNAME}
+      YAADE_DEFAULT_PASSWORD: ${YAADE_DEFAULT_PASSWORD}
+    volumes:
+      - yaade-data:/app/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9339/api/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  yaade-data:

@@ -1,0 +1,85 @@
+services:
+  caddy:
+    image: caddy:2.9-alpine
+    restart: always
+    ports:
+      - "3000:3000"
+    command:
+      - /bin/sh
+      - -c
+      - |
+        cat << 'EOF' > /etc/caddy/Caddyfile
+        :3000 {
+            handle_path /api/* {
+                reverse_proxy server:8080
+            }
+            handle {
+                reverse_proxy client:3000
+            }
+        }
+        EOF
+        exec caddy run --config /etc/caddy/Caddyfile
+    depends_on:
+      client:
+        condition: service_started
+      server:
+        condition: service_healthy
+
+  server:
+    image: opensign/opensignserver:main@sha256:49819bc883aa5b0053106f2d60d49334231c723cc37c01a304a9322e46bfc06f
+    restart: always
+    environment:
+      NODE_ENV: production
+      DATABASE_URI: mongodb://opensign:${MONGO_PASSWORD}@mongo:27017/opensign?authSource=admin
+      MONGODB_URI: mongodb://opensign:${MONGO_PASSWORD}@mongo:27017/opensign?authSource=admin
+      MASTER_KEY: ${MASTER_KEY}
+      APP_ID: opensign
+      SERVER_URL: ${APP_URL}/api/app
+      PUBLIC_URL: ${APP_URL}
+      USE_LOCAL: "true"
+      PORT: 8080
+    volumes:
+      - opensign-files:/usr/src/app/files
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8080/ > /dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  client:
+    image: opensign/opensign:main@sha256:093910c698c135e272a794ec1df81324c584b0c1011bb95da0c04ff22adb45ac
+    restart: always
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: 0.0.0.0
+      REACT_APP_APPID: opensign
+      REACT_APP_SERVERURL: ${APP_URL}/api/app
+      PUBLIC_URL: ${APP_URL}
+    depends_on:
+      server:
+        condition: service_healthy
+
+  mongo:
+    image: mongo:7.0
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: opensign
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+      MONGO_INITDB_DATABASE: opensign
+    volumes:
+      - opensign-db-data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval \"db.adminCommand('ping')\" || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  opensign-files:
+  opensign-db-data:

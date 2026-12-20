@@ -1,0 +1,118 @@
+services:
+  caddy:
+    image: caddy:2.11.7-alpine
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mkdir -p /etc/caddy
+        cat <<'EOF' > /etc/caddy/Caddyfile
+        :80 {
+            @grpc header Content-Type application/grpc*
+            reverse_proxy @grpc h2c://netbird-server:80
+
+            @backend path /relay* /ws-proxy/* /api/* /oauth2/*
+            reverse_proxy @backend netbird-server:80
+
+            reverse_proxy /* dashboard:80
+        }
+        EOF
+        exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+    depends_on:
+      netbird-server:
+        condition: service_healthy
+      dashboard:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/oauth2/.well-known/openid-configuration"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  dashboard:
+    image: netbirdio/dashboard:v2.96.0
+    restart: unless-stopped
+    environment:
+      NETBIRD_MGMT_API_ENDPOINT: ${NETBIRD_URL}
+      NETBIRD_MGMT_GRPC_API_ENDPOINT: ${NETBIRD_URL}
+      AUTH_AUDIENCE: netbird-dashboard
+      AUTH_CLIENT_ID: netbird-dashboard
+      AUTH_CLIENT_SECRET: ""
+      AUTH_AUTHORITY: ${NETBIRD_URL}/oauth2
+      USE_AUTH0: "false"
+      AUTH_SUPPORTED_SCOPES: openid profile email groups
+      AUTH_REDIRECT_URI: /nb-auth
+      AUTH_SILENT_REDIRECT_URI: /nb-silent-auth
+      NGINX_SSL_PORT: 443
+      LETSENCRYPT_DOMAIN: none
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:80/"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  netbird-server:
+    image: netbirdio/netbird-server:0.82.0
+    restart: unless-stopped
+    ports:
+      - "3478:3478/udp"
+    environment:
+      NB_SETUP_PAT_ENABLED: "true"
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mkdir -p /etc/netbird
+        cat <<EOF > /etc/netbird/config.yaml
+        server:
+          listenAddress: ":80"
+          exposedAddress: "${NETBIRD_URL}"
+          stunPorts:
+            - 3478
+          metricsPort: 9090
+          healthcheckAddress: ":9000"
+          logLevel: "info"
+          logFile: "console"
+          authSecret: "${NETBIRD_AUTH_SECRET}"
+          dataDir: "/var/lib/netbird"
+          auth:
+            issuer: "${NETBIRD_URL}/oauth2"
+            signKeyRefreshEnabled: true
+            sessionCookieEncryptionKey: "${NETBIRD_SESSION_COOKIE_ENCRYPTION_KEY}"
+            dashboardRedirectURIs:
+              - "${NETBIRD_URL}/nb-auth"
+              - "${NETBIRD_URL}/nb-silent-auth"
+            cliRedirectURIs:
+              - "http://localhost:53000/"
+          reverseProxy:
+            trustedHTTPProxies:
+              - "127.0.0.1/32"
+              - "10.0.0.0/8"
+              - "172.16.0.0/12"
+              - "192.168.0.0/16"
+            trustedPeers:
+              - "127.0.0.1/32"
+              - "10.0.0.0/8"
+              - "172.16.0.0/12"
+              - "192.168.0.0/16"
+          store:
+            engine: "sqlite"
+            encryptionKey: "${NETBIRD_DATASTORE_ENCRYPTION_KEY}"
+        EOF
+        exec /go/bin/netbird-server --config /etc/netbird/config.yaml
+    volumes:
+      - netbird-data:/var/lib/netbird
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000 && exec 3>&-"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  netbird-data:

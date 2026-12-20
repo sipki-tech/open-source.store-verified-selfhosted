@@ -1,0 +1,72 @@
+{
+  "slug": "uptime-kuma",
+  "name": "Uptime Kuma",
+  "version": "2.5.9",
+  "license": "MIT",
+  "categorySlug": "uptime",
+  "categoryName": "Uptime & Status Pages",
+  "replaces": [
+    "Better Uptime",
+    "HetrixTools",
+    "Oh Dear",
+    "Pingdom",
+    "Sematext Synthetics",
+    "StatusCake",
+    "Statuspage",
+    "Uptime Robot"
+  ],
+  "replacesSlugs": [
+    "better-uptime",
+    "hetrixtools",
+    "oh-dear",
+    "pingdom",
+    "sematext-synthetics",
+    "statuscake",
+    "statuspage",
+    "uptime-robot"
+  ],
+  "githubUrl": "https://github.com/louislam/uptime-kuma",
+  "websiteUrl": "https://github.com/louislam/uptime-kuma",
+  "toolUrl": "https://open-source.store/tools/uptime-kuma",
+  "installGuideUrl": "https://open-source.store/tools/uptime-kuma#install",
+  "port": 3001,
+  "extraPorts": [],
+  "env": {},
+  "firstRun": [
+    "Open http://<your-server>:3001 immediately after starting the container to choose your database (SQLite or MariaDB) and create the administrator account before anyone else accesses the instance.",
+    "Set your public URL under Settings → General → Primary Base URL so notifications and status page links resolve properly.",
+    "Add your first monitor with \"Add New Monitor\" and configure alert channels under Settings → Notifications."
+  ],
+  "source": {
+    "url": "https://github.com/louislam/uptime-kuma/blob/master/compose.yaml",
+    "notes": "Official compose. Image pinned to 2.5.9 and the image's own healthcheck repeated with a shorter interval."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T15:33:50Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 106,
+    "readySec": 4,
+    "peakMemMb": 1430,
+    "containersCount": 1,
+    "checksPassed": 15,
+    "checksTotal": 15,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "louislam/uptime-kuma:2.5.9",
+        "digest": "sha256:e88415a90dd2f7efecdbc18de0490aff292764a3ac471531bf1d0481725591bd"
+      }
+    ],
+    "recipeHash": "4796752aecb6dd3a"
+  }
+}

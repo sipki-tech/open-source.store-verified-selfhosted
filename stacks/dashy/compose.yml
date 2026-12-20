@@ -1,0 +1,22 @@
+services:
+  dashy:
+    image: ghcr.io/lissy93/dashy:4.9.0
+    ports:
+      - "8080:8080"
+    volumes:
+      - dashy_data:/app/user-data
+    environment:
+      - NODE_ENV=production
+      - DISABLE_PROXY_ENDPOINTS=true
+      - BASIC_AUTH_USERNAME=${BASIC_AUTH_USERNAME}
+      - BASIC_AUTH_PASSWORD=${BASIC_AUTH_PASSWORD}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "/app/services/healthcheck.js"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  dashy_data:

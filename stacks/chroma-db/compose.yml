@@ -1,0 +1,10 @@
+services:
+  server:
+    image: chromadb/chroma:1.5.9
+    volumes:
+      - chroma-data:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+volumes:
+  chroma-data:

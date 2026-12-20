@@ -1,0 +1,89 @@
+{
+  "slug": "linkstack",
+  "name": "LinkStack",
+  "version": "4.8.8",
+  "license": "AGPL-3.0",
+  "categorySlug": "link-in-bio",
+  "categoryName": "Link-in-Bio Builders",
+  "replaces": [
+    "Beacons",
+    "Biolinky",
+    "Campsite.bio",
+    "ContactInBio",
+    "Linktree",
+    "Lnk.Bio",
+    "Milkshake",
+    "Taplink"
+  ],
+  "replacesSlugs": [
+    "beacons",
+    "biolinky",
+    "campsite-bio",
+    "contactinbio",
+    "linktree",
+    "lnk-bio",
+    "milkshake-app",
+    "tap-link"
+  ],
+  "githubUrl": "https://github.com/LinkStackOrg/LinkStack",
+  "websiteUrl": "https://linkstack.org",
+  "toolUrl": "https://open-source.store/tools/linkstack",
+  "installGuideUrl": "https://open-source.store/tools/linkstack#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "APP_URL": {
+      "description": "Public URL where LinkStack is reached; set to your public domain (e.g. https://links.example.com) in production.",
+      "value": "http://localhost:8080"
+    },
+    "HTTPS_SERVER_NAME": {
+      "description": "Domain name or IP address for HTTPS requests; set to your public domain in production.",
+      "value": "localhost:8443"
+    },
+    "HTTP_SERVER_NAME": {
+      "description": "Domain name or IP address for HTTP requests; set to your public domain in production.",
+      "value": "localhost:8080"
+    },
+    "SERVER_ADMIN": {
+      "description": "Email address of the server administrator.",
+      "value": "admin@example.com"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080 in your browser immediately after startup to complete the installation wizard; the initial setup is unauthenticated and open until completed, allowing the first visitor to create the administrator account.",
+    "Set APP_URL and HTTP_SERVER_NAME in .env to your public domain (e.g. https://<your-server> or http://<your-server>:8080) so links and redirects resolve properly.",
+    "Sign in at http://<your-server>:8080/login with your administrator credentials to configure your bio links, themes, and registration settings in the dashboard."
+  ],
+  "source": {
+    "url": "https://github.com/LinkStackOrg/linkstack-docker/blob/main/docker-compose.yml",
+    "notes": "Official compose from linkstack-docker. Pinned image to v4.8.8; published port 80 to 8080; environment variables for admin email, server names, and public app URL moved to .env; healthcheck added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T06:02:32Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 156,
+    "readySec": 1,
+    "peakMemMb": 2474,
+    "containersCount": 1,
+    "checksPassed": 16,
+    "checksTotal": 16,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "linkstackorg/linkstack:v4.8.8",
+        "digest": "sha256:deba986fc1f7391af629c0bbcca67a1508284176bd3accf69d041ecc887dc7dd"
+      }
+    ],
+    "recipeHash": "fde83b5b404d0511"
+  }
+}

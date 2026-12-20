@@ -1,0 +1,95 @@
+{
+  "slug": "automatisch",
+  "name": "Automatisch",
+  "version": "0.15.0",
+  "license": "AGPL-3.0",
+  "categorySlug": "workflow",
+  "categoryName": "Workflow Automation",
+  "replaces": [
+    "IFTTT",
+    "Make",
+    "Zapier"
+  ],
+  "replacesSlugs": [
+    "ifttt",
+    "make-com",
+    "zapier"
+  ],
+  "githubUrl": "https://github.com/automatisch/automatisch",
+  "websiteUrl": "https://automatisch.io",
+  "toolUrl": "https://open-source.store/tools/automatisch",
+  "installGuideUrl": "https://open-source.store/tools/automatisch#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "APP_SECRET_KEY": {
+      "description": "Secret key used to authenticate user sessions.",
+      "generate": "hex64"
+    },
+    "ENCRYPTION_KEY": {
+      "description": "64-character hex key that encrypts third-party service credentials.",
+      "generate": "hex64"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the bundled PostgreSQL database.",
+      "generate": "password"
+    },
+    "WEBHOOK_SECRET_KEY": {
+      "description": "Secret key used to verify incoming webhook requests.",
+      "generate": "hex64"
+    },
+    "WEB_APP_URL": {
+      "description": "Public URL where users access Automatisch; set to your public domain (e.g. https://<your-server>) for webhooks and CORS.",
+      "value": "http://localhost:3000"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:3000 in your browser and sign in with the default admin account: user@automatisch.io / sample.",
+    "Change the admin email and password immediately under Settings → Profile.",
+    "Set WEB_APP_URL in .env to your public URL (e.g. https://<your-server>) and run behind an HTTPS reverse proxy so webhook callbacks, external service connections, and user sessions travel encrypted."
+  ],
+  "source": {
+    "url": "https://github.com/automatisch/automatisch/blob/main/docker-compose.yml",
+    "notes": "Official compose. Images pinned to 0.15.0; database password and secrets moved to .env; healthchecks added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-10-23T20:52:27Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 133,
+    "readySec": 12,
+    "peakMemMb": 1610,
+    "containersCount": 4,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "automatischio/automatisch:0.15.0",
+        "digest": "sha256:3bace7a12d5fb3f5b1305a6a52232270e0e0abd8465a8b78baacb07f6ea89594"
+      },
+      {
+        "image": "postgres:14.5",
+        "digest": "sha256:135c62a8134dcef829a1e4f5568bfae44bcfa2c75659ff948f43c71964366aa4"
+      },
+      {
+        "image": "redis:7.0.4",
+        "digest": "sha256:091a7b5de688f283b30a4942280b64cf822bbdab0abfb2d2ce6db989f2d3c3f4"
+      },
+      {
+        "image": "automatischio/automatisch:0.15.0",
+        "digest": "sha256:3bace7a12d5fb3f5b1305a6a52232270e0e0abd8465a8b78baacb07f6ea89594"
+      }
+    ],
+    "recipeHash": "f92a39e25de00af9"
+  }
+}

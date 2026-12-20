@@ -1,0 +1,95 @@
+{
+  "slug": "collabora-online",
+  "name": "Collabora Online",
+  "version": "26.04.5.2.1",
+  "license": "MPL-2.0",
+  "categorySlug": "office-suites",
+  "categoryName": "Office Suites",
+  "replaces": [
+    "Apple iWork",
+    "Bit.ai",
+    "Box Notes",
+    "Dropbox Paper",
+    "Google Docs",
+    "Google Workspace",
+    "Hancom Office",
+    "Microsoft 365",
+    "Microsoft Word Online",
+    "Polaris Office",
+    "Quip Docs",
+    "SoftMaker Office",
+    "WPS Office",
+    "Zoho Workplace",
+    "Zoho Writer"
+  ],
+  "replacesSlugs": [
+    "apple-work",
+    "bit-ai",
+    "box-notes",
+    "dropbox-paper",
+    "google-docs",
+    "google-workspace",
+    "hancom-office",
+    "microsoft-365",
+    "microsoft-word-online",
+    "polaris-office",
+    "quip-docs",
+    "softmaker-office",
+    "wps-office",
+    "zoho-workplace",
+    "zoho-writer"
+  ],
+  "githubUrl": "https://github.com/CollaboraOnline/online",
+  "websiteUrl": "https://www.collaboraoffice.com/collabora-online/",
+  "toolUrl": "https://open-source.store/tools/collabora-online",
+  "installGuideUrl": "https://open-source.store/tools/collabora-online#install",
+  "port": 9980,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Password for the Collabora Online administrator console.",
+      "generate": "password"
+    },
+    "ALIASGROUP1": {
+      "description": "Allowed WOPI host URL for your document storage (e.g. https://cloud.example.com:443); set this to your actual WOPI host URL.",
+      "value": "https://cloud.example.com:443"
+    }
+  },
+  "firstRun": [
+    "Put an HTTPS reverse proxy (such as Nginx, Caddy, or Traefik) terminating SSL in front of 127.0.0.1:9980, or access the admin console locally via SSH tunnel at http://localhost:9980/browser/dist/admin/admin.html.",
+    "Sign in to the admin console using username admin and the generated ADMIN_PASSWORD.",
+    "Set ALIASGROUP1 in .env to your WOPI host URL (e.g. https://cloud.example.com:443), and connect your WOPI client (such as Nextcloud or ownCloud) to your HTTPS reverse-proxy URL."
+  ],
+  "source": {
+    "url": "https://www.collaboraoffice.com/code/docker/",
+    "notes": "Official CODE (Collabora Online Development Edition) Docker container. Pinned image to 26.04.5.2.1, bound port to 127.0.0.1 for reverse-proxy SSL termination, enabled container jail compatibility via mount_jail_tree=false, restricted WOPI host allowlist, and moved admin credentials to generated .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T08:19:57Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 137,
+    "readySec": 4,
+    "peakMemMb": 676,
+    "containersCount": 1,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "collabora/code:26.04.5.2.1",
+        "digest": "sha256:c7415b963e32eb0986a562583f154d36d3d7a461e1ddfb660a95e87094328acb"
+      }
+    ],
+    "recipeHash": "3b93aaaf60d037d4"
+  }
+}

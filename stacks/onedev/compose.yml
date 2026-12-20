@@ -1,0 +1,21 @@
+services:
+  onedev:
+    image: 1dev/server:17.0.2
+    ports:
+      - "6610:6610"
+    environment:
+      initial_user: admin
+      initial_password: ${ADMIN_PASSWORD}
+      initial_email: admin@example.com
+      initial_server_url: ${SERVER_URL}
+    volumes:
+      - onedev-data:/opt/onedev
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:6610/readyz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+volumes:
+  onedev-data:

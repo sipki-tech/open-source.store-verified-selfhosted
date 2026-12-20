@@ -1,0 +1,111 @@
+{
+  "slug": "hedgedoc",
+  "name": "HedgeDoc",
+  "version": "1.12.0",
+  "license": "AGPL-3.0",
+  "categorySlug": "collab-docs",
+  "categoryName": "Collaborative Documents",
+  "replaces": [
+    "Bit.ai",
+    "Box Notes",
+    "Dropbox Paper",
+    "Fellow",
+    "Google Docs",
+    "Quip Docs",
+    "Zoho Writer"
+  ],
+  "replacesSlugs": [
+    "bit-ai",
+    "box-notes",
+    "dropbox-paper",
+    "fellow-app",
+    "google-docs",
+    "quip-docs",
+    "zoho-writer"
+  ],
+  "githubUrl": "https://github.com/hedgedoc/hedgedoc",
+  "websiteUrl": "https://hedgedoc.org",
+  "toolUrl": "https://open-source.store/tools/hedgedoc",
+  "installGuideUrl": "https://open-source.store/tools/hedgedoc#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "CMD_ALLOW_EMAIL_REGISTER": {
+      "description": "Set to true to allow registration of new accounts with email. Set to false to close public registration after creating the initial account.",
+      "value": "true"
+    },
+    "CMD_DOMAIN": {
+      "description": "Domain name that HedgeDoc uses to construct its public base URL; set to your public domain in production.",
+      "value": "localhost"
+    },
+    "CMD_PROTOCOL_USESSL": {
+      "description": "Set to true to use HTTPS for generated URLs and resources when running behind a TLS reverse proxy.",
+      "value": "false"
+    },
+    "CMD_SERVER_URL": {
+      "description": "Public URL of the instance; HedgeDoc constructs this from CMD_DOMAIN, CMD_PROTOCOL_USESSL, and CMD_URL_ADDPORT.",
+      "value": "http://localhost:3000"
+    },
+    "CMD_SESSION_SECRET": {
+      "description": "Secret key for signing HTTP session cookies.",
+      "generate": "hex64"
+    },
+    "CMD_URL_ADDPORT": {
+      "description": "Set to true to append the port number to generated URLs (disable when using standard ports 80/443).",
+      "value": "true"
+    },
+    "HEDGEDOC_ADMIN_EMAIL": {
+      "description": "Admin email address used by smoke tests to register the initial account.",
+      "value": "admin@example.com"
+    },
+    "HEDGEDOC_ADMIN_PASSWORD": {
+      "description": "Password used by smoke tests to register and authenticate the admin account.",
+      "generate": "password"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the PostgreSQL database.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Before starting, configure CMD_DOMAIN in .env with your public domain (and set CMD_PROTOCOL_USESSL=true and CMD_URL_ADDPORT=false when serving over HTTPS behind a reverse proxy).",
+    "Open http://<your-server>:3000 (or your configured HTTPS domain), click Sign In at the top right, switch to Register, and create your initial admin account immediately.",
+    "Set CMD_ALLOW_EMAIL_REGISTER=false in .env and recreate the container with docker compose up -d to close public registration."
+  ],
+  "source": {
+    "url": "https://docs.hedgedoc.org/setup/docker/",
+    "notes": "Official Docker Compose configuration with PostgreSQL 16 and HedgeDoc pinned to 1.12.0. Database password, domain, URL configuration, session secret, and email registration moved to environment variables; default note permissions set to private."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T21:32:31Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 65,
+    "readySec": 12,
+    "peakMemMb": 1576,
+    "containersCount": 2,
+    "checksPassed": 24,
+    "checksTotal": 24,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "quay.io/hedgedoc/hedgedoc:1.12.0",
+        "digest": "sha256:202460cadb220ca568328045827f49a6e5575cb33de337b7ee59e6a5f9b79509"
+      },
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      }
+    ],
+    "recipeHash": "313f15d2d6034f68"
+  }
+}

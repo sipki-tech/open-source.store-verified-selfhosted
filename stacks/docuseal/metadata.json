@@ -1,0 +1,89 @@
+{
+  "slug": "docuseal",
+  "name": "DocuSeal",
+  "version": "3.3.4",
+  "license": "AGPL-3.0",
+  "categorySlug": "esignature",
+  "categoryName": "eSignature",
+  "replaces": [
+    "Adobe Acrobat Sign",
+    "DocuSign",
+    "Eversign",
+    "Dropbox Sign",
+    "OneSpan Sign",
+    "PandaDoc",
+    "Secured Signing",
+    "SignEasy"
+  ],
+  "replacesSlugs": [
+    "adobe-sign",
+    "docusign",
+    "eversign",
+    "hellosign",
+    "onespan-sign",
+    "pandadoc",
+    "securedsigning",
+    "signeasy"
+  ],
+  "githubUrl": "https://github.com/docusealco/docuseal",
+  "websiteUrl": "https://www.docuseal.com",
+  "toolUrl": "https://open-source.store/tools/docuseal",
+  "installGuideUrl": "https://open-source.store/tools/docuseal#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "APP_URL": {
+      "description": "Public URL where DocuSeal is reached (e.g. https://sign.example.com); set this to your server's public URL.",
+      "value": "http://localhost:3000"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the bundled PostgreSQL database.",
+      "generate": "password"
+    },
+    "SECRET_KEY_BASE": {
+      "description": "64-character secret key that encrypts sessions and database credentials.",
+      "generate": "hex64"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:3000 in your browser; the first visitor claims the administrator account by completing the initial onboarding form.",
+    "Set APP_URL in your environment to your public URL (with HTTPS behind a reverse proxy) so invitation emails and document signing links resolve properly.",
+    "Configure SMTP under Settings → Email before sending documents to signers."
+  ],
+  "source": {
+    "url": "https://github.com/docusealco/docuseal/blob/3.3.4/docker-compose.yml",
+    "notes": "Official compose without the optional Caddy TLS proxy (and its FORCE_SSL switch); image pinned to 3.3.4, database password and secret keys moved to .env, APP_URL added, app healthcheck added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T18:45:25Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 488,
+    "readySec": 9,
+    "peakMemMb": 1508,
+    "containersCount": 2,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "docuseal/docuseal:3.3.4",
+        "digest": "sha256:2786607f1f6eb54f982a926bd78c81ee23b6545e59d1ff548bd672094760621c"
+      },
+      {
+        "image": "postgres:18",
+        "digest": "sha256:3a4264520e121176619f54ff867d12774bc81e95e7b84db58d63bccdb6144b81"
+      }
+    ],
+    "recipeHash": "236d44c2f5bb683a"
+  }
+}

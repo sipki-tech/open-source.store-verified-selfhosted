@@ -1,0 +1,99 @@
+{
+  "slug": "kener",
+  "name": "Kener",
+  "version": "4.1.11",
+  "license": "MIT",
+  "categorySlug": "uptime",
+  "categoryName": "Uptime & Status Pages",
+  "replaces": [
+    "BetterStack",
+    "Checkly",
+    "Datadog",
+    "FireHydrant",
+    "Incident.io",
+    "Instatus",
+    "Oh Dear",
+    "Opsgenie",
+    "PagerDuty",
+    "Pulsetic",
+    "Rootly",
+    "Statuspage",
+    "Uptime Robot"
+  ],
+  "replacesSlugs": [
+    "betterstack",
+    "checkly",
+    "datadog",
+    "firehydrant",
+    "incident-io",
+    "instatus",
+    "oh-dear",
+    "opsgenie",
+    "pagerduty",
+    "pulsetic",
+    "rootly",
+    "statuspage",
+    "uptime-robot"
+  ],
+  "githubUrl": "https://github.com/rajnandan1/kener",
+  "websiteUrl": "https://kener.ing/",
+  "toolUrl": "https://open-source.store/tools/kener",
+  "installGuideUrl": "https://open-source.store/tools/kener#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Password set for the initial admin user during smoke testing.",
+      "generate": "password"
+    },
+    "KENER_SECRET_KEY": {
+      "description": "Random secret key used to sign sessions, tokens, and hashes.",
+      "generate": "hex64"
+    },
+    "ORIGIN": {
+      "description": "Public URL where visitors reach Kener (set this to your external domain or IP).",
+      "value": "http://localhost:3000"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:3000/account/signin and complete the registration form to create the initial administrator account.",
+    "Set ORIGIN in .env to your public URL (e.g. https://status.example.com) and restart the container if accessing through a domain name or reverse proxy.",
+    "Configure monitors and status page branding under Manage → Monitors and Site Configurations."
+  ],
+  "source": {
+    "url": "https://github.com/rajnandan1/kener/blob/v4.1.11/docker-compose.yml",
+    "notes": "Official compose. Image pinned to 4.1.11; secret key and public origin configured via .env; container names removed."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T02:04:44Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 131,
+    "readySec": 17,
+    "peakMemMb": 1678,
+    "containersCount": 2,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "rajnandan1/kener:4.1.11",
+        "digest": "sha256:a63eda9673b3c74a0f43dfdc7c6e3a4a4b8be5b3fd20016347f7d4328cbe35ff"
+      },
+      {
+        "image": "redis:7-alpine",
+        "digest": "sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f"
+      }
+    ],
+    "recipeHash": "e47e23e8f5e6d042"
+  }
+}

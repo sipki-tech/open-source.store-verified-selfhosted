@@ -1,0 +1,17 @@
+services:
+  silverbullet:
+    image: ghcr.io/silverbulletmd/silverbullet:2.12.1
+    ports:
+      - "3000:3000"
+    environment:
+      SB_USER: ${ADMIN_USER}:${ADMIN_PASSWORD}
+    volumes:
+      - silverbullet-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/.ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+volumes:
+  silverbullet-data:

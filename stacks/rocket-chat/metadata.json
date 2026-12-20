@@ -1,0 +1,85 @@
+{
+  "slug": "rocket-chat",
+  "name": "Rocket.Chat",
+  "version": "8.9.0",
+  "license": "MIT",
+  "categorySlug": "team-chat",
+  "categoryName": "Team Chat & Collaboration",
+  "replaces": [
+    "Chanty",
+    "Discord",
+    "Flock",
+    "Google Chat",
+    "Microsoft Teams",
+    "Ryver",
+    "Slack",
+    "Twist"
+  ],
+  "replacesSlugs": [
+    "chanty",
+    "discord",
+    "flock",
+    "google-chat",
+    "microsoft-teams",
+    "ryver",
+    "slack",
+    "twist"
+  ],
+  "githubUrl": "https://github.com/RocketChat/Rocket.Chat",
+  "websiteUrl": "https://rocket.chat",
+  "toolUrl": "https://open-source.store/tools/rocket-chat",
+  "installGuideUrl": "https://open-source.store/tools/rocket-chat#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Initial workspace administrator password.",
+      "generate": "password"
+    },
+    "ROOT_URL": {
+      "description": "Public base URL where Rocket.Chat is reached (e.g. http://<your-server>:3000 or https://chat.example.com); set this to your server's public URL.",
+      "value": "http://localhost:3000"
+    }
+  },
+  "firstRun": [
+    "Set ROOT_URL in .env to your public URL (e.g. http://<your-server>:3000 or https://chat.example.com) before opening Rocket.Chat.",
+    "Open http://<your-server>:3000 and sign in with username admin and the generated ADMIN_PASSWORD from .env, then change the administrator password right away under Administration → Workspace → Users.",
+    "Under Administration → Workspace → Settings → Accounts, set Registration Form to Disabled or Secret URL / Pre-approved to close public registration."
+  ],
+  "source": {
+    "url": "https://github.com/RocketChat/rocketchat-compose/blob/master/compose.yml",
+    "notes": "Official upstream compose with pinned Rocket.Chat 8.9.0 and MongoDB 8.0 replica set; auto-provisions initial admin and skips setup wizard."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T09:01:14Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 78,
+    "readySec": 16,
+    "peakMemMb": 2436,
+    "containersCount": 2,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "mongo:8.0",
+        "digest": "sha256:b9924c330a8bbc5800fe9c69f04a84e221eca7b28fd049a0354147d9908fa142"
+      },
+      {
+        "image": "rocketchat/rocket.chat:8.9.0",
+        "digest": "sha256:295f7b2c38fc3542024dc404f887eb2e13276b66e5854d31d86bcd069f6ce6dc"
+      }
+    ],
+    "recipeHash": "e44c987011d2faa0"
+  }
+}

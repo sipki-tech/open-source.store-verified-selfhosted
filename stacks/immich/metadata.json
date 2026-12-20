@@ -1,0 +1,101 @@
+{
+  "slug": "immich",
+  "name": "Immich",
+  "version": "3.3.5",
+  "license": "AGPL-3.0",
+  "categorySlug": "photo-management",
+  "categoryName": "Photo Management",
+  "replaces": [
+    "Amazon Photos",
+    "Flickr",
+    "Google Photos",
+    "Adobe Lightroom"
+  ],
+  "replacesSlugs": [
+    "amazon-photos",
+    "flickr",
+    "google-photos",
+    "lightroom"
+  ],
+  "githubUrl": "https://github.com/immich-app/immich",
+  "websiteUrl": "https://immich.app",
+  "toolUrl": "https://open-source.store/tools/immich",
+  "installGuideUrl": "https://open-source.store/tools/immich#install",
+  "port": 2283,
+  "extraPorts": [],
+  "env": {
+    "DB_DATABASE_NAME": {
+      "description": "PostgreSQL database name.",
+      "value": "immich"
+    },
+    "DB_DATA_LOCATION": {
+      "description": "Folder next to compose.yml where the database files are stored.",
+      "value": "./postgres"
+    },
+    "DB_PASSWORD": {
+      "description": "Password of the bundled PostgreSQL database (letters and digits only).",
+      "generate": "password"
+    },
+    "DB_USERNAME": {
+      "description": "PostgreSQL user.",
+      "value": "postgres"
+    },
+    "IMMICH_MACHINE_LEARNING_ENABLED": {
+      "description": "Machine learning (smart search, faces) is off because its container is not included; add it back and set true on bigger servers.",
+      "value": "false"
+    },
+    "IMMICH_VERSION": {
+      "description": "Immich image tag.",
+      "value": "v3.3.5"
+    },
+    "UPLOAD_LOCATION": {
+      "description": "Folder next to compose.yml where photos and videos are stored.",
+      "value": "./library"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:2283 right after start to create the administrator account; the initial setup wizard is unauthenticated and the first visitor claims the admin account.",
+    "Subsequent user registration is closed by default; create additional accounts under Administration → Users, or configure OAuth/OIDC under Administration → Settings → Authentication.",
+    "Put Immich behind an HTTPS reverse proxy (mobile apps and web features require HTTPS for secure media transfer) and set your public URL under Administration → Settings → Server Settings → External Domain."
+  ],
+  "source": {
+    "url": "https://github.com/immich-app/immich/releases/download/v3.3.5/docker-compose.yml",
+    "notes": "Official release compose and example.env without the immich-machine-learning service (IMMICH_MACHINE_LEARNING_ENABLED=false, so no smart search or face recognition) and without the /etc/localtime host mount; IMMICH_VERSION pinned to v3.3.5."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T01:46:32Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 171,
+    "readySec": 4,
+    "peakMemMb": 2827,
+    "containersCount": 3,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "docker.io/valkey/valkey:9@sha256:c123e3715db63d06d4ad6964884037aa0d5d4d703939b9929954112889708e1d",
+        "digest": "sha256:c123e3715db63d06d4ad6964884037aa0d5d4d703939b9929954112889708e1d"
+      },
+      {
+        "image": "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+        "digest": "sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23"
+      },
+      {
+        "image": "ghcr.io/immich-app/immich-server:v3.3.5",
+        "digest": "sha256:485d546a2e31d6a8b4db8423fcba5c109de8c218d93410af115fd1ccfc4352a6"
+      }
+    ],
+    "recipeHash": "5b04a9ebf224102f"
+  }
+}

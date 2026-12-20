@@ -1,0 +1,22 @@
+services:
+  pihole:
+    image: pihole/pihole:2026.10.1
+    ports:
+      - "80:80"
+      - "53:53/tcp"
+      - "53:53/udp"
+    environment:
+      TZ: ${TZ}
+      FTLCONF_webserver_api_password: ${PIHOLE_PASSWORD}
+      FTLCONF_dns_listeningMode: ALL
+    volumes:
+      - pihole-data:/etc/pihole
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "dig +short +norecurse +retry=0 @127.0.0.1 pi.hole || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pihole-data:

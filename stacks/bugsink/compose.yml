@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bugsink
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: bugsink
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bugsink -d bugsink"]
+      start_period: 10s
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    image: bugsink/bugsink:2.6.2
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      CREATE_SUPERUSER: ${ADMIN_EMAIL}:${ADMIN_PASSWORD}
+      PORT: 8000
+      DATABASE_URL: postgresql://bugsink:${POSTGRES_PASSWORD}@db:5432/bugsink
+      BEHIND_HTTPS_PROXY: "false"
+      BASE_URL: ${BASE_URL}
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import requests; requests.get(\"http://localhost:8000/health/ready\").raise_for_status()'"]
+      start_period: 30s
+      interval: 5s
+      timeout: 20s
+      retries: 10
+
+volumes:
+  db-data:

@@ -1,0 +1,116 @@
+{
+  "slug": "saleor",
+  "name": "Saleor",
+  "version": "3.23.45",
+  "license": "BSD-3-Clause",
+  "categorySlug": "store-platforms",
+  "categoryName": "E-commerce Platforms",
+  "replaces": [
+    "BigCommerce",
+    "Magento Commerce",
+    "Salesforce Commerce Cloud",
+    "SAP Commerce Cloud",
+    "Shopify"
+  ],
+  "replacesSlugs": [
+    "bigcommerce",
+    "magento",
+    "salesforce-commerce-cloud",
+    "sap-commerce-cloud",
+    "shopify"
+  ],
+  "githubUrl": "https://github.com/saleor/saleor",
+  "websiteUrl": "https://saleor.io",
+  "toolUrl": "https://open-source.store/tools/saleor",
+  "installGuideUrl": "https://open-source.store/tools/saleor#install",
+  "port": 8000,
+  "extraPorts": [
+    9000
+  ],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Password for the initial Saleor admin account (admin@example.com).",
+      "generate": "password"
+    },
+    "ALLOWED_CLIENT_HOSTS": {
+      "description": "Allowed client hostnames for storefront and dashboard redirect validation in emails.",
+      "value": "localhost,127.0.0.1"
+    },
+    "ALLOWED_HOSTS": {
+      "description": "Allowed hostnames for the public API server; set to your public API hostname in production.",
+      "value": "*"
+    },
+    "API_URL": {
+      "description": "Public URL of the Saleor GraphQL API used by the dashboard.",
+      "value": "http://localhost:8000/graphql/"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password for the PostgreSQL database user.",
+      "generate": "password"
+    },
+    "PUBLIC_URL": {
+      "description": "Public URL of the Saleor API; set to your public API URL.",
+      "value": "http://localhost:8000/"
+    },
+    "SECRET_KEY": {
+      "description": "Secret key for Django session signing and cryptography.",
+      "generate": "hex64"
+    }
+  },
+  "firstRun": [
+    "Set API_URL (e.g. http://<your-server>:8000/graphql/ or your HTTPS URL), PUBLIC_URL, ALLOWED_HOSTS, and ALLOWED_CLIENT_HOSTS in .env and run docker compose up -d before opening http://<your-server>:9000 to sign in as admin@example.com and change the password.",
+    "Sign in to the dashboard at http://<your-server>:9000 using admin@example.com and the password configured in ADMIN_PASSWORD, then change the administrator password immediately under Profile."
+  ],
+  "source": {
+    "url": "https://github.com/saleor/saleor-platform/blob/main/docker-compose.yml",
+    "notes": "Official saleor-platform compose. Images pinned to 3.23.45 / 3.23.41; passwords and URLs moved to .env; automated migration, dynamic RSA key generation in saleor-keys volume, and admin bootstrap added via init container; DEBUG disabled; dev tracing and mailpit removed; serving uploaded /media/ files with DEBUG=False requires S3/GCS/Azure storage (or a reverse proxy) and outbound email requires EMAIL_URL."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T09:46:20Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 28,
+    "readySec": 66,
+    "peakMemMb": 2368,
+    "containersCount": 6,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "postgres:15-alpine",
+        "digest": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984"
+      },
+      {
+        "image": "redis:7-alpine",
+        "digest": "sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f"
+      },
+      {
+        "image": "ghcr.io/saleor/saleor:3.23.45",
+        "digest": "sha256:e2fa142c005ca8a859e0ed716229beb594f19a51712713df4e259afe15893f57"
+      },
+      {
+        "image": "ghcr.io/saleor/saleor:3.23.45",
+        "digest": "sha256:e2fa142c005ca8a859e0ed716229beb594f19a51712713df4e259afe15893f57"
+      },
+      {
+        "image": "ghcr.io/saleor/saleor:3.23.45",
+        "digest": "sha256:e2fa142c005ca8a859e0ed716229beb594f19a51712713df4e259afe15893f57"
+      },
+      {
+        "image": "ghcr.io/saleor/saleor-dashboard:3.23.41",
+        "digest": "sha256:083f2a80a8e2f137353c2efcd5dca790ee2a79832661fd55019ab162f5d238cb"
+      }
+    ],
+    "recipeHash": "f5b5181e53c5cb8f"
+  }
+}

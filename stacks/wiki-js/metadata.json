@@ -1,0 +1,89 @@
+{
+  "slug": "wiki-js",
+  "name": "Wiki.js",
+  "version": "3.0.1",
+  "license": "AGPL-3.0",
+  "categorySlug": "team-wiki",
+  "categoryName": "Team Wikis & Knowledge",
+  "replaces": [
+    "Archbee",
+    "Confluence",
+    "Document360",
+    "GitBook",
+    "Guru",
+    "Kipwise",
+    "Notion",
+    "Slite"
+  ],
+  "replacesSlugs": [
+    "archbee",
+    "confluence",
+    "document360",
+    "gitbook",
+    "guru",
+    "kipwise",
+    "notion",
+    "slite"
+  ],
+  "githubUrl": "https://github.com/Requarks/wiki",
+  "websiteUrl": "https://js.wiki",
+  "toolUrl": "https://open-source.store/tools/wiki-js",
+  "installGuideUrl": "https://open-source.store/tools/wiki-js#install",
+  "port": 80,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_EMAIL": {
+      "description": "Email address of the initial administrator account created at startup.",
+      "value": "admin@example.com"
+    },
+    "ADMIN_PASSWORD": {
+      "description": "Password of the initial administrator account created at startup.",
+      "generate": "password"
+    },
+    "DB_PASS": {
+      "description": "Password of the bundled PostgreSQL database.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server> and sign in with the administrator email (admin@example.com) and the password set in ADMIN_PASSWORD in your .env file.",
+    "Change the administrator email and password if needed under Administration → Users.",
+    "Under Administration → Security, enable Trust X-Forwarded-* Proxy Headers if running behind a reverse proxy."
+  ],
+  "source": {
+    "url": "https://docs.js.wiki/setup/installation",
+    "notes": "Official Docker Compose from the 3.0 installation docs. Wiki image pinned to 3.0.1 with PostgreSQL 17; database and administrator credentials moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T23:39:39Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 101,
+    "readySec": 9,
+    "peakMemMb": 1621,
+    "containersCount": 2,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 4,
+    "images": [
+      {
+        "image": "postgres:17-alpine",
+        "digest": "sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b"
+      },
+      {
+        "image": "ghcr.io/requarks/wiki:3.0.1",
+        "digest": "sha256:6e9987cc7f0f583f73591fbdf318fe94c6ba76616913e6c8f833b7a1960cd31d"
+      }
+    ],
+    "recipeHash": "aeea82b565ed9111"
+  }
+}

@@ -1,0 +1,27 @@
+services:
+  radicale:
+    image: kozea/radicale:3.9.0
+    ports:
+      - "5232:5232"
+    environment:
+      RADICALE_USER: ${RADICALE_USER}
+      RADICALE_PASSWORD: ${RADICALE_PASSWORD}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        if [ ! -s /var/lib/radicale/users ]; then
+          htpasswd -b -c -B /var/lib/radicale/users "$$RADICALE_USER" "$$RADICALE_PASSWORD"
+        fi
+        exec /app/bin/python /app/bin/radicale --hosts 0.0.0.0:5232 --auth-type htpasswd --auth-htpasswd-filename /var/lib/radicale/users --auth-htpasswd-encryption bcrypt
+    volumes:
+      - radicale-data:/var/lib/radicale
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5232/.web/ || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  radicale-data:

@@ -1,0 +1,145 @@
+services:
+  init:
+    image: ghcr.io/saleor/saleor:3.23.45
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    volumes:
+      - saleor-media:/app/media
+      - saleor-keys:/app/keys
+    environment:
+      DATABASE_URL: postgres://saleor:${POSTGRES_PASSWORD}@db:5432/saleor
+      CACHE_URL: redis://cache:6379/0
+      CELERY_BROKER_URL: redis://cache:6379/1
+      SECRET_KEY: ${SECRET_KEY}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS}
+      ALLOWED_CLIENT_HOSTS: ${ALLOWED_CLIENT_HOSTS}
+      DEFAULT_CHANNEL_SLUG: default-channel
+      POPULATE_DEFAULTS: "True"
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      DEBUG: "False"
+    command:
+      - /bin/sh
+      - -c
+      - |
+        if [ ! -f /app/keys/jwt_key.pem ]; then
+          python3 -c "from cryptography.hazmat.primitives.asymmetric import rsa; from cryptography.hazmat.primitives import serialization; k = rsa.generate_private_key(65537, 2048); open('/app/keys/jwt_key.pem', 'wb').write(k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.TraditionalOpenSSL, serialization.NoEncryption()))"
+          chmod 600 /app/keys/jwt_key.pem
+        fi
+        export RSA_PRIVATE_KEY="$$(cat /app/keys/jwt_key.pem)"
+        python3 manage.py migrate --no-input
+        python3 manage.py shell -c "import os; from saleor.account.models import User, Group; from saleor.permission.enums import get_permissions; u, created = User.objects.get_or_create(email='admin@example.com', defaults={'is_staff': True, 'is_superuser': True, 'is_active': True}); u.set_password(os.environ['ADMIN_PASSWORD']); u.is_staff = True; u.is_superuser = True; u.is_active = True; u.save(); g, _ = Group.objects.get_or_create(name='Full Access'); g.permissions.set(get_permissions()); g.user_set.add(u)"
+
+  api:
+    image: ghcr.io/saleor/saleor:3.23.45
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
+    volumes:
+      - saleor-media:/app/media
+      - saleor-keys:/app/keys
+    environment:
+      DATABASE_URL: postgres://saleor:${POSTGRES_PASSWORD}@db:5432/saleor
+      CACHE_URL: redis://cache:6379/0
+      CELERY_BROKER_URL: redis://cache:6379/1
+      SECRET_KEY: ${SECRET_KEY}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS}
+      ALLOWED_CLIENT_HOSTS: ${ALLOWED_CLIENT_HOSTS}
+      DEFAULT_CHANNEL_SLUG: default-channel
+      PUBLIC_URL: ${PUBLIC_URL}
+      HTTP_IP_FILTER_ALLOW_LOOPBACK_IPS: "False"
+      HTTP_IP_FILTER_ENABLED: "True"
+      DEBUG: "False"
+    command:
+      - /bin/sh
+      - -c
+      - |
+        export RSA_PRIVATE_KEY="$$(cat /app/keys/jwt_key.pem)"
+        exec uvicorn saleor.asgi:application --host=0.0.0.0 --port=8000 --workers=2 --lifespan=auto --ws=none --no-server-header --no-access-log --timeout-keep-alive=35 --timeout-graceful-shutdown=30 --limit-max-requests=10000
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/graphql/')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  worker:
+    image: ghcr.io/saleor/saleor:3.23.45
+    restart: unless-stopped
+    depends_on:
+      cache:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
+    volumes:
+      - saleor-media:/app/media
+      - saleor-keys:/app/keys
+    environment:
+      DATABASE_URL: postgres://saleor:${POSTGRES_PASSWORD}@db:5432/saleor
+      CACHE_URL: redis://cache:6379/0
+      CELERY_BROKER_URL: redis://cache:6379/1
+      SECRET_KEY: ${SECRET_KEY}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS}
+      ALLOWED_CLIENT_HOSTS: ${ALLOWED_CLIENT_HOSTS}
+      DEFAULT_CHANNEL_SLUG: default-channel
+      PUBLIC_URL: ${PUBLIC_URL}
+      DEBUG: "False"
+    command:
+      - /bin/sh
+      - -c
+      - |
+        export RSA_PRIVATE_KEY="$$(cat /app/keys/jwt_key.pem)"
+        exec celery -A saleor --app=saleor.celeryconf:app worker --loglevel=info -B
+
+  dashboard:
+    image: ghcr.io/saleor/saleor-dashboard:3.23.41
+    ports:
+      - "9000:80"
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_URL: ${API_URL}
+
+  db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: saleor
+      POSTGRES_DB: saleor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - saleor-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U saleor -d saleor"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - saleor-cache:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  saleor-db:
+  saleor-cache:
+  saleor-media:
+  saleor-keys:

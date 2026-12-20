@@ -1,0 +1,21 @@
+services:
+  audiobookshelf:
+    image: ghcr.io/advplyr/audiobookshelf:2.37.2
+    ports:
+      - "13378:80"
+    environment:
+      - TZ=Etc/UTC
+    volumes:
+      - audiobookshelf-config:/config
+      - audiobookshelf-metadata:/metadata
+      - ./audiobooks:/audiobooks
+      - ./podcasts:/podcasts
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:80/healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  audiobookshelf-config:
+  audiobookshelf-metadata:

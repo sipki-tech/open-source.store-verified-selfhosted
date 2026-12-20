@@ -1,0 +1,14 @@
+services:
+  drawio:
+    image: jgraph/drawio:32.6.9
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      DRAWIO_SERVER_URL: ${DRAWIO_SERVER_URL}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/ || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

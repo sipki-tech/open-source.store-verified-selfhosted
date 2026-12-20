@@ -1,0 +1,72 @@
+{
+  "slug": "loki",
+  "name": "Grafana Loki",
+  "version": "3.7.9",
+  "license": "AGPL-3.0",
+  "categorySlug": "logs",
+  "categoryName": "Log Management",
+  "replaces": [
+    "AWS CloudWatch Logs",
+    "Coralogix",
+    "Loggly",
+    "Logz.io",
+    "Mezmo",
+    "Papertrail",
+    "Splunk",
+    "Sumo Logic"
+  ],
+  "replacesSlugs": [
+    "cloudwatch-logs",
+    "coralogix",
+    "loggly",
+    "logzio",
+    "mezmo",
+    "papertrail",
+    "splunk",
+    "sumo-logic"
+  ],
+  "githubUrl": "https://github.com/grafana/loki",
+  "websiteUrl": "https://grafana.com/oss/loki/",
+  "toolUrl": "https://open-source.store/tools/loki",
+  "installGuideUrl": "https://open-source.store/tools/loki#install",
+  "port": 3100,
+  "extraPorts": [],
+  "env": {},
+  "firstRun": [
+    "Verify Loki is ready on the server by checking http://127.0.0.1:3100/ready (returns 'ready'); on a fresh install, label indexes and queries are empty until log streams are pushed.",
+    "Loki provides no native authentication. Port 3100 is bound to 127.0.0.1: reach it from outside <your-server> via an SSH tunnel (ssh -L 3100:127.0.0.1:3100 user@<your-server>) or place an authenticating reverse proxy with TLS in front of it; if exposed on a public port, firewall it to trusted forwarders to prevent unauthenticated log injection and data exposure.",
+    "Point Grafana or log forwarders (Grafana Alloy, Promtail, Fluentd) to http://127.0.0.1:3100 (or your authenticated reverse proxy URL) for LogQL queries and log pushes to /loki/api/v1/push; data persists in the loki-data volume."
+  ],
+  "source": {
+    "url": "https://grafana.com/docs/loki/latest/setup/install/docker/",
+    "notes": "Official Docker setup with named volume for local data. Image pinned to 3.7.9, bound to 127.0.0.1 because Loki has no native authentication, and built-in healthcheck enabled."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T03:24:03Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 7,
+    "readySec": 18,
+    "peakMemMb": 289,
+    "containersCount": 1,
+    "checksPassed": 16,
+    "checksTotal": 16,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "grafana/loki:3.7.9",
+        "digest": "sha256:0db216b630ae1f348a1584c67f3cead8b4c1fc839169a39501db664744158e28"
+      }
+    ],
+    "recipeHash": "f6e51178c02f60cc"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "slug": "drupal",
+  "name": "Drupal",
+  "version": "11.4.11",
+  "license": "GPL-2.0-or-later",
+  "categorySlug": "cms-core",
+  "categoryName": "CMS Core",
+  "replaces": [
+    "Adobe Experience Manager",
+    "HubSpot CMS Hub",
+    "Kentico Xperience",
+    "Optimizely Content Cloud",
+    "Sitecore Experience Platform"
+  ],
+  "replacesSlugs": [
+    "adobe-experience-manager",
+    "hubspot-cms",
+    "kentico",
+    "optimizely",
+    "sitecore"
+  ],
+  "githubUrl": "https://github.com/drupal/drupal",
+  "websiteUrl": "https://www.drupal.org",
+  "toolUrl": "https://open-source.store/tools/drupal",
+  "installGuideUrl": "https://open-source.store/tools/drupal#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "DRUPAL_ADMIN_PASSWORD": {
+      "description": "Password for the initial administrator account.",
+      "generate": "password"
+    },
+    "DRUPAL_ADMIN_USER": {
+      "description": "Login username for the initial administrator account.",
+      "value": "admin"
+    },
+    "DRUPAL_DB_PASSWORD": {
+      "description": "Password for the Drupal PostgreSQL database user.",
+      "generate": "password"
+    },
+    "DRUPAL_HASH_SALT": {
+      "description": "Cryptographic salt for Drupal security hashing and CSRF tokens.",
+      "generate": "hex64"
+    },
+    "DRUPAL_SITE_URL": {
+      "description": "Public URL of the Drupal site (e.g. http://<your-server>:8080); set this to your server's public URL.",
+      "value": "http://localhost:8080"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080/user/login and sign in with the username from DRUPAL_ADMIN_USER (default: admin) and the password generated in DRUPAL_ADMIN_PASSWORD in your .env file.",
+    "Set DRUPAL_SITE_URL in .env to your server's public URL (e.g. http://<your-server>:8080) so that links, redirects, and trusted host headers work correctly.",
+    "Configure your site title, regional settings, and user registration policy under Manage → Configuration → System and People."
+  ],
+  "source": {
+    "url": "https://github.com/docker-library/docs/blob/master/drupal/README.md",
+    "notes": "Official Drupal Apache image with PostgreSQL 16; automated initial installation via core install_drupal, database passwords and site URL moved to .env, and healthchecks added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T05:31:48Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 64,
+    "readySec": 10,
+    "peakMemMb": 2017,
+    "containersCount": 2,
+    "checksPassed": 21,
+    "checksTotal": 21,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      },
+      {
+        "image": "drupal:11.4.11-php8.4-apache-bookworm",
+        "digest": "sha256:169ad5eb864298a67efef65c3293cebfd47c17cbf2ccd2f47756e8ef6b79ff31"
+      }
+    ],
+    "recipeHash": "3f4c3a60184044aa"
+  }
+}

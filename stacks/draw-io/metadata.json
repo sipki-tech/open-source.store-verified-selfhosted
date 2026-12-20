@@ -1,0 +1,77 @@
+{
+  "slug": "draw-io",
+  "name": "Draw.io",
+  "version": "32.6.9",
+  "license": "Apache-2.0",
+  "categorySlug": "diagramming",
+  "categoryName": "Diagramming & Flowcharts",
+  "replaces": [
+    "Cacoo",
+    "Creately",
+    "Gliffy",
+    "Lucidchart",
+    "OmniGraffle",
+    "SmartDraw",
+    "Microsoft Visio",
+    "Whimsical"
+  ],
+  "replacesSlugs": [
+    "cacoo",
+    "creately",
+    "gliffy",
+    "lucidchart",
+    "omnigraffle",
+    "smartdraw",
+    "visio",
+    "whimsical"
+  ],
+  "githubUrl": "https://github.com/jgraph/drawio",
+  "websiteUrl": "https://app.diagrams.net",
+  "toolUrl": "https://open-source.store/tools/draw-io",
+  "installGuideUrl": "https://open-source.store/tools/draw-io#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "DRAWIO_SERVER_URL": {
+      "description": "Public URL where Draw.io is accessed, ending with a trailing slash.",
+      "value": "http://localhost:8080/"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080 in your browser to start creating diagrams immediately.",
+    "Set DRAWIO_SERVER_URL in .env to your public URL (with trailing slash) if hosting behind a reverse proxy or domain.",
+    "Diagrams are saved locally in the browser or exported to your device; no server-side user registration or database setup is needed."
+  ],
+  "source": {
+    "url": "https://github.com/jgraph/docker-drawio/blob/master/docker-compose.yml",
+    "notes": "Official compose. Image pinned to 32.6.9; port 8443 removed; healthcheck updated to localhost; DRAWIO_SERVER_URL moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T07:45:51Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 45,
+    "readySec": 3,
+    "peakMemMb": 1595,
+    "containersCount": 1,
+    "checksPassed": 11,
+    "checksTotal": 11,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "jgraph/drawio:32.6.9",
+        "digest": "sha256:77bf6d04657320efc972575327461b5e3acc04a123182faf907f13fc7d75200b"
+      }
+    ],
+    "recipeHash": "49e978900995aa36"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "slug": "gitea",
+  "name": "Gitea",
+  "version": "28.2.0",
+  "license": "MIT",
+  "categorySlug": "issue-tracking",
+  "categoryName": "Issue & Bug Tracking",
+  "replaces": [
+    "Assembla",
+    "Axosoft",
+    "Backlog",
+    "DevTrack",
+    "Jira",
+    "Linear",
+    "Shortcut",
+    "YouTrack"
+  ],
+  "replacesSlugs": [
+    "assembla",
+    "axosoft",
+    "backlog",
+    "devtrack",
+    "jira",
+    "linear",
+    "shortcut",
+    "youtrack"
+  ],
+  "githubUrl": "https://github.com/go-gitea/gitea",
+  "websiteUrl": "https://gitea.io",
+  "toolUrl": "https://open-source.store/tools/gitea",
+  "installGuideUrl": "https://open-source.store/tools/gitea#install",
+  "port": 3000,
+  "extraPorts": [
+    222
+  ],
+  "env": {
+    "GITEA_ROOT_URL": {
+      "description": "Public URL where Gitea is reached (e.g. https://git.example.com); set this to your server's public URL.",
+      "value": "http://localhost:3000"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the bundled PostgreSQL database.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Set GITEA_ROOT_URL in .env to your public URL (e.g. http://<your-server>:3000 or https://git.example.com).",
+    "Open http://<your-server>:3000 to complete the setup wizard; database settings are pre-filled from compose, and the first visitor creates the administrator account under Administrator Account Settings — claim it immediately after start. In the wizard set Server Domain to your server's host name or IP and SSH Server Port to 222 (host port of the SSH mapping) so clone URLs are correct; the admin account fields are required because registration is disabled.",
+    "Public registration is disabled by default to protect a public server; create additional users from Site Administration. Git over SSH listens on port 222."
+  ],
+  "source": {
+    "url": "https://docs.gitea.com/installation/install-with-docker",
+    "notes": "Official PostgreSQL compose. Images pinned (gitea 28.2.0, postgres 18), database password and root URL moved to .env, public registration disabled for public server safety, host timezone mounts dropped, healthchecks added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T00:41:54Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 41,
+    "readySec": 9,
+    "peakMemMb": 1483,
+    "containersCount": 2,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "docker.gitea.com/gitea:28.2.0",
+        "digest": "sha256:30777c91280d973fa02be48b1ade735bd6859e8f6f7af3b4444d519437852504"
+      },
+      {
+        "image": "docker.io/library/postgres:18",
+        "digest": "sha256:3a4264520e121176619f54ff867d12774bc81e95e7b84db58d63bccdb6144b81"
+      }
+    ],
+    "recipeHash": "8be2323e0d699a97"
+  }
+}

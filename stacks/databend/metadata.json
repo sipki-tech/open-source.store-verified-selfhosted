@@ -1,0 +1,71 @@
+{
+  "slug": "databend",
+  "name": "Databend",
+  "version": "1.2.881",
+  "license": "Apache-2.0",
+  "categorySlug": "managed-db",
+  "categoryName": "Managed Databases",
+  "replaces": [
+    "BigQuery",
+    "RedShift",
+    "Snowflake"
+  ],
+  "replacesSlugs": [
+    "bigquery",
+    "redshift",
+    "snowflake"
+  ],
+  "githubUrl": "https://github.com/datafuselabs/databend",
+  "websiteUrl": "https://databend.com",
+  "toolUrl": "https://open-source.store/tools/databend",
+  "installGuideUrl": "https://open-source.store/tools/databend#install",
+  "port": 8000,
+  "extraPorts": [],
+  "env": {
+    "QUERY_DEFAULT_PASSWORD": {
+      "description": "Password for the Databend default user.",
+      "generate": "password"
+    },
+    "QUERY_DEFAULT_USER": {
+      "description": "Default username for Databend database authentication.",
+      "value": "databend"
+    }
+  },
+  "firstRun": [
+    "Connect to the Databend HTTP API at http://<your-server>:8000 using HTTP Basic authentication with username 'databend' and the generated QUERY_DEFAULT_PASSWORD from .env.",
+    "Execute SQL queries by sending POST requests to http://<your-server>:8000/v1/query with JSON payload {\"sql\": \"SELECT 1;\"}, or connect with the BendSQL CLI tool.",
+    "For production use, place an authenticating reverse proxy with TLS in front of port 8000, create granular database users via SQL (CREATE USER), and configure cloud object storage (S3, GCS, Azure Blob, or MinIO) in your configuration."
+  ],
+  "source": {
+    "url": "https://github.com/datafuselabs/databend/blob/main/docker/README.md",
+    "notes": "Official all-in-one Databend Docker image. Image pinned to v1.2.881; user credentials configured via .env; local filesystem storage used; HTTP query handler port 8000 exposed."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T07:12:42Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 163,
+    "readySec": 6,
+    "peakMemMb": 1356,
+    "containersCount": 1,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "datafuselabs/databend:v1.2.881",
+        "digest": "sha256:847b20b0cfbadaa8dd87fc5c023db1d07042e9be6231dfc8303e75feefd94bf8"
+      }
+    ],
+    "recipeHash": "197a114b6c672ad2"
+  }
+}

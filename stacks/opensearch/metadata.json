@@ -1,0 +1,77 @@
+{
+  "slug": "opensearch",
+  "name": "OpenSearch",
+  "version": "3.9.0",
+  "license": "Apache-2.0",
+  "categorySlug": "search",
+  "categoryName": "Search Engines",
+  "replaces": [
+    "Algolia",
+    "Cludo",
+    "Constructor.io",
+    "Coveo",
+    "Elasticsearch Service",
+    "Sajari",
+    "Searchspring",
+    "Swiftype"
+  ],
+  "replacesSlugs": [
+    "algolia",
+    "cludo",
+    "constructor-io",
+    "coveo",
+    "elasticsearch-service",
+    "sajari",
+    "searchspring",
+    "swiftype"
+  ],
+  "githubUrl": "https://github.com/opensearch-project/OpenSearch",
+  "websiteUrl": "https://opensearch.org/",
+  "toolUrl": "https://open-source.store/tools/opensearch",
+  "installGuideUrl": "https://open-source.store/tools/opensearch#install",
+  "port": 9200,
+  "extraPorts": [],
+  "env": {
+    "OPENSEARCH_INITIAL_ADMIN_PASSWORD": {
+      "description": "Initial password seed for the OpenSearch admin user (appended with _Aa1! in compose to satisfy complexity rules).",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "OpenSearch starts with an empty cluster and listens on http://127.0.0.1:9200 (health check at /_plugins/_security/health). Port 9200 is bound to 127.0.0.1: access it from outside <your-server> via an SSH tunnel (ssh -L 9200:127.0.0.1:9200 user@<your-server>) or place an authenticating reverse proxy with TLS in front of it.",
+    "Authenticate API requests using HTTP Basic Auth with username 'admin' and the initial password from .env (OPENSEARCH_INITIAL_ADMIN_PASSWORD with '_Aa1!' appended). To change the admin password, send a PUT request to http://127.0.0.1:9200/_plugins/_security/api/account with {\"current_password\": \"<current>\", \"password\": \"<new>\"}.",
+    "Demo configuration leaves non-admin demo users active with publicly known default passwords. Using admin credentials, DELETE http://127.0.0.1:9200/_plugins/_security/api/internalusers/<name> for anomalyadmin, kibanaro, logstash, readall, and snapshotrestore (kibanaserver is reserved and cannot be changed via the API; only Dashboards uses it, so keep port 9200 behind an SSH tunnel or authenticating TLS proxy)."
+  ],
+  "source": {
+    "url": "https://raw.githubusercontent.com/opensearch-project/documentation-website/3.9/assets/examples/docker-compose.yml",
+    "notes": "Official Docker Compose setup adapted to single-node: dropped OpenSearch Dashboards and the second node. Pinned image to 3.9.0, bound port 9200 to 127.0.0.1 with generated admin password in .env. Setting plugins.security.ssl.http.enabled=false removes HTTP TLS, so Basic-auth credentials are sent in cleartext and must only travel over loopback, an SSH tunnel or a TLS-terminating proxy."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T06:06:33Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 94,
+    "readySec": 12,
+    "peakMemMb": 1623,
+    "containersCount": 1,
+    "checksPassed": 21,
+    "checksTotal": 21,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "opensearchproject/opensearch:3.9.0",
+        "digest": "sha256:3b55f6b6249cfdb92b52ee59adc8a266203ba9ef9f5d82544fad6f1af2f3609e"
+      }
+    ],
+    "recipeHash": "faac76aeb6fd14a5"
+  }
+}

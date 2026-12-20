@@ -1,0 +1,165 @@
+{
+  "slug": "activepieces",
+  "name": "Activepieces",
+  "version": "0.92.3-hotfix.1",
+  "license": "MIT",
+  "categorySlug": "workflow",
+  "categoryName": "Workflow Automation",
+  "replaces": [
+    "Boomi",
+    "Celigo",
+    "IFTTT",
+    "Make",
+    "MuleSoft Composer",
+    "Tray.io",
+    "Workato",
+    "Zapier"
+  ],
+  "replacesSlugs": [
+    "boomi",
+    "celigo",
+    "ifttt",
+    "make-com",
+    "mulesoft-composer",
+    "tray-io",
+    "workato",
+    "zapier"
+  ],
+  "githubUrl": "https://github.com/activepieces/activepieces",
+  "websiteUrl": "https://www.activepieces.com",
+  "toolUrl": "https://open-source.store/tools/activepieces",
+  "installGuideUrl": "https://open-source.store/tools/activepieces#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "AP_API_KEY": {
+      "description": "Random API key for the instance.",
+      "generate": "hex64"
+    },
+    "AP_ENCRYPTION_KEY": {
+      "description": "32-character hex key that encrypts stored connections.",
+      "generate": "hex32"
+    },
+    "AP_ENGINE_EXECUTABLE_PATH": {
+      "description": "Path of the flow engine inside the image; leave as is.",
+      "value": "dist/packages/engine/main.js"
+    },
+    "AP_ENVIRONMENT": {
+      "description": "Runtime environment; keep prod.",
+      "value": "prod"
+    },
+    "AP_EXECUTION_MODE": {
+      "description": "How flow code is isolated; UNSANDBOXED is the upstream default for Docker.",
+      "value": "UNSANDBOXED"
+    },
+    "AP_FLOW_TIMEOUT_SECONDS": {
+      "description": "Maximum run time of a single flow.",
+      "value": "600"
+    },
+    "AP_FRONTEND_URL": {
+      "description": "Public URL people use to open Activepieces; set it to your domain.",
+      "value": "http://localhost:8080"
+    },
+    "AP_JWT_SECRET": {
+      "description": "Random secret that signs login tokens.",
+      "generate": "hex64"
+    },
+    "AP_POSTGRES_DATABASE": {
+      "description": "Name of the bundled PostgreSQL database.",
+      "value": "activepieces"
+    },
+    "AP_POSTGRES_HOST": {
+      "description": "Host of the PostgreSQL service.",
+      "value": "postgres"
+    },
+    "AP_POSTGRES_PASSWORD": {
+      "description": "Password of the bundled PostgreSQL database.",
+      "generate": "hex32"
+    },
+    "AP_POSTGRES_PORT": {
+      "description": "Port of the PostgreSQL service.",
+      "value": "5432"
+    },
+    "AP_POSTGRES_USERNAME": {
+      "description": "PostgreSQL user.",
+      "value": "postgres"
+    },
+    "AP_REDIS_HOST": {
+      "description": "Host of the Redis service.",
+      "value": "redis"
+    },
+    "AP_REDIS_PORT": {
+      "description": "Port of the Redis service.",
+      "value": "6379"
+    },
+    "AP_TELEMETRY_ENABLED": {
+      "description": "Send anonymous usage telemetry to Activepieces; set false to opt out.",
+      "value": "true"
+    },
+    "AP_TEMPLATES_SOURCE_URL": {
+      "description": "Where the template gallery is loaded from.",
+      "value": "https://cloud.activepieces.com/api/v1/flow-templates"
+    },
+    "AP_TOOL_SEARCH_ENABLED": {
+      "description": "Semantic tool search for MCP; needs an OpenAI key when enabled.",
+      "value": "false"
+    },
+    "AP_TRIGGER_DEFAULT_POLL_INTERVAL": {
+      "description": "Minutes between polls for polling triggers.",
+      "value": "5"
+    },
+    "AP_WEBHOOK_TIMEOUT_SECONDS": {
+      "description": "How long a webhook-triggered flow may run before the request returns.",
+      "value": "30"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080 right after start to create the initial account; the first visitor claims the platform administrator account and automatically closes public registration.",
+    "Set AP_FRONTEND_URL in .env to your public URL (e.g. https://<your-server>), and put Activepieces behind an HTTPS reverse proxy so webhook endpoints, OAuth callbacks, and flow credentials travel encrypted.",
+    "Invite additional team members and manage automation flows from the platform admin dashboard."
+  ],
+  "source": {
+    "url": "https://github.com/activepieces/activepieces/blob/0.92.3-hotfix.1/docker-compose.yml",
+    "notes": "Official compose and .env.example (secrets generated like tools/deploy.sh); pinned to 0.92.3-hotfix.1; Postgres has a healthcheck; worker sets AP_FRONTEND_URL to the app service."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-10-23T20:19:01Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 294,
+    "readySec": 12,
+    "peakMemMb": 3226,
+    "containersCount": 8,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "pgvector/pgvector:0.8.0-pg14",
+        "digest": "sha256:c55d7e7deac05dde62139e0ded4fcf4f58363656cbc382dbea82fbed995aa767"
+      },
+      {
+        "image": "redis:7.0.7",
+        "digest": "sha256:bb474c35022ca2c5618f4c49ca759bd2c0eea1daf5d934c560bd30092b97b498"
+      },
+      {
+        "image": "ghcr.io/activepieces/activepieces:0.92.3-hotfix.1",
+        "digest": "sha256:3e40b318dd2779b580c280b9464c926ca4bd771c9faf02f86e07ab9a79a3a687"
+      },
+      {
+        "image": "ghcr.io/activepieces/activepieces:0.92.3-hotfix.1",
+        "digest": "sha256:3e40b318dd2779b580c280b9464c926ca4bd771c9faf02f86e07ab9a79a3a687"
+      }
+    ],
+    "recipeHash": "b57b5069775a8baa"
+  }
+}

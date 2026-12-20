@@ -1,0 +1,82 @@
+services:
+  mediawiki:
+    image: mediawiki:1.46.2
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      MEDIAWIKI_SITE_URL: ${MEDIAWIKI_SITE_URL}
+      MEDIAWIKI_SITE_NAME: ${MEDIAWIKI_SITE_NAME}
+      MEDIAWIKI_ADMIN_USER: ${MEDIAWIKI_ADMIN_USER}
+      MEDIAWIKI_ADMIN_PASSWORD: ${MEDIAWIKI_ADMIN_PASSWORD}
+      MEDIAWIKI_DB_PASSWORD: ${MEDIAWIKI_DB_PASSWORD}
+      MEDIAWIKI_SECRET_KEY: ${MEDIAWIKI_SECRET_KEY}
+    volumes:
+      - mediawiki-images:/var/www/html/images
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        if [ ! -f /var/www/html/LocalSettings.php ]; then
+          until php -r '$$m=@new mysqli("db","mediawiki","${MEDIAWIKI_DB_PASSWORD}","mediawiki"); if($$m->connect_errno===0){exit(0);} exit(1);'; do
+            sleep 1
+          done
+
+          php maintenance/run.php install \
+            --dbtype=mysql \
+            --dbserver=db \
+            --dbname=mediawiki \
+            --dbuser=mediawiki \
+            --dbpass="${MEDIAWIKI_DB_PASSWORD}" \
+            --server="${MEDIAWIKI_SITE_URL}" \
+            --scriptpath="" \
+            --confpath=/var/www/html \
+            --lang=en \
+            --pass="${MEDIAWIKI_ADMIN_PASSWORD}" \
+            "${MEDIAWIKI_SITE_NAME}" \
+            "${MEDIAWIKI_ADMIN_USER}"
+
+          if [ -f /var/www/html/LocalSettings.php ]; then
+            {
+              echo ''
+              echo '# Security and public host settings'
+              echo '$$wgSecretKey = "${MEDIAWIKI_SECRET_KEY}";'
+              echo '$$wgGroupPermissions["*"]["edit"] = false;'
+              echo '$$wgGroupPermissions["*"]["createaccount"] = false;'
+              echo '$$wgServer = getenv("MEDIAWIKI_SITE_URL") ?: "${MEDIAWIKI_SITE_URL}";'
+            } >> /var/www/html/LocalSettings.php
+            chown www-data:www-data /var/www/html/LocalSettings.php
+          fi
+        fi
+
+        exec apache2-foreground
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f -s http://localhost/api.php || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+      start_period: 20s
+
+  db:
+    image: mariadb:11.4.13
+    restart: always
+    environment:
+      MARIADB_DATABASE: mediawiki
+      MARIADB_USER: mediawiki
+      MARIADB_PASSWORD: ${MEDIAWIKI_DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  mediawiki-images:
+  db-data:

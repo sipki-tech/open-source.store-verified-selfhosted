@@ -1,0 +1,171 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.5
+    environment:
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse/
+      - clickhouse-logs:/var/log/clickhouse-server/
+    configs:
+      - source: clickhouse_profiles_config
+        target: /etc/clickhouse-server/users.d/lmnr.xml
+      - source: clickhouse_server_config
+        target: /etc/clickhouse-server/config.d/lmnr.xml
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 -O - http://127.0.0.1:8123/ping || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  quickwit:
+    image: quickwit/quickwit:v0.9.1
+    environment:
+      QW_DATA_DIR: /quickwit/qwdata
+    command: ["run"]
+    volumes:
+      - quickwit-data:/quickwit/qwdata
+    restart: always
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/7280 && printf 'GET /health/livez HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  frontend:
+    image: ghcr.io/lmnr-ai/frontend:v0.3.3
+    ports:
+      - "127.0.0.1:5667:5667"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      quickwit:
+        condition: service_healthy
+      app-server:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      PORT: 5667
+      BACKEND_URL: http://app-server:8000
+      BACKEND_RT_URL: http://app-server:8002
+      SHARED_SECRET_TOKEN: ${SHARED_SECRET_TOKEN}
+      NEXTAUTH_URL: ${NEXTAUTH_URL}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      NEXT_PUBLIC_URL: ${NEXT_PUBLIC_URL}
+      ENVIRONMENT: LITE
+      LAMINAR_TELEMETRY_DISABLED: "true"
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      CLICKHOUSE_RO_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_RO_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      AEAD_SECRET_KEY: ${AEAD_SECRET_KEY}
+      QUICKWIT_SEARCH_URL: http://quickwit:7280
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:5667/sign-in | grep -q 'Laminar' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  app-server:
+    image: ghcr.io/lmnr-ai/app-server:v0.3.3
+    ports:
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      quickwit:
+        condition: service_healthy
+    environment:
+      PORT: 8000
+      GRPC_PORT: 8001
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      SHARED_SECRET_TOKEN: ${SHARED_SECRET_TOKEN}
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      CLICKHOUSE_RO_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_RO_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      ENVIRONMENT: LITE
+      AEAD_SECRET_KEY: ${AEAD_SECRET_KEY}
+      QUICKWIT_SEARCH_URL: http://quickwit:7280
+      QUICKWIT_INGEST_URL: http://quickwit:7281
+      QUICKWIT_SPANS_INDEX_ID: spans_v2
+    restart: always
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8000 && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+configs:
+  clickhouse_profiles_config:
+    content: |
+      <?xml version="1.0"?>
+      <clickhouse>
+          <profiles>
+              <default>
+                  <date_time_input_format replace="replace">best_effort</date_time_input_format>
+              </default>
+          </profiles>
+      </clickhouse>
+  clickhouse_server_config:
+    content: |
+      <?xml version="1.0"?>
+      <clickhouse>
+          <trace_log remove="1"/>
+          <text_log remove="1"/>
+          <part_log remove="1"/>
+          <metric_log remove="1"/>
+          <asynchronous_metric_log remove="1"/>
+          <background_schedule_pool_log remove="1"/>
+          <query_metric_log remove="1"/>
+          <query_thread_log remove="1"/>
+          <query_views_log remove="1"/>
+          <session_log remove="1"/>
+          <crash_log remove="1"/>
+          <opentelemetry_span_log remove="1"/>
+          <zookeeper_log remove="1"/>
+          <blob_storage_log remove="1"/>
+          <processors_profile_log remove="1"/>
+          <asynchronous_insert_log remove="1"/>
+          <query_log>
+              <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
+          </query_log>
+          <error_log>
+              <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
+          </error_log>
+      </clickhouse>
+
+volumes:
+  postgres-data:
+  clickhouse-data:
+  clickhouse-logs:
+  quickwit-data:

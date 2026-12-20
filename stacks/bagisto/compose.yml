@@ -1,0 +1,22 @@
+services:
+  bagisto:
+    image: webkul/bagisto:2.5.0
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      APP_URL: ${APP_URL}
+      APP_KEY: base64:${APP_KEY}
+    volumes:
+      - bagisto-mysql:/var/lib/mysql
+      - bagisto-storage:/var/www/bagisto/storage
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  bagisto-mysql:
+  bagisto-storage:

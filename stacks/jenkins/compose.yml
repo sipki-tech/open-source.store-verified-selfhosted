@@ -1,0 +1,19 @@
+services:
+  jenkins:
+    image: jenkins/jenkins:2.580.1-lts-jdk21
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      JAVA_OPTS: "-XX:MaxRAMPercentage=50.0"
+    volumes:
+      - jenkins-data:/var/jenkins_home
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f -s http://localhost:8080/login || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  jenkins-data:

@@ -1,0 +1,60 @@
+{
+  "slug": "homer",
+  "name": "Homer",
+  "version": "26.08.3",
+  "license": "Apache-2.0",
+  "categorySlug": "dashboards",
+  "categoryName": "Dashboards & Startpages",
+  "replaces": [
+    "Protopage",
+    "start.me"
+  ],
+  "replacesSlugs": [
+    "protopage",
+    "start-me"
+  ],
+  "githubUrl": "https://github.com/bastienwirtz/homer",
+  "websiteUrl": "https://github.com/bastienwirtz/homer",
+  "toolUrl": "https://open-source.store/tools/homer",
+  "installGuideUrl": "https://open-source.store/tools/homer#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {},
+  "firstRun": [
+    "Open http://<your-server>:8080 in your browser to view the Homer dashboard with sample service bookmarks and search.",
+    "Customize the dashboard by editing config.yml inside the assets volume or by bind mounting a directory containing your own assets/config.yml.",
+    "If deploying on a public server, place Homer behind an authenticating reverse proxy (such as Authelia, Authentik, or HTTP basic auth) to keep private service links confidential."
+  ],
+  "source": {
+    "url": "https://github.com/bastienwirtz/homer/blob/main/README.md#using-docker",
+    "notes": "Official compose. Image pinned to v26.08.3; assets directory mounted as a named volume."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T03:37:06Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 15,
+    "readySec": 0,
+    "peakMemMb": 1233,
+    "containersCount": 1,
+    "checksPassed": 12,
+    "checksTotal": 12,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "b4bz/homer:v26.08.3",
+        "digest": "sha256:febc8967c9f7648ec37633ef3ae1ec90dbe8b7c46fecab80299f08f05be7ecb6"
+      }
+    ],
+    "recipeHash": "c447b997c61b381c"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "slug": "blocky",
+  "name": "Blocky",
+  "version": "0.35.0",
+  "license": "Apache-2.0",
+  "categorySlug": "dns-adblock",
+  "categoryName": "DNS & Ad-blocking",
+  "replaces": [
+    "AdGuard DNS",
+    "CleanBrowsing",
+    "Control D",
+    "DNSFilter",
+    "NextDNS",
+    "Quad9"
+  ],
+  "replacesSlugs": [
+    "adguard-dns",
+    "cleanbrowsing",
+    "control-d",
+    "dns-filter",
+    "nextdns",
+    "quad9"
+  ],
+  "githubUrl": "https://github.com/0xERR0R/blocky",
+  "websiteUrl": "https://0xerr.github.io/blocky/",
+  "toolUrl": "https://open-source.store/tools/blocky",
+  "installGuideUrl": "https://open-source.store/tools/blocky#install",
+  "port": 4000,
+  "extraPorts": [
+    53
+  ],
+  "env": {
+    "TZ": {
+      "description": "Timezone for Blocky log timestamps and statistics.",
+      "value": "UTC"
+    }
+  },
+  "firstRun": [
+    "Blocky has no built-in HTTP authentication. Port 4000 is bound to 127.0.0.1: access the web documentation and REST API locally, via an SSH tunnel (ssh -NL 4000:127.0.0.1:4000 user@<your-server>), or place an authenticating TLS reverse proxy in front of it.",
+    "Point your router or local devices to <your-server>'s IP address as their primary DNS server (port 53). Port 53 (UDP) is published: firewall port 53 to trusted client networks or configure client IP blocking in config.yml to prevent open DNS resolver abuse and amplification attacks.",
+    "If docker compose up fails to bind port 53 due to systemd-resolved (127.0.0.53:53) on Linux VPS hosts, set DNSStubListener=no in /etc/systemd/resolved.conf and restart systemd-resolved before starting the container."
+  ],
+  "source": {
+    "url": "https://github.com/0xERR0R/blocky/blob/main/docs/installation.md",
+    "notes": "Official Docker setup from Blocky documentation. Image pinned to v0.35.0; HTTP API port 4000 bound to 127.0.0.1 because Blocky has no built-in HTTP authentication; DNS port 53 (UDP) published; configuration provided via compose configs and cache persisted in a named volume."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T22:25:12Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 165,
+    "readySec": 2,
+    "peakMemMb": 249,
+    "containersCount": 1,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/0xerr0r/blocky:v0.35.0",
+        "digest": "sha256:4f165b63db0d76c96ecc47c7a8f57caeedc003a912bdce29abb0e283ce02e16b"
+      }
+    ],
+    "recipeHash": "c13453a2e598ee90"
+  }
+}

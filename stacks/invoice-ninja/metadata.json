@@ -1,0 +1,95 @@
+{
+  "slug": "invoice-ninja",
+  "name": "Invoice Ninja",
+  "version": "5.13.53",
+  "license": "Elastic-2.0",
+  "categorySlug": "payments",
+  "categoryName": "Payments & Billing",
+  "replaces": [
+    "PayPal"
+  ],
+  "replacesSlugs": [
+    "paypal"
+  ],
+  "githubUrl": "https://github.com/invoiceninja/invoiceninja",
+  "websiteUrl": "https://www.invoiceninja.com",
+  "toolUrl": "https://open-source.store/tools/invoice-ninja",
+  "installGuideUrl": "https://open-source.store/tools/invoice-ninja#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "APP_KEY": {
+      "description": "32-byte base64 encryption key for application data and sessions.",
+      "generate": "base64-32"
+    },
+    "APP_URL": {
+      "description": "Public URL where Invoice Ninja is accessible; set to your public URL (e.g. https://invoicing.example.com).",
+      "value": "http://localhost:8080"
+    },
+    "DB_PASSWORD": {
+      "description": "Database password for the Invoice Ninja MariaDB user.",
+      "generate": "password"
+    },
+    "DB_ROOT_PASSWORD": {
+      "description": "Root password for the bundled MariaDB database.",
+      "generate": "password"
+    },
+    "IN_PASSWORD": {
+      "description": "Initial password for the administrator account.",
+      "generate": "password"
+    },
+    "IN_USER_EMAIL": {
+      "description": "Email address of the initial administrator account.",
+      "value": "admin@example.com"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080 and sign in with the initial admin credentials configured in your environment (default email admin@example.com and the generated IN_PASSWORD).",
+    "Change your administrator password immediately under Settings → User Details.",
+    "Set APP_URL in .env to your public domain (e.g. https://invoicing.example.com) and configure a reverse proxy with TLS termination in front of Invoice Ninja."
+  ],
+  "source": {
+    "url": "https://github.com/invoiceninja/dockerfiles/tree/debian",
+    "notes": "Official Debian-based compose stack with bundled Chromium for PDF generation. Pinned to 5.13.53, MariaDB 10.11.11, Redis 7.4-alpine, and Nginx 1.27-alpine; passwords and keys moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T05:41:58Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 175,
+    "readySec": 17,
+    "peakMemMb": 1909,
+    "containersCount": 4,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "invoiceninja/invoiceninja-debian:5.13.53",
+        "digest": "sha256:217a0f2d45403b9562f90af51762cdd22bc6d9728c9a8751571ff6bfefc51f64"
+      },
+      {
+        "image": "mariadb:10.11.11",
+        "digest": "sha256:96be0d3dfbeb07bc420e5fb8a6dc05c492676f1f89980a497a55e6fbbba3f1c4"
+      },
+      {
+        "image": "redis:7.4-alpine",
+        "digest": "sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f"
+      },
+      {
+        "image": "nginx:1.27-alpine",
+        "digest": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      }
+    ],
+    "recipeHash": "489d4f752a62343c"
+  }
+}

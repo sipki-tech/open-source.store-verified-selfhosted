@@ -1,0 +1,93 @@
+{
+  "slug": "lemmy",
+  "name": "Lemmy",
+  "version": "0.19.21",
+  "license": "AGPL-3.0",
+  "categorySlug": "forums-cms",
+  "categoryName": "Forums & Communities",
+  "replaces": [
+    "Discourse Cloud",
+    "Reddit Communities"
+  ],
+  "replacesSlugs": [
+    "discourse-hosted",
+    "reddit-community"
+  ],
+  "githubUrl": "https://github.com/LemmyNet/lemmy",
+  "websiteUrl": "https://join-lemmy.org",
+  "toolUrl": "https://open-source.store/tools/lemmy",
+  "installGuideUrl": "https://open-source.store/tools/lemmy#install",
+  "port": 1236,
+  "extraPorts": [],
+  "env": {
+    "LEMMY_ADMIN_PASSWORD": {
+      "description": "Initial password for the default admin account.",
+      "generate": "password"
+    },
+    "LEMMY_EXTERNAL_URL": {
+      "description": "Public URL where Lemmy is accessed (e.g. http://<your-server>:1236 or https://lemmy.example.com); used for client connections, redirects, and federation.",
+      "value": "http://localhost:1236"
+    },
+    "PICTRS_API_KEY": {
+      "description": "API key for pict-rs media storage service.",
+      "generate": "password"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password for the PostgreSQL database user.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Set LEMMY_EXTERNAL_URL in .env to your public URL (e.g. http://<your-server>:1236 or https://lemmy.example.com) before starting.",
+    "Open that URL and sign in as admin using the generated LEMMY_ADMIN_PASSWORD.",
+    "Change your admin password and add an admin email under Settings, then configure registration mode and federation preferences under Admin Settings."
+  ],
+  "source": {
+    "url": "https://github.com/LemmyNet/lemmy/blob/main/docker/docker-compose.yml",
+    "notes": "Official Lemmy docker-compose stack with backend, frontend, pictrs, postgres, and nginx reverse proxy. Database, admin, and pictrs credentials and public URL moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T21:08:27Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 66,
+    "readySec": 18,
+    "peakMemMb": 1330,
+    "containersCount": 5,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      },
+      {
+        "image": "nginx:1-alpine",
+        "digest": "sha256:785835ea65db4bba6f021acc0f3be91b0fef76a53fe41f8588c6698d2aed0606"
+      },
+      {
+        "image": "dessalines/lemmy:0.19.21",
+        "digest": "sha256:839d72704b10d574a21dacab046d9369e241366e4092b950d801e821f779de29"
+      },
+      {
+        "image": "dessalines/lemmy-ui:0.19.21",
+        "digest": "sha256:d78d073a888c780f83e10850867841eca03261c8c459b65465fa337b4071768d"
+      },
+      {
+        "image": "asonix/pictrs:0.5.24",
+        "digest": "sha256:7c1cada5566fe729c2bd3c2e2c246d3ac031d95268edeed6670a70861d905e83"
+      }
+    ],
+    "recipeHash": "60b59044a5b30e5b"
+  }
+}

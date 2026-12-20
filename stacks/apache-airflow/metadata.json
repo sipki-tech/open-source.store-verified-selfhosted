@@ -1,0 +1,121 @@
+{
+  "slug": "apache-airflow",
+  "name": "Apache Airflow",
+  "version": "3.3.2",
+  "license": "Apache-2.0",
+  "categorySlug": "orchestration",
+  "categoryName": "Data Orchestration",
+  "replaces": [
+    "Activeeon",
+    "Astronomer Cloud",
+    "AWS Step Functions",
+    "Control-M",
+    "Dagster Cloud",
+    "Prefect Cloud",
+    "Rundeck Enterprise",
+    "Stonebranch Universal Controller"
+  ],
+  "replacesSlugs": [
+    "activeeon",
+    "astronomer-cloud",
+    "aws-step-functions",
+    "control-m",
+    "dagster-cloud",
+    "prefect-cloud",
+    "rundeck-enterprise",
+    "stonebranch"
+  ],
+  "githubUrl": "https://github.com/apache/airflow",
+  "websiteUrl": "https://airflow.apache.org",
+  "toolUrl": "https://open-source.store/tools/apache-airflow",
+  "installGuideUrl": "https://open-source.store/tools/apache-airflow#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Initial password for the default administrator account (airflow).",
+      "generate": "password"
+    },
+    "AIRFLOW_BASE_URL": {
+      "description": "Public URL where Airflow is reached; change to your domain or reverse proxy address.",
+      "value": "http://localhost:8080"
+    },
+    "FERNET_KEY": {
+      "description": "32-byte url-safe base64 key used to encrypt connection passwords and sensitive metadata.",
+      "generate": "base64-32"
+    },
+    "JWT_SECRET": {
+      "description": "Secret key for signing Airflow API JWT authentication tokens.",
+      "generate": "hex32"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password for the PostgreSQL database user.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080 in your browser and sign in with username airflow and the generated ADMIN_PASSWORD.",
+    "Change the admin password right away in the UI, and if accessing through a reverse proxy or public domain, set AIRFLOW_BASE_URL in .env to that public URL.",
+    "Place your workflow DAG Python files in the ./dags directory next to compose.yml."
+  ],
+  "source": {
+    "url": "https://airflow.apache.org/docs/apache-airflow/3.3.2/docker-compose.yaml",
+    "notes": "Official compose pinned to 3.3.2; database passwords, Fernet key, admin password, JWT secret, and base URL moved to .env; ./dags bind mount used for workflow definitions; named volumes used for container logs, config, plugins, and database."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-10-23T20:03:23Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 404,
+    "readySec": 45,
+    "peakMemMb": 2855,
+    "containersCount": 8,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36"
+      },
+      {
+        "image": "apache/airflow:3.3.2",
+        "digest": "sha256:e9982ad3f49a60418622e1baf80c34b0daf3fa5091a336cb5ee61f0cdd189371"
+      },
+      {
+        "image": "apache/airflow:3.3.2",
+        "digest": "sha256:e9982ad3f49a60418622e1baf80c34b0daf3fa5091a336cb5ee61f0cdd189371"
+      },
+      {
+        "image": "redis:7.2-alpine",
+        "digest": "sha256:f8548b29a1f1cb358b5fcfec1e0126beab57ad15776c1e87623f865579f16c5a"
+      },
+      {
+        "image": "apache/airflow:3.3.2",
+        "digest": "sha256:e9982ad3f49a60418622e1baf80c34b0daf3fa5091a336cb5ee61f0cdd189371"
+      },
+      {
+        "image": "apache/airflow:3.3.2",
+        "digest": "sha256:e9982ad3f49a60418622e1baf80c34b0daf3fa5091a336cb5ee61f0cdd189371"
+      },
+      {
+        "image": "apache/airflow:3.3.2",
+        "digest": "sha256:e9982ad3f49a60418622e1baf80c34b0daf3fa5091a336cb5ee61f0cdd189371"
+      },
+      {
+        "image": "apache/airflow:3.3.2",
+        "digest": "sha256:e9982ad3f49a60418622e1baf80c34b0daf3fa5091a336cb5ee61f0cdd189371"
+      }
+    ],
+    "recipeHash": "8c004d4ee5a2437a"
+  }
+}

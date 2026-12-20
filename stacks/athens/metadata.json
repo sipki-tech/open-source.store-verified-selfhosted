@@ -1,0 +1,80 @@
+{
+  "slug": "athens",
+  "name": "Athens Research",
+  "version": "2.0.0",
+  "license": "MIT",
+  "categorySlug": "pkm",
+  "categoryName": "Personal Knowledge Management (PKM)",
+  "replaces": [
+    "Dynalist",
+    "Reflect",
+    "RemNote",
+    "Roam Research",
+    "Tana",
+    "WorkFlowy"
+  ],
+  "replacesSlugs": [
+    "dynalist",
+    "reflect-notes",
+    "remnote",
+    "roam-research",
+    "tana",
+    "workflowy"
+  ],
+  "githubUrl": "https://github.com/athensresearch/athens",
+  "websiteUrl": "https://github.com/athensresearch/athens",
+  "toolUrl": "https://open-source.store/tools/athens",
+  "installGuideUrl": "https://open-source.store/tools/athens#install",
+  "port": 80,
+  "extraPorts": [],
+  "env": {
+    "ATHENS_PASSWORD": {
+      "description": "Server password required by Athens clients to join and sync the collaborative graph.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server> in your browser or connect using the Athens desktop app via DB Picker → Join.",
+    "Enter http://<your-server> as the remote address and use the generated ATHENS_PASSWORD to join the collaborative graph."
+  ],
+  "source": {
+    "url": "https://github.com/athensresearch/athens/blob/v2.0.0/docker-compose.yml",
+    "notes": "Official docker-compose from v2.0.0 release. Pinned images to v2.0.0, moved server password to ATHENS_PASSWORD env variable, kept database and backend internal behind nginx reverse proxy on port 80, and used named volumes."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T23:35:25Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 124,
+    "readySec": 12,
+    "peakMemMb": 2901,
+    "containersCount": 3,
+    "checksPassed": 12,
+    "checksTotal": 12,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/athensresearch/athens:v2.0.0",
+        "digest": "sha256:3f287459871210a60ffade81d5aad277005dc49b4b2b6c9cd823583161c23d18"
+      },
+      {
+        "image": "ghcr.io/athensresearch/nginx:v2.0.0",
+        "digest": "sha256:04b6ba2bc355e816f13c6038c846c04d387d50bc866d29621a82407a880fcae2"
+      },
+      {
+        "image": "fluree/ledger:1.0.0-beta17",
+        "digest": "sha256:c7073720fd4be432d8e3ffbc59417a92b2d69464eed41ce24b2e54dc06502ed1"
+      }
+    ],
+    "recipeHash": "14d6a9149efee765"
+  }
+}

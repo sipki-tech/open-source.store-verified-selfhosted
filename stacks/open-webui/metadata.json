@@ -1,0 +1,81 @@
+{
+  "slug": "open-webui",
+  "name": "Open WebUI",
+  "version": "0.12.5",
+  "license": "Open WebUI License",
+  "categorySlug": "local-llm",
+  "categoryName": "Local & Cloud LLM Interfaces",
+  "replaces": [
+    "Character.ai",
+    "ChatGPT",
+    "Claude",
+    "Perplexity AI",
+    "Phind",
+    "Poe"
+  ],
+  "replacesSlugs": [
+    "character-ai",
+    "chatgpt",
+    "claude-ai",
+    "perplexity-ai",
+    "phind",
+    "poe"
+  ],
+  "githubUrl": "https://github.com/open-webui/open-webui",
+  "websiteUrl": "https://openwebui.com/",
+  "toolUrl": "https://open-source.store/tools/open-webui",
+  "installGuideUrl": "https://open-source.store/tools/open-webui#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Password used by smoke tests to register the initial administrator account.",
+      "generate": "password"
+    },
+    "WEBUI_SECRET_KEY": {
+      "description": "Random string that signs login tokens.",
+      "generate": "hex64"
+    },
+    "WEBUI_URL": {
+      "description": "Public URL where users reach Open WebUI. Set to your domain or public IP in production.",
+      "value": "http://localhost:3000"
+    }
+  },
+  "firstRun": [
+    "Set WEBUI_URL in .env to your public URL (e.g. http://<your-server>:3000) before starting.",
+    "Open http://<your-server>:3000 right after start and register; the first registered user automatically claims the administrator account.",
+    "Public signup remains open by default; close it or require admin approval under Admin Panel → Settings → General → New User Signup, then connect your model server under Admin Panel → Settings → Connections."
+  ],
+  "source": {
+    "url": "https://github.com/open-webui/open-webui/blob/main/docker-compose.yaml",
+    "notes": "Official compose without the bundled Ollama service (no GPU or models needed to start). Image pinned to 0.12.5, Ollama API off until you connect a model server, session secret and public URL moved to .env, healthcheck given a start period because the first start downloads the embedding model."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T21:45:03Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 236,
+    "readySec": 292,
+    "peakMemMb": 2030,
+    "containersCount": 1,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/open-webui/open-webui:0.12.5",
+        "digest": "sha256:03443b8de6b617da9d900edd09b4bf1cb0ddbfdcba6afb42c548336a0b821ded"
+      }
+    ],
+    "recipeHash": "60c42c5a4a4ba90b"
+  }
+}

@@ -1,0 +1,58 @@
+services:
+  teable:
+    image: ghcr.io/teableio/teable-community:release.2026-10-26T07-49-03Z.1718
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      - teable-data:/app/.assets:rw
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN}
+      SECRET_KEY: ${SECRET_KEY}
+      PRISMA_DATABASE_URL: postgresql://teable:${POSTGRES_PASSWORD}@teable-db:5432/teable
+      BACKEND_CACHE_PROVIDER: redis
+      BACKEND_CACHE_REDIS_URI: redis://default:${REDIS_PASSWORD}@teable-cache:6379/0
+      NEXT_ENV_IMAGES_ALL_REMOTE: "true"
+    depends_on:
+      teable-db:
+        condition: service_healthy
+      teable-cache:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  teable-db:
+    image: postgres:16-alpine
+    restart: always
+    volumes:
+      - teable-db:/var/lib/postgresql/data:rw
+    environment:
+      POSTGRES_DB: teable
+      POSTGRES_USER: teable
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teable -d teable"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  teable-cache:
+    image: redis:7-alpine
+    restart: always
+    volumes:
+      - teable-cache:/data:rw
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD}
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  teable-db:
+  teable-data:
+  teable-cache:

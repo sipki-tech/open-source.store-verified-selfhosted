@@ -1,0 +1,93 @@
+{
+  "slug": "leantime",
+  "name": "Leantime",
+  "version": "3.13.2",
+  "license": "AGPL-3.0",
+  "categorySlug": "pm-suite",
+  "categoryName": "Project Management Suites",
+  "replaces": [
+    "Asana",
+    "Basecamp",
+    "Monday.com",
+    "Teamwork",
+    "Wrike",
+    "Zoho Projects"
+  ],
+  "replacesSlugs": [
+    "asana",
+    "basecamp",
+    "monday",
+    "teamwork-pm",
+    "wrike",
+    "zoho-projects"
+  ],
+  "githubUrl": "https://github.com/Leantime/leantime",
+  "websiteUrl": "https://leantime.co",
+  "toolUrl": "https://open-source.store/tools/leantime",
+  "installGuideUrl": "https://open-source.store/tools/leantime#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Administrator password used by verification smoke tests to secure the initial account.",
+      "generate": "password"
+    },
+    "LEAN_APP_URL": {
+      "description": "Public URL where Leantime is hosted. Operators must set their public domain for production use.",
+      "value": "http://localhost:8080"
+    },
+    "LEAN_DB_PASSWORD": {
+      "description": "Password for the Leantime application MySQL database user.",
+      "generate": "password"
+    },
+    "LEAN_SESSION_PASSWORD": {
+      "description": "Secret key used to salt sessions.",
+      "generate": "password"
+    },
+    "MYSQL_ROOT_PASSWORD": {
+      "description": "Root administrative password for the MySQL database server.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080 in your browser to start the setup wizard and claim the initial administrator account.",
+    "Enter your admin email, name, and company, then complete the onboarding flow to set your admin password immediately.",
+    "Configure LEAN_APP_URL in your environment with your public domain (e.g. https://pm.example.com) to ensure password reset and invitation emails contain valid links."
+  ],
+  "source": {
+    "url": "https://github.com/Leantime/leantime/blob/master/.docker/docker-compose.yml",
+    "notes": "Official Docker Compose configuration. Pinned Leantime to 3.13.2 and MySQL to 8.4.3, moved database credentials, session secret, and app URL to .env, and configured healthchecks."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T18:30:15Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 99,
+    "readySec": 9,
+    "peakMemMb": 2026,
+    "containersCount": 2,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "leantime/leantime:3.13.2",
+        "digest": "sha256:57ceab3bf418e3314195037bd3733e521b6481e6407f7af0256093c3a340b99f"
+      },
+      {
+        "image": "mysql:8.4.3",
+        "digest": "sha256:106d5197fd8e4892980469ad42eb20f7a336bd81509aae4ee175d852f5cc4565"
+      }
+    ],
+    "recipeHash": "2ff5f14e4bda99d9"
+  }
+}

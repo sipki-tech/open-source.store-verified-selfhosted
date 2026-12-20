@@ -1,0 +1,64 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: kratos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: kratos
+    volumes:
+      - kratos-postgres-data:/var/lib/postgresql/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kratos -d kratos"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  kratos-migrate:
+    image: oryd/kratos:v26.2.0
+    environment:
+      DSN: postgres://kratos:${POSTGRES_PASSWORD}@db:5432/kratos?sslmode=disable&max_conns=20&max_idle_conns=4
+    command: migrate sql -e --yes
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  kratos:
+    image: oryd/kratos:v26.2.0
+    ports:
+      - "4433:4433"
+      - "127.0.0.1:4434:4434"
+    restart: always
+    environment:
+      DSN: postgres://kratos:${POSTGRES_PASSWORD}@db:5432/kratos?sslmode=disable&max_conns=20&max_idle_conns=4
+      SERVE_PUBLIC_BASE_URL: ${PUBLIC_URL}/
+      SERVE_ADMIN_BASE_URL: http://kratos:4434/
+      SECRETS_COOKIE_0: ${COOKIE_SECRET}
+      SECRETS_CIPHER_0: ${CIPHER_SECRET}
+      CIPHERS_ALGORITHM: xchacha20-poly1305
+      IDENTITY_DEFAULT_SCHEMA_ID: default
+      IDENTITY_SCHEMAS_0_ID: default
+      IDENTITY_SCHEMAS_0_URL: base64://eyIkaWQiOiAiaHR0cHM6Ly9zY2hlbWFzLm9yeS5zaC9wcmVzZXRzL2tyYXRvcy9xdWlja3N0YXJ0L2VtYWlsLXBhc3N3b3JkL2lkZW50aXR5LnNjaGVtYS5qc29uIiwgIiRzY2hlbWEiOiAiaHR0cDovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC0wNy9zY2hlbWEjIiwgInRpdGxlIjogIlVzZXIiLCAidHlwZSI6ICJvYmplY3QiLCAicHJvcGVydGllcyI6IHsidHJhaXRzIjogeyJ0eXBlIjogIm9iamVjdCIsICJwcm9wZXJ0aWVzIjogeyJlbWFpbCI6IHsidHlwZSI6ICJzdHJpbmciLCAiZm9ybWF0IjogImVtYWlsIiwgInRpdGxlIjogIkVtYWlsIiwgIm9yeS5zaC9rcmF0b3MiOiB7ImNyZWRlbnRpYWxzIjogeyJwYXNzd29yZCI6IHsiaWRlbnRpZmllciI6IHRydWV9fX19fSwgInJlcXVpcmVkIjogWyJlbWFpbCJdLCAiYWRkaXRpb25hbFByb3BlcnRpZXMiOiBmYWxzZX19fQ==
+      SELFSERVICE_DEFAULT_BROWSER_RETURN_URL: ${PUBLIC_URL}/welcome
+      SELFSERVICE_ALLOWED_RETURN_URLS_0: ${PUBLIC_URL}
+      SELFSERVICE_METHODS_PASSWORD_ENABLED: "true"
+      SELFSERVICE_FLOWS_REGISTRATION_AFTER_PASSWORD_HOOKS_0_HOOK: session
+      SELFSERVICE_FLOWS_ERROR_UI_URL: ${PUBLIC_URL}/error
+      SELFSERVICE_FLOWS_SETTINGS_UI_URL: ${PUBLIC_URL}/settings
+      SELFSERVICE_FLOWS_LOGIN_UI_URL: ${PUBLIC_URL}/login
+      SELFSERVICE_FLOWS_REGISTRATION_UI_URL: ${PUBLIC_URL}/registration
+    command: serve
+    depends_on:
+      kratos-migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "kratos", "remote", "status", "--endpoint", "http://127.0.0.1:4434/"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  kratos-postgres-data:

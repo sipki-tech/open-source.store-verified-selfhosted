@@ -1,0 +1,95 @@
+{
+  "slug": "wallabag",
+  "name": "Wallabag",
+  "version": "2.6.15",
+  "license": "MIT",
+  "categorySlug": "bookmarks",
+  "categoryName": "Bookmarks & Read-it-Later",
+  "replaces": [
+    "Diigo",
+    "Instapaper",
+    "Pinboard",
+    "Pocket",
+    "Raindrop.io",
+    "Readwise",
+    "Readwise Reader"
+  ],
+  "replacesSlugs": [
+    "diigo",
+    "instapaper",
+    "pinboard",
+    "pocket",
+    "raindrop",
+    "readwise",
+    "readwise-reader"
+  ],
+  "githubUrl": "https://github.com/wallabag/wallabag",
+  "websiteUrl": "https://wallabag.org",
+  "toolUrl": "https://open-source.store/tools/wallabag",
+  "installGuideUrl": "https://open-source.store/tools/wallabag#install",
+  "port": 80,
+  "extraPorts": [],
+  "env": {
+    "MYSQL_ROOT_PASSWORD": {
+      "description": "Root password for the bundled MariaDB database.",
+      "generate": "password"
+    },
+    "SYMFONY__ENV__DATABASE_PASSWORD": {
+      "description": "Password for the Wallabag database user.",
+      "generate": "password"
+    },
+    "SYMFONY__ENV__DOMAIN_NAME": {
+      "description": "Public URL where Wallabag is reached; change to your domain in production.",
+      "value": "http://localhost"
+    },
+    "SYMFONY__ENV__SECRET": {
+      "description": "Random secret key used by Symfony to generate security tokens.",
+      "generate": "hex32"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server> and sign in with default credentials: username wallabag and password wallabag.",
+    "Change the default administrator password immediately under Config → Account.",
+    "Configure SYMFONY__ENV__DOMAIN_NAME in .env with your public domain before connecting browser extensions or mobile apps."
+  ],
+  "source": {
+    "url": "https://github.com/wallabag/docker/blob/master/README.md",
+    "notes": "Official compose from wallabag/docker README. Images pinned to concrete versions (wallabag 2.6.15, MariaDB 11.4.13, Redis 7-alpine); database passwords and Symfony secret moved to .env; healthchecks and service conditions added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T01:56:07Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 28,
+    "readySec": 12,
+    "peakMemMb": 1293,
+    "containersCount": 3,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "mariadb:11.4.13",
+        "digest": "sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620"
+      },
+      {
+        "image": "redis:7-alpine",
+        "digest": "sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f"
+      },
+      {
+        "image": "wallabag/wallabag:2.6.15",
+        "digest": "sha256:d54d48f58503505192c8c283f575d7b90e116ae43ec90e54afadf7d279bfe106"
+      }
+    ],
+    "recipeHash": "6a547e81bfb0f8c0"
+  }
+}

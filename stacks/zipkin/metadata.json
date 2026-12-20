@@ -1,0 +1,64 @@
+{
+  "slug": "zipkin",
+  "name": "Zipkin",
+  "version": "3.6.1",
+  "license": "Apache-2.0",
+  "categorySlug": "tracing",
+  "categoryName": "Distributed Tracing",
+  "replaces": [
+    "AWS X-Ray",
+    "Google Cloud Trace",
+    "Dynatrace Tracing",
+    "Logz.io Distributed Tracing"
+  ],
+  "replacesSlugs": [
+    "aws-xray",
+    "cloud-trace",
+    "dynatrace-tracing",
+    "logzio-tracing"
+  ],
+  "githubUrl": "https://github.com/openzipkin/zipkin",
+  "websiteUrl": "https://zipkin.io/",
+  "toolUrl": "https://open-source.store/tools/zipkin",
+  "installGuideUrl": "https://open-source.store/tools/zipkin#install",
+  "port": 9411,
+  "extraPorts": [],
+  "env": {},
+  "firstRun": [
+    "Zipkin provides no native authentication. Port 9411 is bound to 127.0.0.1: access the Zipkin UI from outside <your-server> through an SSH tunnel (ssh -L 9411:127.0.0.1:9411 user@<your-server>) or place an authenticating reverse proxy with TLS in front of it; if exposed on a public interface, firewall it to trusted instrumentation clients to prevent unauthenticated span injection and trace data exposure.",
+    "On a fresh install, access http://127.0.0.1:9411 (or http://localhost:9411 via your SSH tunnel) to view the Zipkin Lens UI; the trace view is empty until client applications or collectors push trace spans.",
+    "Configure applications or OpenTelemetry collectors to export Zipkin v2 spans to http://127.0.0.1:9411/api/v2/spans (or via your authenticated reverse proxy); the default setup uses transient in-memory storage (STORAGE_TYPE=mem), so traces are lost on container restart unless configured for persistent storage like Elasticsearch or Cassandra."
+  ],
+  "source": {
+    "url": "https://github.com/openzipkin/zipkin/blob/3.6.1/docker/examples/docker-compose.yml",
+    "notes": "Official Zipkin compose from examples. Image pinned to 3.6.1, bound to 127.0.0.1 because Zipkin has no native authentication, in-memory storage, and healthcheck added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T16:59:59Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 41,
+    "readySec": 3,
+    "peakMemMb": 538,
+    "containersCount": 1,
+    "checksPassed": 16,
+    "checksTotal": 16,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "openzipkin/zipkin:3.6.1",
+        "digest": "sha256:d17e856dcbba7ffeefbbfc252f89ab78a4ab6faed47e646d46daad78f91b5ee2"
+      }
+    ],
+    "recipeHash": "3337697e171b5dfc"
+  }
+}

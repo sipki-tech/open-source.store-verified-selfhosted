@@ -1,0 +1,17 @@
+services:
+  server:
+    image: ghcr.io/ironcalc/ironcalc-server:0.9.1
+    restart: always
+
+  caddy:
+    image: ghcr.io/ironcalc/ironcalc-caddy:0.9.1
+    ports:
+      - "127.0.0.1:2080:2080"
+    depends_on:
+      - server
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:2080/ || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5

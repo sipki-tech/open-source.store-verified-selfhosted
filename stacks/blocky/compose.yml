@@ -1,0 +1,49 @@
+services:
+  blocky:
+    image: ghcr.io/0xerr0r/blocky:v0.35.0
+    restart: always
+    ports:
+      - "127.0.0.1:4000:4000"
+      - "53:53/udp"
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - blocky-cache:/app/cache
+    configs:
+      - source: blocky_config
+        target: /app/config.yml
+    healthcheck:
+      test: ["CMD", "/app/blocky", "healthcheck"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+configs:
+  blocky_config:
+    content: |
+      upstreams:
+        groups:
+          default:
+            - 1.1.1.1
+            - 8.8.8.8
+      customDNS:
+        customTTL: 1h
+        mapping:
+          oss-test.internal: 192.168.1.100
+      blocking:
+        loading:
+          strategy: fast
+          downloads:
+            cachePath: /app/cache
+        denylists:
+          ads:
+            - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+        clientGroupsBlock:
+          default:
+            - ads
+      ports:
+        dns: 53
+        http: 4000
+
+volumes:
+  blocky-cache: {}

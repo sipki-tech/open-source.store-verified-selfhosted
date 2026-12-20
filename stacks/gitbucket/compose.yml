@@ -1,0 +1,19 @@
+services:
+  gitbucket:
+    image: ghcr.io/gitbucket/gitbucket:4.48.0
+    ports:
+      - "8080:8080"
+    environment:
+      GITBUCKET_BASE_URL: ${GITBUCKET_BASE_URL}
+    volumes:
+      - gitbucket-data:/gitbucket
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/ || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  gitbucket-data:

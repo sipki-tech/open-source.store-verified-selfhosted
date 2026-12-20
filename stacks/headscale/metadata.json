@@ -1,0 +1,67 @@
+{
+  "slug": "headscale",
+  "name": "Headscale",
+  "version": "0.29.7",
+  "license": "BSD-3-Clause",
+  "categorySlug": "vpn",
+  "categoryName": "VPN & Mesh Networks",
+  "replaces": [
+    "Perimeter 81",
+    "Tailscale Corporate",
+    "Twingate VPN"
+  ],
+  "replacesSlugs": [
+    "perimeter-81",
+    "tailscale-corporate",
+    "twingate-vpn"
+  ],
+  "githubUrl": "https://github.com/juanfont/headscale",
+  "websiteUrl": "https://github.com/headscale/headscale",
+  "toolUrl": "https://open-source.store/tools/headscale",
+  "installGuideUrl": "https://open-source.store/tools/headscale#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "HEADSCALE_SERVER_URL": {
+      "description": "Public URL where Headscale is reached (e.g. https://<your-domain>); set this to your server's public URL.",
+      "value": "http://localhost:8080"
+    }
+  },
+  "firstRun": [
+    "Set HEADSCALE_SERVER_URL in .env to your public URL (e.g. https://<your-domain>); some clients (such as Apple iOS and macOS Tailscale clients) require HTTPS via a reverse proxy.",
+    "Create an initial user with docker compose exec headscale headscale users create <username>.",
+    "Run docker compose exec headscale headscale users list to find the numeric user ID, then generate a pre-authenticated key with docker compose exec headscale headscale preauthkeys create --user <USER_ID>. Join nodes using tailscale up --login-server https://<your-domain> --authkey <key>."
+  ],
+  "source": {
+    "url": "https://github.com/juanfont/headscale/blob/v0.29.7/docs/setup/install/container.md",
+    "notes": "Official container setup pinned to 0.29.7 with SQLite on a named volume. Differs from upstream: configured entirely via environment variables (no config.yaml), override_local_dns is false with no global nameservers, the embedded DERP/STUN (3478/udp) is off so the Tailscale public DERP map is used, metrics 9090 is not published, and the server is plain HTTP on 8080 (HTTPS needs a reverse proxy)."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T01:00:42Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 15,
+    "readySec": 3,
+    "peakMemMb": 1305,
+    "containersCount": 1,
+    "checksPassed": 21,
+    "checksTotal": 21,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "headscale/headscale:0.29.7",
+        "digest": "sha256:11f81665e842809db9fe3006a38c56a66e968baa5abd4bac498e86445572b970"
+      }
+    ],
+    "recipeHash": "e903167851a33d3a"
+  }
+}

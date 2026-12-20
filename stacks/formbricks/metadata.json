@@ -1,0 +1,145 @@
+{
+  "slug": "formbricks",
+  "name": "Formbricks",
+  "version": "6.1.2",
+  "license": "AGPL-3.0",
+  "categorySlug": "forms",
+  "categoryName": "Forms & Surveys",
+  "replaces": [
+    "Alchemer",
+    "Formstack",
+    "Google Forms",
+    "Jotform",
+    "Paperform",
+    "SurveyMonkey",
+    "Typeform",
+    "Wufoo"
+  ],
+  "replacesSlugs": [
+    "alchemer",
+    "formstack",
+    "google-forms",
+    "jotform",
+    "paperform",
+    "surveymonkey",
+    "typeform",
+    "wufoo"
+  ],
+  "githubUrl": "https://github.com/formbricks/formbricks",
+  "websiteUrl": "https://formbricks.com",
+  "toolUrl": "https://open-source.store/tools/formbricks",
+  "installGuideUrl": "https://open-source.store/tools/formbricks#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "AUTHZED_DATABASE_PASSWORD": {
+      "description": "Password for the SpiceDB user in PostgreSQL.",
+      "generate": "password"
+    },
+    "AUTHZED_TOKEN": {
+      "description": "Pre-shared key for authenticating with the SpiceDB authorization engine.",
+      "generate": "hex32"
+    },
+    "BETTER_AUTH_SECRET": {
+      "description": "Random secret used to sign session cookies and auth tokens.",
+      "generate": "hex64"
+    },
+    "CRON_SECRET": {
+      "description": "Secret token for securing internal cron endpoints.",
+      "generate": "hex32"
+    },
+    "CUBEJS_API_SECRET": {
+      "description": "Secret key for internal Cube analytics communication.",
+      "generate": "hex32"
+    },
+    "CUBEJS_API_URL": {
+      "description": "Base URL for the internal Cube analytics API.",
+      "value": "http://localhost:4000"
+    },
+    "ENCRYPTION_KEY": {
+      "description": "64-character hex key used to encrypt sensitive configuration data.",
+      "generate": "hex64"
+    },
+    "HUB_API_KEY": {
+      "description": "Secret token for internal Hub API requests.",
+      "generate": "hex32"
+    },
+    "HUB_API_URL": {
+      "description": "Base URL for the internal Formbricks Hub API.",
+      "value": "http://localhost:8080"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password for the bundled PostgreSQL database superuser.",
+      "generate": "password"
+    },
+    "WEBAPP_URL": {
+      "description": "Public URL of the Formbricks instance, e.g. https://surveys.example.com",
+      "value": "http://localhost:3000"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:3000 to launch the Formbricks setup wizard and register the primary administrator account.",
+    "Configure WEBAPP_URL in .env to match your public domain so links, redirects, and survey embeds resolve correctly.",
+    "To enable transactional emails (invites and notifications), provide your SMTP credentials under SMTP_* in .env."
+  ],
+  "source": {
+    "url": "https://raw.githubusercontent.com/formbricks/formbricks/6.1.2/docker/docker-compose.yml",
+    "notes": "Official compose adapted for single-host deployment: inlines SpiceDB database bootstrap; excludes Cube and Hub analytics (require host file mounts and reverse proxy path rewrites); externalizes secrets to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T01:37:21Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 264,
+    "readySec": 20,
+    "peakMemMb": 2494,
+    "containersCount": 8,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/formbricks/formbricks:6.1.2",
+        "digest": "sha256:3ecf07c78935e5074514e004cef7687df755499538e419fb9fed034913ed1921"
+      },
+      {
+        "image": "authzed/spicedb:v1.52.0",
+        "digest": "sha256:1d205e9e98e39d87f9640893a06787c854a77d1ffcc3f7ece5e3293896565aa9"
+      },
+      {
+        "image": "ghcr.io/formbricks/formbricks:6.1.2",
+        "digest": "sha256:3ecf07c78935e5074514e004cef7687df755499538e419fb9fed034913ed1921"
+      },
+      {
+        "image": "ghcr.io/formbricks/formbricks:6.1.2",
+        "digest": "sha256:3ecf07c78935e5074514e004cef7687df755499538e419fb9fed034913ed1921"
+      },
+      {
+        "image": "pgvector/pgvector:pg18",
+        "digest": "sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47"
+      },
+      {
+        "image": "pgvector/pgvector:pg18",
+        "digest": "sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47"
+      },
+      {
+        "image": "authzed/spicedb:v1.52.0",
+        "digest": "sha256:1d205e9e98e39d87f9640893a06787c854a77d1ffcc3f7ece5e3293896565aa9"
+      },
+      {
+        "image": "valkey/valkey:8.0.2",
+        "digest": "sha256:57bcc49c6ade1813ef25206c571b65b66bb0094235ff7fb767941622892297d9"
+      }
+    ],
+    "recipeHash": "355e6320708938a0"
+  }
+}

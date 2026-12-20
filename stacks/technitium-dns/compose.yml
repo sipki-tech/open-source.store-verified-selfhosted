@@ -1,0 +1,25 @@
+services:
+  dns-server:
+    image: technitium/dns-server:15.6.2
+    hostname: dns-server
+    ports:
+      - "5380:5380"
+      - "53:53/tcp"
+      - "53:53/udp"
+    environment:
+      DNS_SERVER_DOMAIN: dns-server
+      DNS_SERVER_ADMIN_PASSWORD: ${DNS_ADMIN_PASSWORD}
+      DNS_SERVER_WEB_SERVICE_URL: ${DNS_SERVER_WEB_SERVICE_URL}
+    volumes:
+      - technitium-config:/etc/dns
+      - technitium-logs:/var/log/technitium/dns
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:5380/api/status | grep '\"status\":\"ok\"' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  technitium-config:
+  technitium-logs:

@@ -1,0 +1,39 @@
+services:
+  killbill:
+    image: killbill/killbill:0.24.22
+    ports:
+      - "8080:8080"
+    environment:
+      KILLBILL_DAO_URL: jdbc:mysql://db:3306/killbill
+      KILLBILL_DAO_USER: root
+      KILLBILL_DAO_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      KILLBILL_METRICS_INFLUXDB: "false"
+      KB_ADMIN_PASSWORD: ${KB_ADMIN_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/1.0/healthcheck || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 45s
+
+  db:
+    image: killbill/mariadb:0.24
+    volumes:
+      - killbill-db-data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+    restart: always
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+
+volumes:
+  killbill-db-data:

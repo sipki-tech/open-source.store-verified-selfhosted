@@ -1,0 +1,17 @@
+services:
+  duplicati:
+    image: duplicati/duplicati:2.4.1.0
+    environment:
+      DUPLICATI__WEBSERVICE_INTERFACE: any
+      DUPLICATI__WEBSERVICE_PASSWORD: ${DUPLICATI_PASSWORD}
+      DUPLICATI__WEBSERVICE_ALLOWED_HOSTNAMES: ${DUPLICATI_ALLOWED_HOSTNAMES}
+      SETTINGS_ENCRYPTION_KEY: ${SETTINGS_ENCRYPTION_KEY}
+    ports:
+      - "8200:8200"
+    volumes:
+      - duplicati-data:/data
+      - ./source:/source:ro
+    restart: always
+
+volumes:
+  duplicati-data:

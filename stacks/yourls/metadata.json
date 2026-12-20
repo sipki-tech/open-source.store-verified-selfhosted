@@ -1,0 +1,95 @@
+{
+  "slug": "yourls",
+  "name": "YOURLS",
+  "version": "1.10.6",
+  "license": "MIT",
+  "categorySlug": "url-shorteners",
+  "categoryName": "URL Shorteners",
+  "replaces": [
+    "Bitly",
+    "BL.INK",
+    "Ow.ly",
+    "Rebrandly",
+    "Short.io",
+    "T2M URL Shortener",
+    "TinyURL"
+  ],
+  "replacesSlugs": [
+    "bitly",
+    "bl-ink",
+    "ow-ly",
+    "rebrandly",
+    "short-io",
+    "t2m",
+    "tinyurl"
+  ],
+  "githubUrl": "https://github.com/YOURLS/YOURLS",
+  "websiteUrl": "https://yourls.org",
+  "toolUrl": "https://open-source.store/tools/yourls",
+  "installGuideUrl": "https://open-source.store/tools/yourls#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "YOURLS_COOKIEKEY": {
+      "description": "Secret key used to encrypt auth cookies.",
+      "generate": "hex64"
+    },
+    "YOURLS_DB_PASS": {
+      "description": "Root password for the MariaDB database.",
+      "generate": "password"
+    },
+    "YOURLS_PASS": {
+      "description": "Password for the administrator account.",
+      "generate": "password"
+    },
+    "YOURLS_SITE": {
+      "description": "Public URL of the YOURLS installation without trailing slash (e.g. http://<your-server>:8080).",
+      "value": "http://localhost:8080"
+    },
+    "YOURLS_USER": {
+      "description": "Username for the administrator account.",
+      "value": "admin"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080/admin/ in your browser and click 'Install YOURLS' to create the database tables; administrator credentials are pre-configured in your .env file.",
+    "Sign in to the YOURLS administration interface with the administrator credentials (username defined by YOURLS_USER, password generated in YOURLS_PASS).",
+    "Set YOURLS_SITE in .env to your public URL (e.g. https://<your-server>:8080) so that shortened links use your public domain."
+  ],
+  "source": {
+    "url": "https://github.com/YOURLS/containers/blob/main/images/yourls/stack.yml",
+    "notes": "Official compose from YOURLS containers repository. Pinned yourls to 1.10.6-apache and database to mariadb:11.4.13 with healthchecks added; passwords, cookie key, and site URL moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T02:52:48Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 34,
+    "readySec": 6,
+    "peakMemMb": 1289,
+    "containersCount": 2,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "mariadb:11.4.13",
+        "digest": "sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620"
+      },
+      {
+        "image": "yourls:1.10.6-apache",
+        "digest": "sha256:9da74a9e9fa2becdc59f8b2dca57c4f1485b1b999d81975a58171444f2a02489"
+      }
+    ],
+    "recipeHash": "ee97060358334df3"
+  }
+}

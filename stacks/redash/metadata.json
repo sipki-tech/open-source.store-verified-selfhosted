@@ -1,0 +1,109 @@
+{
+  "slug": "redash",
+  "name": "Redash",
+  "version": "26.9.0",
+  "license": "BSD-2-Clause",
+  "categorySlug": "bi",
+  "categoryName": "Business Intelligence & BI",
+  "replaces": [
+    "Domo",
+    "Looker",
+    "MicroStrategy",
+    "Mode",
+    "Power BI",
+    "Qlik Sense",
+    "Sisense",
+    "Tableau"
+  ],
+  "replacesSlugs": [
+    "domo",
+    "looker",
+    "microstrategy",
+    "mode-analytics",
+    "power-bi",
+    "qlik-sense",
+    "sisense",
+    "tableau"
+  ],
+  "githubUrl": "https://github.com/getredash/redash",
+  "websiteUrl": "https://redash.io",
+  "toolUrl": "https://open-source.store/tools/redash",
+  "installGuideUrl": "https://open-source.store/tools/redash#install",
+  "port": 5000,
+  "extraPorts": [],
+  "env": {
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the PostgreSQL database.",
+      "generate": "password"
+    },
+    "REDASH_COOKIE_SECRET": {
+      "description": "Secret key used for signing session cookies.",
+      "generate": "hex32"
+    },
+    "REDASH_HOST": {
+      "description": "Base public URL where Redash is reached (e.g. http://<your-server>:5000 or https://redash.example.com); set this to your server's public URL.",
+      "value": "http://localhost:5000"
+    },
+    "REDASH_SECRET_KEY": {
+      "description": "Secret key used for encrypting sensitive data in database.",
+      "generate": "hex32"
+    }
+  },
+  "firstRun": [
+    "Set REDASH_HOST in .env to your public URL (e.g. http://<your-server>:5000 or https://redash.example.com) before opening Redash.",
+    "Open http://<your-server>:5000 and complete the setup wizard right after start (the first visitor claims the admin account and organization; further signups are invite-only).",
+    "Connect your database under Settings → Data Sources to start creating queries and dashboards."
+  ],
+  "source": {
+    "url": "https://github.com/getredash/setup/blob/master/data/compose.yaml",
+    "notes": "Official setup compose. Pinned images to 26.9.0; added server-init container for database table creation; moved secrets and public URL to .env; enabled CSRF protection; consolidated workers."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T09:09:35Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 60,
+    "readySec": 13,
+    "peakMemMb": 2275,
+    "containersCount": 6,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "redash/redash:26.9.0",
+        "digest": "sha256:fced015dbdb8bf171cbffe73e7841c9331c088b0fbf9542427cf4e72daa7f3c3"
+      },
+      {
+        "image": "postgres:15-alpine",
+        "digest": "sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984"
+      },
+      {
+        "image": "redis:7-alpine",
+        "digest": "sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f"
+      },
+      {
+        "image": "redash/redash:26.9.0",
+        "digest": "sha256:fced015dbdb8bf171cbffe73e7841c9331c088b0fbf9542427cf4e72daa7f3c3"
+      },
+      {
+        "image": "redash/redash:26.9.0",
+        "digest": "sha256:fced015dbdb8bf171cbffe73e7841c9331c088b0fbf9542427cf4e72daa7f3c3"
+      },
+      {
+        "image": "redash/redash:26.9.0",
+        "digest": "sha256:fced015dbdb8bf171cbffe73e7841c9331c088b0fbf9542427cf4e72daa7f3c3"
+      }
+    ],
+    "recipeHash": "f062a79307061182"
+  }
+}

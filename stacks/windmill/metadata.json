@@ -1,0 +1,85 @@
+{
+  "slug": "windmill",
+  "name": "Windmill",
+  "version": "1.855.1",
+  "license": "AGPL-3.0-only",
+  "categorySlug": "paas",
+  "categoryName": "PaaS & Hosting",
+  "replaces": [
+    "Airplane",
+    "IFTTT",
+    "Make",
+    "Pipedream",
+    "Retool",
+    "Zapier"
+  ],
+  "replacesSlugs": [
+    "airplane",
+    "ifttt",
+    "make-com",
+    "pipedream",
+    "retool",
+    "zapier"
+  ],
+  "githubUrl": "https://github.com/windmill-labs/windmill",
+  "websiteUrl": "https://windmill.dev",
+  "toolUrl": "https://open-source.store/tools/windmill",
+  "installGuideUrl": "https://open-source.store/tools/windmill#install",
+  "port": 8000,
+  "extraPorts": [],
+  "env": {
+    "BASE_URL": {
+      "description": "Public URL where users, webhooks, and callbacks reach Windmill.",
+      "value": "http://localhost:8000"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password for the PostgreSQL database user.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8000 and sign in with the default superadmin credentials: username admin@windmill.dev and password changeme.",
+    "Change the admin password immediately in Account Settings, and set BASE_URL in .env to your public URL (e.g. https://<your-server>) before deploying to production.",
+    "Create your first workspace, and disable open registration in Instance Settings if deployed on an untrusted public network."
+  ],
+  "source": {
+    "url": "https://github.com/windmill-labs/windmill/blob/main/docker-compose.yml",
+    "notes": "Official compose pinned to 1.855.1, PostgreSQL 18, and database password generated in .env. Exposes Windmill web server directly on port 8000; worker_native (in-process worker) and windmill_extra (LSP code intelligence, multiplayer, and debugger services) are dropped to fit standard 2 CPU / 4 GB resources."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T16:05:51Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 1080,
+    "readySec": 16,
+    "peakMemMb": 1596,
+    "containersCount": 3,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/windmill-labs/windmill:1.855.1",
+        "digest": "sha256:474fceb2b81445ab9dac9383cb3884133c1ddd0a68e85dcab24a784f7d110bb5"
+      },
+      {
+        "image": "postgres:18",
+        "digest": "sha256:3a4264520e121176619f54ff867d12774bc81e95e7b84db58d63bccdb6144b81"
+      },
+      {
+        "image": "ghcr.io/windmill-labs/windmill:1.855.1",
+        "digest": "sha256:474fceb2b81445ab9dac9383cb3884133c1ddd0a68e85dcab24a784f7d110bb5"
+      }
+    ],
+    "recipeHash": "ba0082f00fd39242"
+  }
+}

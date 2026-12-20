@@ -1,0 +1,13 @@
+services:
+  commafeed:
+    image: athou/commafeed:7.4.1-h2
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    environment:
+      QUARKUS_HTTP_AUTH_SESSION_ENCRYPTION_KEY: ${SESSION_KEY}
+    volumes:
+      - commafeed-data:/commafeed/data
+
+volumes:
+  commafeed-data:

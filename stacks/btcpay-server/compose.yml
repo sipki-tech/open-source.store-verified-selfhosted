@@ -1,0 +1,39 @@
+services:
+  btcpayserver:
+    image: btcpayserver/btcpayserver:2.4.7
+    ports:
+      - "49392:49392"
+    environment:
+      BTCPAY_POSTGRES: User ID=postgres;Password=${POSTGRES_PASSWORD};Host=postgres;Port=5432;Application Name=btcpayserver;Database=btcpayserver
+      BTCPAY_NETWORK: mainnet
+      BTCPAY_BIND: 0.0.0.0:49392
+      BTCPAY_ROOTPATH: /
+      BTCPAY_CHAINS: btc
+      BTCPAY_DOCKERDEPLOYMENT: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - btcpay_datadir:/datadir
+      - btcpay_pluginsdir:/root/.btcpayserver/Plugins
+    restart: always
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: btcpayserver
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_datadir:/var/lib/postgresql/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  btcpay_datadir:
+  btcpay_pluginsdir:
+  postgres_datadir:

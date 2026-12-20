@@ -1,0 +1,83 @@
+{
+  "slug": "parse-server",
+  "name": "Parse Server",
+  "version": "9.10.7",
+  "license": "Apache-2.0",
+  "categorySlug": "baas",
+  "categoryName": "Backend-as-a-Service",
+  "replaces": [
+    "Backendless",
+    "Kinvey",
+    "Parse Cloud"
+  ],
+  "replacesSlugs": [
+    "backendless",
+    "kinvey",
+    "parse-cloud"
+  ],
+  "githubUrl": "https://github.com/parse-community/parse-server",
+  "websiteUrl": "https://parseplatform.org/",
+  "toolUrl": "https://open-source.store/tools/parse-server",
+  "installGuideUrl": "https://open-source.store/tools/parse-server#install",
+  "port": 1337,
+  "extraPorts": [],
+  "env": {
+    "PARSE_SERVER_APPLICATION_ID": {
+      "description": "Application identifier for Parse Server clients.",
+      "generate": "hex32"
+    },
+    "PARSE_SERVER_MAINTENANCE_KEY": {
+      "description": "Maintenance key for low-level internal schema tasks.",
+      "generate": "hex32"
+    },
+    "PARSE_SERVER_MASTER_KEY": {
+      "description": "Master key that overrides ACL and security checks.",
+      "generate": "hex32"
+    },
+    "PARSE_SERVER_URL": {
+      "description": "Public URL of the Parse Server API; set this to your server's public URL.",
+      "value": "http://localhost:1337/parse"
+    }
+  },
+  "firstRun": [
+    "Set PARSE_SERVER_URL in .env to your public URL (e.g. http://<your-server>:1337/parse) and verify the API health at http://<your-server>:1337/parse/health.",
+    "Connect client SDKs using the PARSE_SERVER_APPLICATION_ID from .env; user signups and logins are handled through the /parse/users API.",
+    "Administrative operations and schema modifications require PARSE_SERVER_MASTER_KEY and are restricted to localhost (127.0.0.1) by default; manage them locally or over an SSH tunnel."
+  ],
+  "source": {
+    "url": "https://github.com/parse-community/parse-server/blob/9.10.7/README.md#docker-container",
+    "notes": "Official Docker deployment. Image pinned to 9.10.7 with MongoDB 8.0.20 backend; secrets and server URL moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T22:51:05Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 88,
+    "readySec": 9,
+    "peakMemMb": 1554,
+    "containersCount": 2,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "parseplatform/parse-server:9.10.7",
+        "digest": "sha256:5ea340f64201caba5919f1969320636c9ede944e1cf6f70d6fbe5d4a700de2fa"
+      },
+      {
+        "image": "mongo:8.0.20",
+        "digest": "sha256:098862b1339f031900ca66cf8fef799e616d6324fa41b9a263f2ec899552c1ef"
+      }
+    ],
+    "recipeHash": "d670f2cca3096678"
+  }
+}

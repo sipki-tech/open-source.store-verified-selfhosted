@@ -1,0 +1,19 @@
+services:
+  mirotalk:
+    image: mirotalk/p2p@sha256:23036bbd62075385a6f0cbf3815f0dc1530b6c25bc5739474de421bd7ebd9541
+    user: '1000:1000'
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 15s
+    ports:
+      - "3000:3000"
+    environment:
+      HOST: ${HOST}
+      PORT: 3000
+      JWT_KEY: ${JWT_KEY}
+      API_KEY_SECRET: ${API_KEY_SECRET}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/ || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5

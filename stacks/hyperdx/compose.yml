@@ -1,0 +1,26 @@
+services:
+  hyperdx:
+    image: hyperdx/hyperdx-all-in-one:2.43.1
+    ports:
+      - "8080:8080"
+      - "4317:4317"
+      - "4318:4318"
+    environment:
+      FRONTEND_URL: ${HYPERDX_APP_URL}
+      HYPERDX_APP_URL: ${HYPERDX_APP_URL}
+      EXPRESS_SESSION_SECRET: ${EXPRESS_SESSION_SECRET}
+      TOKEN_ENCRYPTION_KEY: ${TOKEN_ENCRYPTION_KEY}
+      USAGE_STATS_ENABLED: "false"
+    volumes:
+      - hyperdx-data:/data/db
+      - hyperdx-ch:/var/lib/clickhouse
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+volumes:
+  hyperdx-data:
+  hyperdx-ch:

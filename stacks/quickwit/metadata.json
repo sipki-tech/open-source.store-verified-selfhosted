@@ -1,0 +1,58 @@
+{
+  "slug": "quickwit",
+  "name": "Quickwit",
+  "version": "0.9.3",
+  "license": "Apache-2.0",
+  "categorySlug": "search",
+  "categoryName": "Search Engines",
+  "replaces": [
+    "Elasticsearch Service"
+  ],
+  "replacesSlugs": [
+    "elasticsearch-service"
+  ],
+  "githubUrl": "https://github.com/quickwit-oss/quickwit",
+  "websiteUrl": "https://quickwit.io/",
+  "toolUrl": "https://open-source.store/tools/quickwit",
+  "installGuideUrl": "https://open-source.store/tools/quickwit#install",
+  "port": 7280,
+  "extraPorts": [],
+  "env": {},
+  "firstRun": [
+    "Quickwit listens locally on http://127.0.0.1:7280 (health check at /health/readyz and version at /api/v1/version).",
+    "Quickwit provides no native authentication mechanism. Port 7280 is bound to 127.0.0.1: access it from outside <your-server> through an SSH tunnel (ssh -L 7280:127.0.0.1:7280 user@<your-server>) or place an authenticating reverse proxy with TLS in front of it.",
+    "Manage indexes and ingest data via the REST API at /api/v1/indexes or integrate with OpenTelemetry collectors pointing to Quickwit's endpoints; index data persists in the quickwit-data volume."
+  ],
+  "source": {
+    "url": "https://quickwit.io/docs/get-started/installation",
+    "notes": "Official Docker deployment with named volume for persistent data. Image pinned to 0.9.3 and port bound to 127.0.0.1 per step 4a because Quickwit has no native authentication."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T03:27:50Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 58,
+    "readySec": 6,
+    "peakMemMb": 250,
+    "containersCount": 1,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "quickwit/quickwit:0.9.3",
+        "digest": "sha256:7c3f5061ea7c00921205c295833f152871d057ec1a9e4c9b1d36131dacc420bd"
+      }
+    ],
+    "recipeHash": "76043646f7184713"
+  }
+}

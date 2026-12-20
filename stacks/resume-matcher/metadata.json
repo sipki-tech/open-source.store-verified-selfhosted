@@ -1,0 +1,59 @@
+{
+  "slug": "resume-matcher",
+  "name": "Resume Matcher",
+  "version": "1.4.0",
+  "license": "Apache-2.0",
+  "categorySlug": "ats",
+  "categoryName": "Applicant Tracking (ATS)",
+  "replaces": [],
+  "replacesSlugs": [],
+  "githubUrl": "https://github.com/srbhr/Resume-Matcher",
+  "websiteUrl": "https://www.resumematcher.co",
+  "toolUrl": "https://open-source.store/tools/resume-matcher",
+  "installGuideUrl": "https://open-source.store/tools/resume-matcher#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "FRONTEND_BASE_URL": {
+      "description": "Public URL where Resume Matcher is accessed; set to your domain or reverse proxy URL.",
+      "value": "http://localhost:3000"
+    }
+  },
+  "firstRun": [
+    "Resume Matcher has no built-in authentication and stores resumes and LLM API keys. Port 3000 is bound to 127.0.0.1: access it from outside <your-server> through an SSH tunnel (ssh -L 3000:127.0.0.1:3000 user@<your-server>) or place an authenticating reverse proxy with TLS in front of it.",
+    "If exposing through a reverse proxy, set FRONTEND_BASE_URL in .env to your public URL (e.g. https://resume.<your-server>) so that CORS and host-guard validation allow your requests.",
+    "On a fresh install, open http://localhost:3000 (via your SSH tunnel) to view the empty workspace, open Settings to add your LLM API key (OpenAI, Anthropic, Gemini, Groq, etc.), and upload your master resume to start matching against job postings."
+  ],
+  "source": {
+    "url": "https://github.com/srbhr/Resume-Matcher/blob/v1.4.0/docker-compose.yml",
+    "notes": "Official compose. Image pinned to 1.4.0; build/develop sections and host.docker.internal dropped, port bound to 127.0.0.1 because Resume Matcher has no authentication, and FRONTEND_BASE_URL moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T08:50:09Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 73,
+    "readySec": 4,
+    "peakMemMb": 544,
+    "containersCount": 1,
+    "checksPassed": 15,
+    "checksTotal": 15,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/srbhr/resume-matcher:1.4.0",
+        "digest": "sha256:ae84bc6f14fefb83d7ee1fcd0d527a5e09ae4ec5082f2d5f277647623c7f5d57"
+      }
+    ],
+    "recipeHash": "cc18597ad743d7fe"
+  }
+}

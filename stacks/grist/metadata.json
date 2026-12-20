@@ -1,0 +1,81 @@
+{
+  "slug": "grist",
+  "name": "Grist",
+  "version": "1.7.22",
+  "license": "Apache-2.0",
+  "categorySlug": "nocode-db",
+  "categoryName": "No-Code Databases",
+  "replaces": [
+    "Airtable",
+    "Coda Tables",
+    "Quickbase",
+    "Smartsheet"
+  ],
+  "replacesSlugs": [
+    "airtable",
+    "coda-tables",
+    "quickbase",
+    "smartsheet-db"
+  ],
+  "githubUrl": "https://github.com/gristlabs/grist-core",
+  "websiteUrl": "https://getgrist.com/",
+  "toolUrl": "https://open-source.store/tools/grist",
+  "installGuideUrl": "https://open-source.store/tools/grist#install",
+  "port": 8484,
+  "extraPorts": [],
+  "env": {
+    "APP_HOME_URL": {
+      "description": "Public URL where users access this Grist instance; change to your public domain when hosting behind a reverse proxy.",
+      "value": "http://localhost:8484"
+    },
+    "GRIST_BOOT_KEY": {
+      "description": "Initial setup secret used to authenticate the operator on first boot.",
+      "generate": "password"
+    },
+    "GRIST_SESSION_SECRET": {
+      "description": "Random secret key used to sign and encrypt browser session cookies.",
+      "generate": "hex32"
+    },
+    "GRIST_SINGLE_ORG": {
+      "description": "Single organization / team site name for this installation.",
+      "value": "docs"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8484 and enter the boot key from GRIST_BOOT_KEY (or find the generated key in container logs).",
+    "Enter your administrator email address to claim the instance and complete the Quick Setup wizard.",
+    "Configure an authentication provider (SAML, OIDC, or reverse-proxy forward authentication) under Admin Panel to manage user accounts."
+  ],
+  "source": {
+    "url": "https://github.com/gristlabs/grist-core/blob/main/docker-compose-examples/grist-local-testing/docker-compose.yml",
+    "notes": "Official compose example. Image pinned to 1.7.22; secrets and base URL moved to environment variables; persistent data stored in a named volume."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T02:59:08Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 37,
+    "readySec": 3,
+    "peakMemMb": 1572,
+    "containersCount": 1,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "gristlabs/grist:1.7.22",
+        "digest": "sha256:c2221950675081c79a06a44c27f8c65cc96c43d93d76f2b3214d8dbdff709355"
+      }
+    ],
+    "recipeHash": "5686cbc13665f57f"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "nocodb",
+  "name": "NocoDB",
+  "version": "2026.10.1",
+  "license": "SUL-1.0",
+  "categorySlug": "nocode-db",
+  "categoryName": "No-Code Databases",
+  "replaces": [
+    "Airtable",
+    "AppSheet",
+    "Coda Tables",
+    "Glide",
+    "Knack",
+    "Notion Databases",
+    "Quickbase",
+    "Retool",
+    "RowShare",
+    "Smartsheet"
+  ],
+  "replacesSlugs": [
+    "airtable",
+    "appsheet",
+    "coda-tables",
+    "glide",
+    "knack",
+    "notion-databases",
+    "quickbase",
+    "retool",
+    "rowshare",
+    "smartsheet-db"
+  ],
+  "githubUrl": "https://github.com/nocodb/nocodb",
+  "websiteUrl": "https://nocodb.com",
+  "toolUrl": "https://open-source.store/tools/nocodb",
+  "installGuideUrl": "https://open-source.store/tools/nocodb#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Initial super admin password used by smoke tests to register the first account.",
+      "generate": "password"
+    },
+    "NC_AUTH_JWT_SECRET": {
+      "description": "Secret key used to sign JWT auth tokens and encrypt sensitive configurations.",
+      "generate": "hex64"
+    },
+    "NC_SITE_URL": {
+      "description": "Public URL where NocoDB is reached; set this to your server's public URL.",
+      "value": "http://localhost:8080"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the bundled PostgreSQL database.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Set NC_SITE_URL in .env to your server's public URL (e.g. http://<your-server>:8080) before starting.",
+    "Open http://<your-server>:8080 right after start and register immediately: on a fresh install there are no default credentials, and the first registered account claims super admin privileges.",
+    "Go to Account Settings → User Management to enable invite-only registration and prevent public signups before opening the server to the internet."
+  ],
+  "source": {
+    "url": "https://github.com/nocodb/nocodb/blob/develop/docker-compose/examples/quickstart-demo/docker-compose.yml",
+    "notes": "Official quickstart compose (app, worker, PostgreSQL, Redis). Images pinned to 2026.10.1 and redis 7.4.11; database password, JWT secret, and site URL moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T21:20:20Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 63,
+    "readySec": 27,
+    "peakMemMb": 2982,
+    "containersCount": 4,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 2,
+    "images": [
+      {
+        "image": "postgres:17.10",
+        "digest": "sha256:7958605b474b3d264a969cb3a123d6aa00ad1e1fe9da8a69984dabb704d93317"
+      },
+      {
+        "image": "redis:7.4.11",
+        "digest": "sha256:44960b3100c48159a66d28c18b0588c193492e25f7551d60e51dd464fc3eca5b"
+      },
+      {
+        "image": "nocodb/nocodb:2026.10.1",
+        "digest": "sha256:8c2dd06896d95e750d55010e529972c22c1ee73b22dce321b1d2de2e7d5cd6ae"
+      },
+      {
+        "image": "nocodb/nocodb:2026.10.1",
+        "digest": "sha256:8c2dd06896d95e750d55010e529972c22c1ee73b22dce321b1d2de2e7d5cd6ae"
+      }
+    ],
+    "recipeHash": "27331fffdadf7070"
+  }
+}

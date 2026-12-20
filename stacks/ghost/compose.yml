@@ -1,0 +1,54 @@
+services:
+  ghost:
+    image: ghost:6.73.0-alpine
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "2368:2368"
+    environment:
+      NODE_ENV: production
+      url: ${GHOST_URL}
+      database__client: mysql
+      database__connection__host: db
+      database__connection__user: ghost
+      database__connection__password: ${DATABASE_PASSWORD}
+      database__connection__database: ghost
+      security__staffDeviceVerification: ${STAFF_DEVICE_VERIFICATION}
+    volumes:
+      - ./data/ghost:/var/lib/ghost/content
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:2368/ghost/api/admin/site/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    networks:
+      - ghost_network
+
+  db:
+    image: mysql:8.0.44
+    restart: always
+    expose:
+      - "3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DATABASE_ROOT_PASSWORD}
+      MYSQL_USER: ghost
+      MYSQL_PASSWORD: ${DATABASE_PASSWORD}
+      MYSQL_DATABASE: ghost
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+    healthcheck:
+      test: mysqladmin ping -p$$MYSQL_ROOT_PASSWORD -h 127.0.0.1
+      interval: 1s
+      start_period: 30s
+      start_interval: 10s
+      retries: 120
+    networks:
+      - ghost_network
+
+networks:
+  ghost_network:

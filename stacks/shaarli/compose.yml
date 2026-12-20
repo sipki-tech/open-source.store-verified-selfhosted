@@ -1,0 +1,18 @@
+services:
+  shaarli:
+    image: ghcr.io/shaarli/shaarli:v0.16.10
+    ports:
+      - "8080:80"
+    volumes:
+      - shaarli-data:/var/www/shaarli/data
+      - shaarli-cache:/var/www/shaarli/cache
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/tpl/default/css/shaarli.min.css || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  shaarli-data:
+  shaarli-cache:

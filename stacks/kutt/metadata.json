@@ -1,0 +1,89 @@
+{
+  "slug": "kutt",
+  "name": "Kutt",
+  "version": "3.2.6",
+  "license": "MIT",
+  "categorySlug": "url-shorteners",
+  "categoryName": "URL Shorteners",
+  "replaces": [
+    "Bitly",
+    "BL.INK",
+    "Ow.ly",
+    "Rebrandly",
+    "Short.io",
+    "Sniply",
+    "T2M URL Shortener",
+    "TinyURL"
+  ],
+  "replacesSlugs": [
+    "bitly",
+    "bl-ink",
+    "ow-ly",
+    "rebrandly",
+    "short-io",
+    "sniply",
+    "t2m",
+    "tinyurl"
+  ],
+  "githubUrl": "https://github.com/thedevs-network/kutt",
+  "websiteUrl": "https://kutt.it",
+  "toolUrl": "https://open-source.store/tools/kutt",
+  "installGuideUrl": "https://open-source.store/tools/kutt#install",
+  "port": 3000,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Password used only by verification smoke steps to complete the initial admin setup; the operator sets their own credentials on first visit.",
+      "generate": "password"
+    },
+    "DEFAULT_DOMAIN": {
+      "description": "Domain and port where Kutt is hosted, without protocol (e.g. your-server.com:3000); set to your public domain in production.",
+      "value": "localhost:3000"
+    },
+    "JWT_SECRET": {
+      "description": "Random secret key used to sign authentication tokens and sessions.",
+      "generate": "hex64"
+    },
+    "SITE_URL": {
+      "description": "Public base URL of the instance; set to your public URL (e.g. https://your-server.com) in production.",
+      "value": "http://localhost:3000"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:3000 in your browser immediately after startup to create the initial admin account; the setup screen (/create-admin) is unauthenticated and open until the first user signs up, claiming administrator privileges.",
+    "Set DEFAULT_DOMAIN to your public host (e.g. link.example.com or <your-server>:3000) and SITE_URL to your full public URL (e.g. https://link.example.com) in .env, then restart with docker compose up -d so shortened URLs and redirects use your real domain.",
+    "Manage users, custom domains, and shortened links from the Admin panel in the top navigation; anonymous link creation and public user registration are disabled by default."
+  ],
+  "source": {
+    "url": "https://github.com/thedevs-network/kutt/blob/v3.2.6/docker-compose.yml",
+    "notes": "Official compose using SQLite. Pinned image to v3.2.6, added container healthcheck, and configured JWT secret and public URLs via environment variables."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T04:04:24Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 27,
+    "readySec": 4,
+    "peakMemMb": 1512,
+    "containersCount": 1,
+    "checksPassed": 23,
+    "checksTotal": 23,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "kutt/kutt:v3.2.6",
+        "digest": "sha256:fa3d24a89b04e0feb542ed7d3c77993d58dbcc1406e5291a369595d543886146"
+      }
+    ],
+    "recipeHash": "ea7844ee3896da3b"
+  }
+}

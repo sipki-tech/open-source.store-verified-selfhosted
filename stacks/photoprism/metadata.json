@@ -1,0 +1,91 @@
+{
+  "slug": "photoprism",
+  "name": "PhotoPrism",
+  "version": "261029-963b58c50",
+  "license": "AGPL-3.0",
+  "categorySlug": "photo-management",
+  "categoryName": "Photo Management",
+  "replaces": [
+    "Amazon Photos",
+    "Flickr",
+    "Google Photos",
+    "Adobe Lightroom",
+    "SmugMug"
+  ],
+  "replacesSlugs": [
+    "amazon-photos",
+    "flickr",
+    "google-photos",
+    "lightroom",
+    "smugmug"
+  ],
+  "githubUrl": "https://github.com/photoprism/photoprism",
+  "websiteUrl": "https://photoprism.app",
+  "toolUrl": "https://open-source.store/tools/photoprism",
+  "installGuideUrl": "https://open-source.store/tools/photoprism#install",
+  "port": 2342,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Password of the initial administrator account.",
+      "generate": "password"
+    },
+    "ADMIN_USER": {
+      "description": "Username of the initial administrator account.",
+      "value": "admin"
+    },
+    "DATABASE_PASSWORD": {
+      "description": "Password for the photoprism MariaDB user.",
+      "generate": "password"
+    },
+    "DATABASE_ROOT_PASSWORD": {
+      "description": "Root password for the MariaDB database.",
+      "generate": "password"
+    },
+    "PHOTOPRISM_SITE_URL": {
+      "description": "Public URL of the PhotoPrism web interface; set this to your domain or public IP in production.",
+      "value": "http://localhost:2342"
+    }
+  },
+  "firstRun": [
+    "Set PHOTOPRISM_SITE_URL in .env to your public URL (e.g. http://<your-server>:2342 or https://photos.example.com) before starting.",
+    "Open http://<your-server>:2342 and sign in with username admin and the ADMIN_PASSWORD generated in your .env file.",
+    "Change the admin password right away under Settings → Account, and mount your photo collection into the originals volume or upload pictures through the Web UI."
+  ],
+  "source": {
+    "url": "https://dl.photoprism.app/docker/compose.yaml",
+    "notes": "Official compose. Images pinned to 261029; passwords and public site URL moved to .env; optional profiles (ollama, open-webui, watchtower) removed; named volumes used."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T22:54:49Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 351,
+    "readySec": 12,
+    "peakMemMb": 1631,
+    "containersCount": 2,
+    "checksPassed": 18,
+    "checksTotal": 18,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "mariadb:12.3",
+        "digest": "sha256:d46e102fa8b9b72bfcdeb56f9dd538742092119dc8b11f31fe662605cd234cd9"
+      },
+      {
+        "image": "photoprism/photoprism:261029",
+        "digest": "sha256:9409cf8e5a6ebcbe3170d14537556cbc20997aaa307096d6eeedbfc5eeef6719"
+      }
+    ],
+    "recipeHash": "3bb05177224d1592"
+  }
+}

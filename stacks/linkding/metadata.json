@@ -1,0 +1,77 @@
+{
+  "slug": "linkding",
+  "name": "Linkding",
+  "version": "1.47.0",
+  "license": "MIT",
+  "categorySlug": "bookmarks",
+  "categoryName": "Bookmarks & Read-it-Later",
+  "replaces": [
+    "Instapaper",
+    "Pinboard",
+    "Pocket",
+    "Raindrop.io"
+  ],
+  "replacesSlugs": [
+    "instapaper",
+    "pinboard",
+    "pocket",
+    "raindrop"
+  ],
+  "githubUrl": "https://github.com/sissbruecker/linkding",
+  "websiteUrl": "https://github.com/sissbruecker/linkding",
+  "toolUrl": "https://open-source.store/tools/linkding",
+  "installGuideUrl": "https://open-source.store/tools/linkding#install",
+  "port": 9090,
+  "extraPorts": [],
+  "env": {
+    "LD_CSRF_TRUSTED_ORIGINS": {
+      "description": "Base URL of the linkding instance for CSRF verification, e.g. https://linkding.example.com.",
+      "value": "http://localhost:9090"
+    },
+    "LD_SUPERUSER_NAME": {
+      "description": "Initial superuser username for administrative access.",
+      "value": "admin"
+    },
+    "LD_SUPERUSER_PASSWORD": {
+      "description": "Initial superuser password for administrative access.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:9090 in your browser and sign in with the initial superuser credentials from LD_SUPERUSER_NAME (admin) and LD_SUPERUSER_PASSWORD in .env.",
+    "Update your password or configure user profile preferences under Settings → General.",
+    "Configure LD_CSRF_TRUSTED_ORIGINS in .env with your public domain (e.g. https://linkding.example.com) when serving behind a reverse proxy."
+  ],
+  "source": {
+    "url": "https://github.com/sissbruecker/linkding/blob/master/docker-compose.yml",
+    "notes": "Official docker-compose setup pinned to 1.47.0 with SQLite database, initial superuser credentials and CSRF trusted origins declared in .env, and container healthcheck."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-02T03:55:40Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 22,
+    "readySec": 4,
+    "peakMemMb": 1531,
+    "containersCount": 1,
+    "checksPassed": 21,
+    "checksTotal": 21,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "sissbruecker/linkding:1.47.0",
+        "digest": "sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522"
+      }
+    ],
+    "recipeHash": "c4069cd4e8dd2b87"
+  }
+}

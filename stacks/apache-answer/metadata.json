@@ -1,0 +1,81 @@
+{
+  "slug": "apache-answer",
+  "name": "Apache Answer",
+  "version": "2.0.3",
+  "license": "Apache-2.0",
+  "categorySlug": "forums",
+  "categoryName": "Forums & Discussions",
+  "replaces": [
+    "Circle",
+    "Kajabi Communities",
+    "Mighty Networks",
+    "Skool",
+    "Tribe",
+    "vBulletin"
+  ],
+  "replacesSlugs": [
+    "circle-so",
+    "kajabi-communities",
+    "mighty-networks",
+    "skool",
+    "tribe",
+    "vbulletin"
+  ],
+  "githubUrl": "https://github.com/apache/incubator-answer",
+  "websiteUrl": "https://answer.apache.org",
+  "toolUrl": "https://open-source.store/tools/apache-answer",
+  "installGuideUrl": "https://open-source.store/tools/apache-answer#install",
+  "port": 9080,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_EMAIL": {
+      "description": "Email address of the initial administrator account.",
+      "value": "admin@example.com"
+    },
+    "ADMIN_PASSWORD": {
+      "description": "Password of the initial administrator account.",
+      "generate": "password"
+    },
+    "SITE_URL": {
+      "description": "Public URL configured at first install; set this to your domain or public IP before first start, or update it later in admin settings.",
+      "value": "http://localhost:9080"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:9080 and sign in with the admin email and password configured in .env.",
+    "After first sign-in, set the public URL under Administration → Settings → General (Site URL).",
+    "Under Administration → Settings → Login turn off \"Allow new registrations\" (or leave it on only if you want open signup); for a private site enable \"Login required\" under Administration → Settings → Security."
+  ],
+  "source": {
+    "url": "https://github.com/apache/answer/blob/main/docker-compose.yaml",
+    "notes": "Official compose. Image pinned to 2.0.3; initialized with SQLite and admin user via AUTO_INSTALL; SITE_URL moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-10-31T21:45:17Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 16,
+    "readySec": 3,
+    "peakMemMb": 1472,
+    "containersCount": 1,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "apache/answer:2.0.3",
+        "digest": "sha256:0863470d8293294b899f8b39a373df6d6250c3f3e412ea0e483924b41e23428f"
+      }
+    ],
+    "recipeHash": "aae62e491f129d17"
+  }
+}

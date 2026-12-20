@@ -1,0 +1,24 @@
+services:
+  pigallery2:
+    image: bpatrik/pigallery2:3.5.2
+    restart: always
+    ports:
+      - "80:80"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - pigallery2-config:/app/data/config
+      - pigallery2-db:/app/data/db
+      - pigallery2-images:/app/data/images
+      - pigallery2-tmp:/app/data/tmp
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --no-check-certificate --spider http://127.0.0.1:80/heartbeat || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pigallery2-config:
+  pigallery2-db:
+  pigallery2-images:
+  pigallery2-tmp:

@@ -1,0 +1,102 @@
+{
+  "slug": "jitsi-meet",
+  "name": "Jitsi Meet",
+  "version": "stable-11248-2",
+  "license": "Apache-2.0",
+  "categorySlug": "video-calls",
+  "categoryName": "Video Conferencing",
+  "replaces": [
+    "BlueJeans",
+    "Google Meet",
+    "GoToMeeting",
+    "Skype",
+    "Cisco Webex",
+    "Whereby",
+    "Zoom"
+  ],
+  "replacesSlugs": [
+    "bluejeans",
+    "google-meet",
+    "gotomeeting",
+    "skype",
+    "webex",
+    "whereby",
+    "zoom"
+  ],
+  "githubUrl": "https://github.com/jitsi/jitsi-meet",
+  "websiteUrl": "https://jitsi.org/jitsi-meet/",
+  "toolUrl": "https://open-source.store/tools/jitsi-meet",
+  "installGuideUrl": "https://open-source.store/tools/jitsi-meet#install",
+  "port": 8000,
+  "extraPorts": [
+    8443,
+    10000
+  ],
+  "env": {
+    "JICOFO_AUTH_PASSWORD": {
+      "description": "Internal XMPP password for the Jicofo conference focus component.",
+      "generate": "hex32"
+    },
+    "JVB_ADVERTISE_IPS": {
+      "description": "Public or LAN IP address advertised by Jitsi Videobridge (JVB) for WebRTC media streams.",
+      "value": "127.0.0.1"
+    },
+    "JVB_AUTH_PASSWORD": {
+      "description": "Internal XMPP password for the Jitsi Videobridge (JVB).",
+      "generate": "hex32"
+    },
+    "PUBLIC_URL": {
+      "description": "Public URL where clients access Jitsi Meet (e.g. https://<host>:8443 or https://meet.example.com behind a reverse proxy); set this to your public domain and port.",
+      "value": "http://localhost:8000"
+    }
+  },
+  "firstRun": [
+    "Open https://<your-server>:8443 in your browser (or http://<your-server>:8000 for plain HTTP testing) to start or join a video meeting; modern browsers require HTTPS to allow camera and microphone access.",
+    "Set PUBLIC_URL in .env to https://<your-server>:8443 when using port 8443 directly (or https://meet.example.com behind a reverse proxy), set JVB_ADVERTISE_IPS to your server's public IP address so WebRTC peer media connections establish, and run `docker compose up -d` after editing .env.",
+    "Ensure UDP port 10000 is open in your firewall and forwarded to the server for audio/video streaming; in production use a trusted-certificate reverse proxy forwarding to port 8000 with WebSocket upgrade."
+  ],
+  "source": {
+    "url": "https://github.com/jitsi/docker-jitsi-meet/blob/master/docker-compose.yml",
+    "notes": "Official docker-jitsi-meet compose pinned to stable-11248-2. Deviations from upstream: HTTP-to-HTTPS redirect off via ENABLE_HTTP_REDIRECT=0, Let's Encrypt off, JVB_DISABLE_STUN=1, read_only hardening dropped, localhost JVB/Jicofo REST ports dropped, HTTPS on 8443 with self-signed certificate, UDP 10000 published with JVB_ADVERTISE_IPS, internal secrets moved to .env, and host paths replaced with named volumes."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T02:36:47Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 52,
+    "readySec": 1,
+    "peakMemMb": 1686,
+    "containersCount": 4,
+    "checksPassed": 14,
+    "checksTotal": 14,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "ghcr.io/jitsi/jicofo:stable-11248-2",
+        "digest": "sha256:cedbfcc5efd987b10a027c941929581ee2a18a846ad11830d83efe8c646b47bd"
+      },
+      {
+        "image": "ghcr.io/jitsi/jvb:stable-11248-2",
+        "digest": "sha256:fbee39d421aad572f7050bce15a89c07f524ae01e590c62939b2d6235fdb15ef"
+      },
+      {
+        "image": "ghcr.io/jitsi/web:stable-11248-2",
+        "digest": "sha256:212b46259b7e27625b30d93fa3571deb6b4cae92068d2d1fd820e2fe0bc0b556"
+      },
+      {
+        "image": "ghcr.io/jitsi/prosody:stable-11248-2",
+        "digest": "sha256:47a2ac616f9f9daef0513be7561fce75beee7e1ec02c5980fe01cb13cdd4a0a8"
+      }
+    ],
+    "recipeHash": "92b49c2af86e4264"
+  }
+}

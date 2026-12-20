@@ -1,0 +1,78 @@
+{
+  "slug": "adguard-home",
+  "name": "AdGuard Home",
+  "version": "0.107.79",
+  "license": "GPL-3.0",
+  "categorySlug": "dns-adblock",
+  "categoryName": "DNS & Ad-blocking",
+  "replaces": [
+    "AdGuard DNS",
+    "Cisco Umbrella",
+    "CleanBrowsing",
+    "Cloudflare Gateway",
+    "Control D",
+    "DNSFilter",
+    "NextDNS"
+  ],
+  "replacesSlugs": [
+    "adguard-dns",
+    "cisco-umbrella",
+    "cleanbrowsing",
+    "cloudflare-gateway",
+    "control-d",
+    "dns-filter",
+    "nextdns"
+  ],
+  "githubUrl": "https://github.com/AdguardTeam/AdGuardHome",
+  "websiteUrl": "https://adguard.com/adguard-home.html",
+  "toolUrl": "https://open-source.store/tools/adguard-home",
+  "installGuideUrl": "https://open-source.store/tools/adguard-home#install",
+  "port": 3000,
+  "extraPorts": [
+    53
+  ],
+  "env": {
+    "ADGUARD_PASSWORD": {
+      "description": "Admin password used only by the verification smoke steps to complete the initial setup wizard; it is not read by AdGuard Home or compose.yml and is not the login credentials, which the user chooses directly in the web wizard.",
+      "generate": "password"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:3000 in your browser and complete the initial setup wizard immediately: the wizard is unauthenticated and open until completed, allowing the first visitor to create the administrator account.",
+    "In the wizard interface settings step, keep the admin web interface port set to 3000 (the wizard defaults to port 80, which is not published) and set a strong administrator username and password.",
+    "Point your router or local devices to <your-server>'s IP address as their primary DNS server (port 53). In Settings > DNS settings > Access settings set Allowed clients to your own networks/IPs, or firewall 53/tcp+udp to trusted addresses to prevent open DNS resolver abuse and amplification attacks, and firewall port 3000 to trusted management IPs.",
+    "If docker compose up fails to bind port 53 due to systemd-resolved (127.0.0.53:53) on Ubuntu/Debian VPS hosts, create /etc/systemd/resolved.conf.d/adguardhome.conf with DNSStubListener=no and DNS=127.0.0.1, relink /etc/resolv.conf to /run/systemd/resolve/resolv.conf, run systemctl reload-or-restart systemd-resolved, then docker compose up -d again (per Docker Hub adguard/adguardhome 'resolved' section)."
+  ],
+  "source": {
+    "url": "https://adguard-dns.io/kb/adguard-home/docker/",
+    "notes": "Official Docker setup from AdGuard Home documentation. Image pinned to v0.107.79. Web port published on 3000 and plain DNS on 53 (TCP/UDP); ports 67/68 (DHCP), 80/443 (HTTP/HTTPS/DoH), 853 and 784/8853 (DoT/DoQ), and 5443 (DNSCrypt) are omitted, so DHCP server, DNS-over-HTTPS/TLS/QUIC and DNSCrypt do not work with this recipe (plain DNS on 53 and admin UI on 3000 only). Host networking is dropped and data is persisted in named volumes."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-10-23T20:13:04Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 18,
+    "readySec": 1,
+    "peakMemMb": 1292,
+    "containersCount": 1,
+    "checksPassed": 19,
+    "checksTotal": 19,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "adguard/adguardhome:v0.107.79",
+        "digest": "sha256:aba9e3bf0613be3ba3755e1fc311b126e2c24bec25e18b6483894a88283074f0"
+      }
+    ],
+    "recipeHash": "45f9028bf293ebca"
+  }
+}

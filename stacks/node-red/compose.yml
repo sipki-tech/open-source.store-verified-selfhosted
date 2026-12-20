@@ -1,0 +1,17 @@
+services:
+  node-red:
+    image: nodered/node-red:5.0.9
+    ports:
+      - "127.0.0.1:1880:1880"
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - node-red-data:/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:1880/settings || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+volumes:
+  node-red-data:

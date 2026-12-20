@@ -1,0 +1,99 @@
+{
+  "slug": "wordpress",
+  "name": "WordPress",
+  "version": "7.1.4",
+  "license": "GPL-2.0-or-later",
+  "categorySlug": "cms-core",
+  "categoryName": "CMS Core",
+  "replaces": [
+    "Adobe Experience Manager",
+    "Blogger",
+    "HubSpot CMS Hub",
+    "Kentico Xperience",
+    "Medium",
+    "Optimizely Content Cloud",
+    "Sitecore Experience Platform",
+    "Squarespace Blogging",
+    "Squarespace CMS",
+    "Substack",
+    "Typepad",
+    "Wix Blog",
+    "Wix CMS"
+  ],
+  "replacesSlugs": [
+    "adobe-experience-manager",
+    "blogger",
+    "hubspot-cms",
+    "kentico",
+    "medium",
+    "optimizely",
+    "sitecore",
+    "squarespace-blog",
+    "squarespace-cms",
+    "substack",
+    "typepad",
+    "wix-blog",
+    "wix-cms"
+  ],
+  "githubUrl": "https://github.com/WordPress/WordPress",
+  "websiteUrl": "https://wordpress.org",
+  "toolUrl": "https://open-source.store/tools/wordpress",
+  "installGuideUrl": "https://open-source.store/tools/wordpress#install",
+  "port": 8080,
+  "extraPorts": [],
+  "env": {
+    "MARIADB_ROOT_PASSWORD": {
+      "description": "Root administrative password for the MariaDB database server.",
+      "generate": "password"
+    },
+    "WORDPRESS_DB_PASSWORD": {
+      "description": "Password for the WordPress database user.",
+      "generate": "password"
+    },
+    "WORDPRESS_SITE_URL": {
+      "description": "Public URL of the WordPress site (e.g. http://<your-server>:8080); set this to your server's public URL.",
+      "value": "http://localhost:8080"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:8080/wp-admin/install.php in your browser immediately after startup to complete the installation wizard and create the administrator account; the installer is open and unauthenticated until completed.",
+    "Sign in to the WordPress admin dashboard at http://<your-server>:8080/wp-login.php with the administrator username and password created during setup.",
+    "Set WORDPRESS_SITE_URL in .env to your public URL (e.g. http://<your-server>:8080) instead of editing WordPress Address / Site Address in Settings → General."
+  ],
+  "source": {
+    "url": "https://github.com/docker-library/docs/blob/master/wordpress/README.md",
+    "notes": "Official WordPress compose with MariaDB. Images pinned to 7.1.4-apache and 11.4.13, database passwords and site URL moved to .env, and healthchecks added."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T16:51:09Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 52,
+    "readySec": 10,
+    "peakMemMb": 1232,
+    "containersCount": 2,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "mariadb:11.4.13",
+        "digest": "sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620"
+      },
+      {
+        "image": "wordpress:7.1.4-apache",
+        "digest": "sha256:12ec50e21cb81a5ea964669d434578b7da4a101a45aef83f5f1c2227bcd1b058"
+      }
+    ],
+    "recipeHash": "7b361e1106d15edc"
+  }
+}

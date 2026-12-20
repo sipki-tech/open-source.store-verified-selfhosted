@@ -1,0 +1,89 @@
+{
+  "slug": "vikunja",
+  "name": "Vikunja",
+  "version": "2.7.1",
+  "license": "AGPL-3.0",
+  "categorySlug": "pm-suite",
+  "categoryName": "Project Management Suites",
+  "replaces": [
+    "Asana",
+    "Basecamp",
+    "Monday.com",
+    "Teamwork",
+    "Wrike",
+    "Zoho Projects"
+  ],
+  "replacesSlugs": [
+    "asana",
+    "basecamp",
+    "monday",
+    "teamwork-pm",
+    "wrike",
+    "zoho-projects"
+  ],
+  "githubUrl": "https://github.com/go-vikunja/vikunja",
+  "websiteUrl": "https://vikunja.io",
+  "toolUrl": "https://open-source.store/tools/vikunja",
+  "installGuideUrl": "https://open-source.store/tools/vikunja#install",
+  "port": 3456,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Initial password for the smoke test user account.",
+      "generate": "password"
+    },
+    "POSTGRES_PASSWORD": {
+      "description": "Password of the PostgreSQL database.",
+      "generate": "password"
+    },
+    "VIKUNJA_SERVICE_PUBLICURL": {
+      "description": "Public base URL where Vikunja is accessed; set to your server's public domain or IP in production.",
+      "value": "http://localhost:3456"
+    },
+    "VIKUNJA_SERVICE_SECRET": {
+      "description": "Secret encryption key used to sign JWT tokens and for cryptographic operations.",
+      "generate": "hex64"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:3456 and register your account.",
+    "Set VIKUNJA_SERVICE_PUBLICURL in your environment to match your public domain or IP.",
+    "To prevent unauthorized signups on public servers, disable public registration by setting VIKUNJA_SERVICE_ENABLEREGISTRATION: 'false'."
+  ],
+  "source": {
+    "url": "https://vikunja.io/docs/docker-walkthrough/",
+    "notes": "Official compose walkthrough. Image pinned to 2.7.1; user set to 0:0 for named volume permissions in scratch container; database password, service secret, and public URL moved to .env."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-03T01:00:29Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 22,
+    "readySec": 9,
+    "peakMemMb": 1209,
+    "containersCount": 2,
+    "checksPassed": 17,
+    "checksTotal": 17,
+    "securityFindings": 0,
+    "images": [
+      {
+        "image": "postgres:16-alpine",
+        "digest": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      },
+      {
+        "image": "ghcr.io/go-vikunja/vikunja:2.7.1",
+        "digest": "sha256:f7dc8428d10aef17f3075886d3c1c022f566ec456f88985f02c137f4fc534576"
+      }
+    ],
+    "recipeHash": "0027a5d7cd6b7418"
+  }
+}

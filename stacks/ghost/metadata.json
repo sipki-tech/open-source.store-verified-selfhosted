@@ -1,0 +1,93 @@
+{
+  "slug": "ghost",
+  "name": "Ghost",
+  "version": "6.73.0",
+  "license": "MIT",
+  "categorySlug": "blogging",
+  "categoryName": "Blogging Platforms",
+  "replaces": [
+    "Blogger",
+    "Medium",
+    "Squarespace Blogging",
+    "Substack",
+    "Typepad",
+    "Wix Blog"
+  ],
+  "replacesSlugs": [
+    "blogger",
+    "medium",
+    "squarespace-blog",
+    "substack",
+    "typepad",
+    "wix-blog"
+  ],
+  "githubUrl": "https://github.com/TryGhost/Ghost",
+  "websiteUrl": "https://ghost.org",
+  "toolUrl": "https://open-source.store/tools/ghost",
+  "installGuideUrl": "https://open-source.store/tools/ghost#install",
+  "port": 2368,
+  "extraPorts": [],
+  "env": {
+    "ADMIN_PASSWORD": {
+      "description": "Password used only by verification smoke steps to complete the initial setup wizard; it is not read by Ghost or compose.yml and is not the login credentials, which the operator chooses directly in the web setup wizard.",
+      "generate": "password"
+    },
+    "DATABASE_PASSWORD": {
+      "description": "Password Ghost uses for its MySQL database.",
+      "generate": "password"
+    },
+    "DATABASE_ROOT_PASSWORD": {
+      "description": "Root password of the bundled MySQL database.",
+      "generate": "password"
+    },
+    "GHOST_URL": {
+      "description": "Public URL where Ghost is accessed (e.g. https://<your-server> or http://<your-server>:2368); change this to your public domain so links, emails, and assets resolve correctly.",
+      "value": "http://localhost:2368"
+    },
+    "STAFF_DEVICE_VERIFICATION": {
+      "description": "Email verification codes for staff logins from new devices; set to true once SMTP (mail__* variables) is configured.",
+      "value": "false"
+    }
+  },
+  "firstRun": [
+    "Open http://<your-server>:2368/ghost in your browser immediately after startup to complete the initial setup wizard and create the site owner account; the setup screen is unauthenticated and open until completed, allowing the first visitor to claim administrative ownership.",
+    "Set GHOST_URL in .env to your public URL (e.g. https://<your-server> or http://<your-server>:2368) and restart with docker compose up -d so canonical links, redirects, and assets use the correct public domain.",
+    "Configure SMTP mail delivery (mail__transport, mail__options__host, mail__options__auth__user, mail__options__auth__pass) in .env for staff invitations and member signups, then set STAFF_DEVICE_VERIFICATION=true to enable device verification codes."
+  ],
+  "source": {
+    "url": "https://github.com/TryGhost/ghost-docker/blob/main/compose.yml",
+    "notes": "Official ghost-docker compose reduced to Ghost and MySQL: the Caddy TLS proxy (needs its own Caddyfile and a domain) and the optional analytics/ActivityPub profiles are left out, Ghost is published on 2368, images pinned to 6.73.0-alpine and mysql:8.0.44, a healthcheck added, and staff device verification switched off until SMTP is configured."
+  },
+  "verification": {
+    "status": "verified",
+    "verifiedAt": "2026-11-01T20:00:18Z",
+    "arch": "arm64",
+    "profile": {
+      "cpus": 2,
+      "memoryMb": 4096
+    },
+    "runtime": {
+      "machine": "Ubuntu 24.04 · Apple container",
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~24.04.1"
+    },
+    "pullSec": 96,
+    "readySec": 17,
+    "peakMemMb": 1954,
+    "containersCount": 2,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "securityFindings": 3,
+    "images": [
+      {
+        "image": "mysql:8.0.44",
+        "digest": "sha256:9c3380eac945af0736031b200027f581925927c81e010056214a4bd6b6693714"
+      },
+      {
+        "image": "ghost:6.73.0-alpine",
+        "digest": "sha256:4195f6c405e40230cd10c0770425cf500c1f542a96e9f6584c11649c150e5a89"
+      }
+    ],
+    "recipeHash": "0e9f230fa8086a59"
+  }
+}
