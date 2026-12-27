@@ -4,7 +4,7 @@
   "mcpServer": "https://api.open-source.store/mcp",
   "license": "CC0-1.0",
   "summary": {
-    "total": 195,
+    "total": 193,
     "medianPeakMemMb": 1512,
     "minPeakMemMb": 237,
     "maxPeakMemMb": 3937,
@@ -12,8 +12,8 @@
     "minReadySec": 0,
     "maxReadySec": 601,
     "under256Mb": 6,
-    "under512Mb": 22,
-    "under1024Mb": 31,
+    "under512Mb": 21,
+    "under1024Mb": 30,
     "latestVerifiedAt": "2026-11-03T13:20:31Z"
   },
   "stacks": [
@@ -690,28 +690,6 @@
       "composePath": "stacks/bugsink/compose.yml",
       "installGuideUrl": "https://open-source.store/tools/bugsink#install",
       "githubUrl": "https://github.com/bugsink/bugsink"
-    },
-    {
-      "slug": "cal-com",
-      "name": "Cal.com",
-      "version": "6.2.0",
-      "categorySlug": "calendars",
-      "categoryName": "Calendars",
-      "license": "MIT",
-      "replaces": [],
-      "replacesSlugs": [],
-      "port": 3000,
-      "peakMemMb": 3833,
-      "readySec": 12,
-      "pullSec": 213,
-      "containersCount": 3,
-      "checksPassed": 21,
-      "checksTotal": 21,
-      "arch": "arm64",
-      "verifiedAt": "2026-10-31T22:19:18Z",
-      "composePath": "stacks/cal-com/compose.yml",
-      "installGuideUrl": "https://open-source.store/tools/cal-com#install",
-      "githubUrl": "https://github.com/calcom/cal.com"
     },
     {
       "slug": "campfire",
@@ -6836,32 +6814,6 @@
       "composePath": "stacks/yourls/compose.yml",
       "installGuideUrl": "https://open-source.store/tools/yourls#install",
       "githubUrl": "https://github.com/YOURLS/YOURLS"
-    },
-    {
-      "slug": "zincsearch",
-      "name": "ZincSearch",
-      "version": "0.4.10",
-      "categorySlug": "search",
-      "categoryName": "Search Engines",
-      "license": "Apache-2.0",
-      "replaces": [
-        "Elasticsearch Service"
-      ],
-      "replacesSlugs": [
-        "elasticsearch-service"
-      ],
-      "port": 4080,
-      "peakMemMb": 268,
-      "readySec": 0,
-      "pullSec": 15,
-      "containersCount": 1,
-      "checksPassed": 22,
-      "checksTotal": 22,
-      "arch": "arm64",
-      "verifiedAt": "2026-11-01T16:49:50Z",
-      "composePath": "stacks/zincsearch/compose.yml",
-      "installGuideUrl": "https://open-source.store/tools/zincsearch#install",
-      "githubUrl": "https://github.com/zinclabs/zincsearch"
     },
     {
       "slug": "zipkin",

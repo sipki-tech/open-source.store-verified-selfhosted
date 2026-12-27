@@ -1,4 +1,4 @@
-# Verified Self-Hosted Docker Compose Stacks (195 apps)
+# Verified Self-Hosted Docker Compose Stacks (193 apps)
 
 Pinned, clean-VM tested Docker Compose recipes with measured peak RAM, cold boot time, functional smoke checks, and automated security probes — exported from [open-source.store](https://open-source.store/verified) under **CC0-1.0**.
 
@@ -6,11 +6,13 @@ Pinned, clean-VM tested Docker Compose recipes with measured peak RAM, cold boot
 
 | Metric | Value |
 |---|---|
-| Verified stacks | **195** |
+| Verified stacks | **193** |
 | Median peak RAM | **1512 MB** (min 237 MB, max 3937 MB) |
 | Median boot time | **9s** (min 0s, max 601s) |
-| Fits in <= 256 MB / <= 512 MB / <= 1 GB | 6 / 22 / 31 |
+| Fits in <= 256 MB / <= 512 MB / <= 1 GB | 6 / 21 / 30 |
 | Latest verification | `2026-11-03T13:20:31Z` |
+
+Peak RAM is a whole-VM peak: it includes Ubuntu, Docker, the app containers and, for stacks with a public TCP port, the in-VM `nuclei` security scan (roughly 900-1,000 MB). Treat it as a conservative ceiling, not the idle footprint of the app.
 
 ## Links & machine-readable data
 
@@ -131,12 +133,11 @@ Pinned, clean-VM tested Docker Compose recipes with measured peak RAM, cold boot
 |---|---|---|---|---|---|---|
 | [Dragonfly](stacks/dragonfly-cache/README.md) | Couchbase Capella | LicenseRef-Dragonfly-Source-Available-License-1.0 | 254 MB | 0s | [compose.yml](stacks/dragonfly-cache/compose.yml) | [Install](https://open-source.store/tools/dragonfly-cache#install) |
 
-### Calendars (2)
+### Calendars (1)
 
 | App | Replaces | License | Peak RAM | Boot | Compose | Install Guide |
 |---|---|---|---|---|---|---|
 | [Radicale](stacks/radicale/README.md) | Apple Calendar, Fastmail Calendar, Google Calendar, Outlook Calendar | GPL-3.0 | 1187 MB | 3s | [compose.yml](stacks/radicale/compose.yml) | [Install](https://open-source.store/tools/radicale#install) |
-| [Cal.com](stacks/cal-com/README.md) | — | MIT | 3833 MB | 12s | [compose.yml](stacks/cal-com/compose.yml) | [Install](https://open-source.store/tools/cal-com#install) |
 
 ### CI/CD Platforms (2)
 
@@ -515,12 +516,11 @@ Pinned, clean-VM tested Docker Compose recipes with measured peak RAM, cold boot
 |---|---|---|---|---|---|---|
 | [Easy!Appointments](stacks/easy-appointments/README.md) | Acuity Scheduling, Calendly, HubSpot Meetings, OnceHub | GPL-3.0 | 1833 MB | 11s | [compose.yml](stacks/easy-appointments/compose.yml) | [Install](https://open-source.store/tools/easy-appointments#install) |
 
-### Search Engines (5)
+### Search Engines (4)
 
 | App | Replaces | License | Peak RAM | Boot | Compose | Install Guide |
 |---|---|---|---|---|---|---|
 | [Quickwit](stacks/quickwit/README.md) | Elasticsearch Service | Apache-2.0 | 250 MB | 6s | [compose.yml](stacks/quickwit/compose.yml) | [Install](https://open-source.store/tools/quickwit#install) |
-| [ZincSearch](stacks/zincsearch/README.md) | Elasticsearch Service | Apache-2.0 | 268 MB | 0s | [compose.yml](stacks/zincsearch/compose.yml) | [Install](https://open-source.store/tools/zincsearch#install) |
 | [Typesense](stacks/typesense/README.md) | Algolia, Cludo, Constructor.io, Coveo | GPL-3.0 | 287 MB | 3s | [compose.yml](stacks/typesense/compose.yml) | [Install](https://open-source.store/tools/typesense#install) |
 | [Meilisearch](stacks/meilisearch/README.md) | Algolia, Cludo, Constructor.io, Sajari | MIT | 293 MB | 3s | [compose.yml](stacks/meilisearch/compose.yml) | [Install](https://open-source.store/tools/meilisearch#install) |
 | [OpenSearch](stacks/opensearch/README.md) | Algolia, Cludo, Constructor.io, Coveo | Apache-2.0 | 1623 MB | 12s | [compose.yml](stacks/opensearch/compose.yml) | [Install](https://open-source.store/tools/opensearch#install) |
