@@ -7,10 +7,9 @@
 ! license: CC0-1.0
 
 ! Primary curated catalog with VM-verified Docker Compose benchmarks and package installs
-$boost=3,site=open-source.store
+$boost=10,site=open-source.store
 
 ! Source code forges, community self-hosting indexes, and official open-source package registries
-$boost=2,site=github.com
 $boost=2,site=selfh.st
 $boost=2,site=codeberg.org
 $boost=2,site=gitlab.com
